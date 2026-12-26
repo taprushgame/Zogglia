@@ -536,7 +536,7 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 
 <div class="screen" id="menu">
   <h1>TAP <span>RUSH</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.42.0</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.42.1</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -6065,7 +6065,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.42.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.42.1')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
@@ -6799,7 +6799,7 @@ function chip(kind,txt,node){ const c=el('div','v28chip'); if(node) c.appendChil
 window.v28Svg=svg;
 window.v28RewardCards=function(isW){ const fr=SOC.scope==='fr'; const wrap=el('div','v28rw');
  const R=fr?(isW?[[600,0,'Treat x3',0],[400,0,'Treat x2',0],[250,0,'Treat x1',0],[0]]:[[3000,0,'Gourmet x2',1],[2000,0,'Treat x3',0],[1200,0,'Treat x3',0],[0]])
-          :(isW?[[3000,'koala','Gourmet x3',1],[2000,0,'Gourmet x2',1],[1500,0,'Gourmet x1',0],[500]]:[[15000,'unicorn','Gourmet x5',1],[10000,0,'Gourmet x4',1],[7500,0,'Gourmet x3',0],[2500]]);
+          :(isW?[[3000,0,'Gourmet x3',1],[2000,0,'Gourmet x2',1],[1500,0,'Gourmet x1',0],[500]]:[[15000,'unicorn','Gourmet x5',1],[10000,0,'Gourmet x4',1],[7500,0,'Gourmet x3',0],[2500]]);
  const lab=['1st','2nd','3rd','4th-10th'];
  R.forEach((r,i)=>{ const c=el('div','v28rk v28r'+i); c.appendChild(el('div','v28m',svg('medal'+(i+1)))); const row=el('div','v28row'); if(r[0]) row.appendChild(chip('coin',String(r[0]))); if(r[1]){ let n=null; try{ n=socPortrait(socPetObj({s:r[1],n:r[1]}),40); }catch(e){} row.appendChild(chip('pet',r[1].charAt(0).toUpperCase()+r[1].slice(1),n)); } if(r[2]) row.appendChild(chip('food',r[2])); if(r[3]) row.appendChild(chip('skin','Skin')); if(!r[0]) row.appendChild(el('small',null,'no prize')); c.appendChild(row); wrap.appendChild(c); });
  return wrap; };
