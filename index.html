@@ -536,7 +536,7 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 
 <div class="screen" id="menu">
   <h1>TAP <span>RUSH</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.49.0</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.50.0</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -6246,7 +6246,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.49.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.50.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
@@ -6413,7 +6413,7 @@ setInterval(()=>{ try{ const H=homeData(); if(H.trip&&!H.trip.notified&&Date.now
 const JR_EV=[['Mega Weekend',.5],['Fresh Start',.1],['Treasure Tuesday',.15],['Wonder Wednesday',.1],['Thrill Thursday',.2],['Fever Friday',.3],['Super Saturday',.5]];
 function jrLastWk(y,m){ const last=new Date(y,m+1,0), ls=last.getDate()-((last.getDay()+1)%7); return [new Date(y,m,ls),new Date(y,m,ls+1)]; }
 function jrSame(a,b){ return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate(); }
-function jrEvent(){ const d=new Date(); for(let k=-1;k<=0;k++){ const w=jrLastWk(d.getFullYear(),d.getMonth()+k); if(jrSame(d,w[0])||jrSame(d,w[1])) return {n:'Mega Weekend',m:.5,on:1}; } return {n:'',m:0,on:0}; }
+function jrEvent(){ const d=new Date(); for(let k=-1;k<=0;k++){ const w=jrLastWk(d.getFullYear(),d.getMonth()+k); if(jrSame(d,w[0])||jrSame(d,w[1])) return {n:'Mega Weekend',m:.5,on:1}; } let cb=0; try{ cb=window.calBonus?window.calBonus():0; }catch(e){} return {n:cb?'Event':'',m:cb,on:0}; }
 function jrNextWk(){ const d=new Date(); d.setHours(0,0,0,0); let w=jrLastWk(d.getFullYear(),d.getMonth()); if(w[1]<d) w=jrLastWk(d.getFullYear(),d.getMonth()+1); return w[0].toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}); }
 function jrCt(m){ try{ const H=homeData(); H.ct=H.ct||{}; H.ct[m]=(H.ct[m]|0)+1; invSave(); }catch(e){} }
 function jrCur(m){ const H=homeData(); return m==='p'?(+store.get('tr2_plays',0)||0):((H.ct&&H.ct[m])|0); }
@@ -6442,7 +6442,7 @@ function jrUI(){ const old=document.querySelector('.wdOv>div'); const sc0=old?ol
   const btn=(p,txt,on,fn)=>{ const b=mkE('button','width:100%;padding:11px;border:0;border-radius:11px;font-weight:900;font-size:13px;cursor:pointer;margin-top:6px;background:'+(on?'linear-gradient(#5fe38a,#25b85a)':'#555')+';color:'+(on?'#073':'#ccc'),txt); if(on) b.onclick=fn; p.appendChild(b); return b; };
   const again=()=>jrUI(); const give=(s)=>{ try{ const o=wdGive(s); T(o.join(', ')); }catch(e){} try{ refreshMenu(); }catch(e){} };
   card.appendChild(mkE('div','font-weight:900;font-size:20px;text-align:center','\u{1F9ED} Journey'));
-  const ev=jrEvent(), jl=jrLvl(); let b=box(); b.appendChild(mkE('div','font-weight:900',ev.on?'\u{1F389} Mega Weekend: +50% coins!':'\u{1F389} Next Mega Weekend: '+jrNextWk())); b.appendChild(mkE('div','font-size:12px;opacity:.9','Journey coin bonus: +'+Math.round(jrBonus()*100)+'%'));
+  const ev=jrEvent(), jl=jrLvl(); let b=box(); b.appendChild(mkE('div','font-weight:900',ev.on?'\u{1F389} Mega Weekend: +50% coins!':(ev.m?'\u26A1 Today: +'+Math.round(ev.m*100)+'% coins':'\u{1F389} Next Mega Weekend: '+jrNextWk()))); b.appendChild(mkE('div','font-size:12px;opacity:.9','Journey coin bonus: +'+Math.round(jrBonus()*100)+'%'));
   { const d=todayKey(); if(!H.rc||H.rc.d!==d) H.rc={d:d,p0:jrCur('p'),c:0}; const runs=jrCur('p')-H.rc.p0, th=i=>i<5?[5,15,30,60,100][i]:100+25*(i-4), rw=i=>i<5?[12000,30000,60000,120000,240000][i]:240000+30000*(i-4), ci=H.rc.c|0;
     sec('Run chests'); b=box(); b.appendChild(mkE('div','font-weight:900','Runs today: '+runs)); b.appendChild(mkE('div','font-size:12px;opacity:.9','Place payouts +'+Math.round((jrAct()-1)*100)+'% today'));
     const nx=th(ci); const bar2=mkE('div','height:12px;background:rgba(255,255,255,.15);border-radius:8px;margin:6px 0;overflow:hidden'); bar2.appendChild(mkE('div','height:100%;width:'+Math.min(100,Math.round(100*runs/nx))+'%;background:linear-gradient(#5fe38a,#25b85a)')); b.appendChild(bar2); b.appendChild(mkE('div','font-size:11px;opacity:.8','Chest '+(ci+1)+' opens at '+nx+' runs: '+rw(ci).toLocaleString()+' coins'));
@@ -7121,6 +7121,126 @@ const PXM=3; let WILDP=12000;
 
 refreshMenu(); startTeasers(); if(vSharedSong) openVault(false); cloudStart();
 })();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const mk=(tag,css,txt)=>{ const e=document.createElement(tag); if(css) e.style.cssText=css; if(txt!==undefined) e.textContent=txt; return e; };
+const POOL=[
+ {id:'rush',ic:'\u26A1',n:'Rush Hour',d:'+10% coins on every run.',go:'run',m:.1},
+ {id:'combo',ic:'\u{1F525}',n:'Combo Day',d:'Reach x4 combo in a run. +10% coins.',go:'run',m:.1},
+ {id:'perfect',ic:'\u{1F3AF}',n:'Perfect Day',d:'Tap as the ring closes for triple points.',go:'run'},
+ {id:'exped',ic:'\u{1F9ED}',n:'Expedition Day',d:'Send a pet exploring.',go:'journey'},
+ {id:'bounty',ic:'\u{1F4DC}',n:'Bounty Blitz',d:'Finish your bounties.',go:'journey'},
+ {id:'chest',ic:'\u{1F381}',n:'Chest Day',d:'Fill your run chest.',go:'journey'},
+ {id:'payday',ic:'\u{1F4B0}',n:'Payday',d:'Collect from your places.',go:'world'},
+ {id:'guard',ic:'\u{1F6E1}\uFE0F',n:'Guard Duty',d:'Hire a protector for a place.',go:'world'},
+ {id:'mini',ic:'\u{1F3AE}',n:'Mini-Game Day',d:'Use all 6 free mini-games.',go:'mini'},
+ {id:'duel',ic:'\u2694\uFE0F',n:'Duel Night',d:'Challenge a friend.',go:'duel'},
+ {id:'song',ic:'\u{1F3B5}',n:'Song Spotlight',d:'Try a new song.',go:'songs'},
+ {id:'spin',ic:'\u{1F3B0}',n:'Lucky Spin Day',d:'Spin the wheel.',go:'spin'},
+ {id:'pamper',ic:'\u{1F43E}',n:'Pet Pamper Day',d:'Feed and play with your pets.',go:'pets'},
+ {id:'visit',ic:'\u{1F91D}',n:'Visit Friends',d:'Send a pet to a friend.',go:'friends'},
+ {id:'rank',ic:'\u{1F3C6}',n:'Leaderboard Day',d:'Climb the weekly ranks.',go:'rank'},
+ {id:'shop',ic:'\u{1F6D2}',n:'Shop Day',d:'Look for new pets and items.',go:'shop'}
+];
+const PB={}; POOL.forEach(p=>PB[p.id]=p);
+const THEMES=[
+ ['Fresh Start','\u{1F331}',['chest','bounty']],['Hearts & Friends','\u{1F496}',['visit','pamper']],['Pet Parade','\u{1F43E}',['pamper','exped']],
+ ['Spring Rush','\u{1F338}',['rush','combo']],['Bounty Bloom','\u{1F33C}',['bounty','chest']],['Beat Summer','\u{1F3B6}',['song','mini']],
+ ['Resort Season','\u{1F3D6}\uFE0F',['payday','guard']],['Duel Month','\u2694\uFE0F',['duel','rank']],['Mastery Month','\u{1F31F}',['chest','exped']],
+ ['Spooky Month','\u{1F383}',['combo','exped']],['Treasure Month','\u{1F4B0}',['spin','payday']],['Winter Festival','\u2744\uFE0F',['rush','shop']]];
+const TIPS=[
+ 'Tap each target just as its ring closes for a PERFECT: triple points.',
+ 'Combo = hits in a row. Longer combos give a bigger multiplier, up to x8.',
+ 'Hit 12 in a row to trigger RUSH: 6 seconds of double points, no bombs.',
+ 'Gold stars add 3 seconds to the clock.',
+ 'Red targets are bombs. Let them fade away.',
+ 'Snowflakes slow everything down for 7 seconds.',
+ 'A Lifeline gives +10 seconds when time runs out and keeps your combo.',
+ 'Chain targets: tap the numbered balls in order for a big bonus.',
+ 'Hungry pets earn less. Feed them at home.',
+ 'Your run coins grow with your Mastery level and relics.',
+ 'Fill the run chest by playing runs. A new one opens all day.',
+ 'Bounties never run out. Finish them for coins.',
+ 'Pet expeditions can fail, but the Grand Expedition pays up to 65,000.',
+ 'Long and Grand expeditions need a pass. Reach the target in a run to get a code.',
+ 'Keep one pet at home when you send another exploring.',
+ 'Places pay out every 8 hours. Collect before you play to use the run bonus.',
+ 'A protector stops raiders from taking half of a place\u2019s payout.',
+ 'Every world has its own protector animal.',
+ 'Mega Weekend: +50% coins on the last Saturday and Sunday of each month.',
+ 'Daily login streaks give bigger rewards each day.',
+ 'Free Lucky Spin: spin it every time it is ready.',
+ 'Send a pet to a friend\u2019s resort. You both get a story to read.',
+ 'Challenge a friend to a duel and see who scores more.',
+ 'Try the mini-games. 6 are free every day.',
+ 'Check Achievements on your profile for badges and coin rewards.',
+ 'Open the Journey for goals, chests and expeditions in one place.',
+ 'Use the camera in your pet home to take Snaps.',
+ 'Change songs in the Songs vault to change your run background.',
+ 'Tap the calendar often: events change every week.'];
+function rng(s){ return ()=>{ s|=0; s=s+0x6D2B79F5|0; let t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return((t^t>>>14)>>>0)/4294967296; }; }
+const DN=(y,m,d)=>Math.floor(Date.UTC(y,m,d)/864e5);
+const wkCache={};
+function weekPicks(wk){ if(wkCache[wk]) return wkCache[wk]; const th=THEMES[new Date(wk*7*864e5).getUTCMonth()], r=rng(wk*7919+104729); const ids=[]; ids.push(th[2][Math.floor(r()*th[2].length)]); const rest=POOL.map(p=>p.id).filter(i=>i!==ids[0]); for(let i=rest.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [rest[i],rest[j]]=[rest[j],rest[i]]; } ids.push(rest[0],rest[1]); const days=[0,1,2,3,4,5,6]; for(let i=6;i>0;i--){ const j=Math.floor(r()*(i+1)); [days[i],days[j]]=[days[j],days[i]]; } const o=ids.map((id,i)=>[days[i],id]); wkCache[wk]=o; return o; }
+function lastWk(y,m){ const last=new Date(y,m+1,0), ls=last.getDate()-((last.getDay()+1)%7); return [new Date(y,m,ls),new Date(y,m,ls+1)]; }
+function same(a,b){ return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate(); }
+function isMega(dt){ for(let k=-1;k<=0;k++){ const w=lastWk(dt.getFullYear(),dt.getMonth()+k); if(same(dt,w[0])||same(dt,w[1])) return true; } return false; }
+function evFor(dt){ const y=dt.getFullYear(), m=dt.getMonth(), d=dt.getDate(), out=[], dn=DN(y,m,d), wk=Math.floor((dn+3)/7), dow=(dn+3)%7;
+  if(isMega(dt)) out.push({ic:'\u{1F389}',n:'Mega Weekend',d:'+50% coins on every run!',go:'run',m:.5,mega:1});
+  if(m===0&&d===1) out.push({ic:'\u{1F386}',n:'New Year',d:'Start the year with your daily gift.',go:'pets'});
+  if(m===1&&d===14) out.push({ic:'\u{1F496}',n:'Hearts Day',d:'Send a pet to a friend.',go:'friends'});
+  if(m===9&&d===31) out.push({ic:'\u{1F383}',n:'Spooky Night',d:'Play a run after dark.',go:'run'});
+  if(m===11&&d===25) out.push({ic:'\u{1F384}',n:'Christmas Day',d:'Open the festival.',go:'fest'});
+  if(d===1&&!(m===0&&d===1)) out.push({ic:'\u{1F4C5}',n:'New Month',d:THEMES[m][0]+' begins.',go:'journey'});
+  weekPicks(wk).forEach(a=>{ if(a[0]===dow){ const p=PB[a[1]]; out.push({ic:p.ic,n:p.n,d:p.d,go:p.go,m:p.m||0}); } });
+  return out; }
+window.calBonus=function(){ try{ return evFor(new Date()).filter(e=>!e.mega).reduce((s,e)=>s+(e.m||0),0); }catch(e){ return 0; } };
+window.calEvents=evFor;
+const GO={run:()=>$('playBtn').click(),journey:()=>window.jrUI&&window.jrUI(),world:()=>window.wdUI&&window.wdUI(),mini:()=>$('miniBtn').click(),duel:()=>window.v29Open&&window.v29Open(),songs:()=>$('vaultBtn').click(),spin:()=>{ $('progBtn').click(); setTimeout(()=>$('spinOpen').click(),140); },pets:()=>$('petBtn').click(),friends:()=>window.socOpen&&window.socOpen('fr'),rank:()=>window.socOpen&&window.socOpen('lb'),shop:()=>$('shopBtn').click(),fest:()=>window.openFest&&window.openFest()};
+let tipI=Math.floor(Math.random()*TIPS.length), tipT=null;
+window.calOpen=function(){ document.querySelectorAll('.calOv').forEach(x=>x.remove()); clearInterval(tipT);
+  const ov=mk('div','position:fixed;inset:0;z-index:100600;background:rgba(5,3,25,.88);display:flex;align-items:center;justify-content:center;padding:10px'); ov.className='calOv';
+  const close=()=>{ clearInterval(tipT); ov.remove(); };
+  ov.onclick=e=>{ if(e.target===ov) close(); };
+  const card=mk('div','width:min(420px,100%);max-height:94vh;overflow:auto;background:linear-gradient(#2b1f7a,#171050);border:2px solid #ffd447;border-radius:20px;padding:14px;color:#fff;font-family:system-ui,sans-serif'); ov.appendChild(card);
+  const head=mk('div','display:flex;align-items:center;justify-content:space-between;margin-bottom:8px'); card.appendChild(head);
+  head.appendChild(mk('div','font-weight:900;font-size:19px','\u{1F4C5} Calendar')); const x=mk('button','border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer','\u2715'); x.onclick=close; head.appendChild(x);
+  const tip=mk('div','background:linear-gradient(90deg,#ffd447,#ffb020);color:#3a2400;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:800;min-height:38px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:opacity .25s,transform .25s;margin-bottom:10px');
+  const showTip=()=>{ tip.style.opacity=0; tip.style.transform='translateY(-6px)'; setTimeout(()=>{ tip.textContent='\u{1F4A1} '+TIPS[tipI%TIPS.length]; tipI++; tip.style.opacity=1; tip.style.transform='none'; },250); };
+  tip.onclick=()=>{ showTip(); clearInterval(tipT); tipT=setInterval(showTip,6500); }; card.appendChild(tip); tip.textContent='\u{1F4A1} '+TIPS[tipI%TIPS.length]; tipI++; tipT=setInterval(()=>{ if(!document.body.contains(ov)){ clearInterval(tipT); return; } showTip(); },6500);
+  const body=mk('div'); card.appendChild(body);
+  const now=new Date(); let vy=now.getFullYear(), vm=now.getMonth();
+  const fmt=dt=>dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const goBtn=(p,e)=>{ const b=mk('button','width:100%;padding:10px;border:0;border-radius:11px;font-weight:900;font-size:13px;cursor:pointer;margin-top:8px;background:linear-gradient(#5fe38a,#25b85a);color:#073','GO'); b.onclick=()=>{ close(); setTimeout(()=>{ try{ GO[e.go]&&GO[e.go](); }catch(er){} },60); }; p.appendChild(b); };
+  function dayView(dt){ body.innerHTML=''; const bk=mk('button','border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:8px 14px;font-weight:900;cursor:pointer','\u2039 Back'); bk.onclick=month; body.appendChild(bk);
+    body.appendChild(mk('div','font-weight:900;font-size:17px;margin:10px 0 8px',fmt(dt)));
+    const ev=evFor(dt), td=new Date(); td.setHours(0,0,0,0); const past=dt<td;
+    ev.forEach(e=>{ const b=mk('div','background:rgba(255,255,255,.08);border-radius:12px;padding:10px;margin-bottom:8px;'+(e.mega?'border:2px solid #ffd447':'')); const r=mk('div','display:flex;gap:10px;align-items:center'); r.appendChild(mk('div','font-size:30px',e.ic)); const t=mk('div'); t.appendChild(mk('div','font-weight:900;font-size:15px',e.n)); t.appendChild(mk('div','font-size:12.5px;opacity:.9',e.d)); r.appendChild(t); b.appendChild(r); if(!past&&same(dt,new Date())) goBtn(b,e); body.appendChild(b); });
+    if(!ev.length) body.appendChild(mk('div','opacity:.8;font-size:13px;padding:8px 0','No special event.'));
+    body.appendChild(mk('div','font-size:12px;opacity:.75;margin-top:6px','Every day: Daily Login, Daily Missions, Lucky Spin, 6 free mini-games.')); }
+  function month(){ body.innerHTML=''; const nav=mk('div','display:flex;align-items:center;justify-content:space-between;margin-bottom:4px'); body.appendChild(nav);
+    const arrow=(t,dm)=>{ const b=mk('button','border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:10px;width:40px;height:34px;font-size:18px;font-weight:900;cursor:pointer',t); b.onclick=()=>{ const t0=new Date(vy,vm+dm,1); const diff=(t0.getFullYear()-now.getFullYear())*12+t0.getMonth()-now.getMonth(); if(diff<-1||diff>6) return; vy=t0.getFullYear(); vm=t0.getMonth(); month(); }; return b; };
+    nav.appendChild(arrow('\u2039',-1)); nav.appendChild(mk('div','font-weight:900;font-size:17px',new Date(vy,vm,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'}))); nav.appendChild(arrow('\u203A',1));
+    const th=THEMES[vm]; body.appendChild(mk('div','text-align:center;font-size:13px;font-weight:800;color:#ffd447;margin-bottom:8px',th[1]+' '+th[0]));
+    const g=mk('div','display:grid;grid-template-columns:repeat(7,1fr);gap:4px'); body.appendChild(g);
+    ['M','T','W','T','F','S','S'].forEach(c=>g.appendChild(mk('div','text-align:center;font-size:11px;opacity:.7;font-weight:800',c)));
+    const first=new Date(vy,vm,1), lead=(first.getDay()+6)%7, nd=new Date(vy,vm+1,0).getDate(); for(let i=0;i<lead;i++) g.appendChild(mk('div'));
+    const td=new Date(); td.setHours(0,0,0,0);
+    for(let d=1;d<=nd;d++){ const dt=new Date(vy,vm,d), ev=evFor(dt), mega=ev.some(e=>e.mega), isT=same(dt,new Date()); const c=mk('div','border-radius:9px;min-height:50px;padding:3px 2px;text-align:center;cursor:pointer;background:'+(mega?'rgba(255,212,71,.28)':'rgba(255,255,255,.08)')+';'+(isT?'outline:2px solid #5fe38a;':'')+(dt<td?'opacity:.55;':'')); c.appendChild(mk('div','font-size:12px;font-weight:900',d)); c.appendChild(mk('div','font-size:12px;line-height:1.15',ev.slice(0,3).map(e=>e.ic).join(''))); c.onclick=()=>dayView(dt); g.appendChild(c); }
+    const up=[]; for(let k=0;k<30&&up.length<3;k++){ const dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k); evFor(dt).forEach(e=>{ if(up.length<3) up.push([dt,e]); }); }
+    body.appendChild(mk('div','font-weight:900;font-size:15px;color:#ffd447;margin:14px 0 6px','Coming up'));
+    up.forEach(a=>{ const b=mk('div','display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;margin-bottom:6px;cursor:pointer'); b.appendChild(mk('div','font-size:24px',a[1].ic)); const t=mk('div'); t.appendChild(mk('div','font-weight:900;font-size:14px',a[1].n)); t.appendChild(mk('div','font-size:12px;opacity:.8',same(a[0],new Date())?'Today':a[0].toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))); b.appendChild(t); b.onclick=()=>dayView(a[0]); body.appendChild(b); }); }
+  month(); document.body.appendChild(ov); };
+// tile
+const prev=window.v26Sync;
+window.v26Sync=function(){ try{ if(prev) prev(); }catch(e){}
+  try{ if(!window.__calT&&window.v26Tile&&window.v26Cols){ const d=new Date().getDate(); window.__calT=window.v26Tile(window.v26Cols.R,'<svg viewBox="0 0 64 64" class="v26svg"><rect x="6" y="10" width="52" height="48" rx="9" fill="#fff"/><path d="M6 19 a9 9 0 0 1 9 -9 h34 a9 9 0 0 1 9 9 v7 H6z" fill="#e8402a"/><rect x="16" y="4" width="6" height="13" rx="3" fill="#3a4a7a"/><rect x="42" y="4" width="6" height="13" rx="3" fill="#3a4a7a"/><text x="32" y="50" text-anchor="middle" font-size="22" font-weight="900" font-family="system-ui,sans-serif" fill="#2b1f7a">'+d+'</text></svg>','#9ad0ff','#4a7af0','#1c2f9a',()=>window.calOpen()); const vtile=[...document.querySelectorAll('.htile')].find(h=>{ const q=h.querySelector('.tm'); return q&&q.textContent==='SONGS'; }); if(vtile&&vtile.parentNode) vtile.parentNode.insertBefore(window.__calT.t,vtile.nextSibling); }
+    if(window.__calT){ const n=evFor(new Date()).length; window.__calT.tm.textContent='EVENTS'; window.__calT.t.classList.toggle('rdy',n>0); window.__calT.bd.style.display=n?'flex':'none'; window.__calT.bd.textContent=n; } }catch(e){} };
+try{ window.v26Sync(); }catch(e){}
+})();
+
 </script>
 </body>
 </html>
