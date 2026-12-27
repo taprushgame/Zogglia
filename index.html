@@ -536,7 +536,7 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 
 <div class="screen" id="menu">
   <h1>TAP <span>RUSH</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.45.0</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.46.0</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -3753,10 +3753,10 @@ function endGame(){
   if(personal) lines.push(['mint',personal]);
   if(g.mode==='challenge'){ const df=s-g.chal; lines.unshift(df>0?['pink','YOU WON BY '+df]:(df===0?['gold','TIE!']:['pink','LOST BY '+(-df)+' · REMATCH?'])); }
   {
-    const eCoins=Math.max(1,Math.round((1+Math.floor(g.score/90)+Math.floor(g.perfects/14)+Math.floor((g.chains||0)/2)+2*(g.cores||0)+Math.floor((g.zCoins||0)/5))*petMult()*(window.wdMult?window.wdMult():1))), eXp=6+Math.floor(g.score/45)+Math.floor(g.hits/10);
+    const eCoins=Math.max(1,Math.round((1+Math.floor(g.score/90)+Math.floor(g.perfects/14)+Math.floor((g.chains||0)/2)+2*(g.cores||0)+Math.floor((g.zCoins||0)/5))*30*petMult()*(window.wdMult?window.wdMult():1))), eXp=6+Math.floor(g.score/45)+Math.floor(g.hits/10);
     if((g.goldHits||0)>=5){ const gt=giftRoll(g.goldHits>=40); lines.push(['gold','ZONE GIFT: '+gt]); }
     const l0=lvlInfo(xp).lv; RES.xp0=xp; xp+=eXp; coins+=eCoins; RES.xp1=xp; RES.eXp=eXp; RES.eCoins=eCoins; RES.l0=l0; const l1=lvlInfo(xp).lv; let lvB=0;
-    if(l1>l0){ for(let L=l0+1;L<=l1;L++) lvB+=12+4*L; coins+=lvB; }
+    if(l1>l0){ for(let L=l0+1;L<=l1;L++) lvB+=(12+4*L)*30; coins+=lvB; }
     RES.l1=l1; RES.lvB=lvB;
     const done=missionsUpdate(g); RES.miss=done.slice(); saveProg(); const savedSong=saveSong(g); bumpStats(g); const bopRes=bopGain(g);
     const runsN=store.get('tr2_runs',0)+1; store.set('tr2_runs',runsN); const gotSpin=(runsN%4===0); if(gotSpin) addSpin(1); RES.spin=gotSpin;
@@ -4716,7 +4716,7 @@ function slowTake(g){ if(g.lvSlow!==undefined) return; g.lvSlow=0; if(g.mode==='
 
 // =================== V3: MINI-GAME PAGES ===================
 function mgLeft(){ const d=store.get('tr2_mg_day',{d:'',n:0}); return d.d===todayKey()?Math.max(0,6-d.n):6; }
-function mgReward(coinsWanted,xpWanted){ const dd=store.get('tr2_mg_day',{d:'',n:0}); const cur=dd.d===todayKey()?dd:{d:todayKey(),n:0}; let got=0; if(cur.n<6){ got=Math.max(0,Math.round(coinsWanted*.6)); coins+=got; saveProg(); const p=petActive(); if(p) petXpAdd(p,xpWanted||3); } cur.n++; store.set('tr2_mg_day',cur); return got; }
+function mgReward(coinsWanted,xpWanted){ const dd=store.get('tr2_mg_day',{d:'',n:0}); const cur=dd.d===todayKey()?dd:{d:todayKey(),n:0}; let got=0; if(cur.n<6){ got=Math.max(0,Math.round(coinsWanted*6)); coins+=got; saveProg(); const p=petActive(); if(p) petXpAdd(p,xpWanted||3); } cur.n++; store.set('tr2_mg_day',cur); return got; }
 function giftRoll(rare){ const r=Math.random(); let txt='';
   const unOut=OUTF.filter(a=>INV.acc.indexOf(a[0])<0&&(rare||a[3]<=6500)), unBg=['rainbow','candy','underwater','snow'].filter(b=>INV.bgs.indexOf(b)<0);
   if(r<.34){ INV.food.kibble++; txt='1 Kibble (pet food)'; }
@@ -6155,7 +6155,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.45.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.46.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
@@ -6205,7 +6205,7 @@ function wdLvW(w){ const o=wdAll()[w]; return o?o.lv|0:0; }
 function wdLv(){ try{ return wdLvW(homeData().world); }catch(e){ return 0; } }
 function wdMult(){ let g=0; try{ g=homeData().gd|0; }catch(e){} return 1+0.05*wdLv()+0.02*g+(function(){ try{ return jrBonus(); }catch(e){ return 0; } })(); }
 function wdTotal(){ let n=0; Object.keys(WD_NAME).forEach(w=>{ n+=wdLvW(w); }); return n; }
-function wdPend(w){ const o=wdAll()[w]; if(!o||!o.lv) return 0; const h=Math.min(2,Math.floor((Date.now()-(o.t||Date.now()))/(6*3600e3))); return h*o.lv*2500; }
+function wdPend(w){ const o=wdAll()[w]; if(!o||!o.lv) return 0; const h=Math.min(2,Math.floor((Date.now()-(o.t||Date.now()))/(6*3600e3))); return Math.floor(h*o.lv*2500*jrAct()); }
 function wdTitle(){ const n=wdTotal(); let t='Settler'; WD_MS.forEach(m=>{ if(n>=m[0]) t=m[1]; }); return t; }
 function wdHash(s){ let h=7; s=String(s||''); for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
 function wdRaid(){ try{ const H=homeData(), w=H.world, lv=wdLvW(w), now=Date.now(); if(!lv) return;
@@ -6275,7 +6275,7 @@ function wdKL(k){ return k==='mine'?'Gold Mine':k==='casino'?'Casino':k==='zoo'?
 const PL=[{k:'mn',kind:'mine',nm:'Gold Mine',ic:'\u26CF\uFE0F',h:'mn',t:'mt',cost:[150000,300000,600000],inc:5000,d:'Gold'},{k:'cs',kind:'casino',nm:'Casino',ic:'\u{1F3B0}',h:'cs',t:'ct',cost:[250000,500000,1000000],inc:7000,d:'Winnings',dq:'Lucky Spin'},{k:'zo',kind:'zoo',nm:'Zoo',ic:'\u{1F981}',h:'zo',t:'zt',cost:[200000,400000,800000],inc:6000,d:'Ticket sales',dq:'Feed the animals'}];
 const GCOST=[40000,90000,180000], PROTN={cozy:'Guard Cat',garden:'Fox Ranger',farm:'Sheepdog',beach:'Crab Knight',desert:'Sphinx Cat',snow:'Polar Bear Guard',candy:'Gummy Bear',jungle:'Shadow Panther',space:'Robo Alien'};
 function wdGl(k){ const H=homeData(); return (H.pg&&H.pg[k])|0; }
-function wdPlPend(p){ const H=homeData(), l=H[p.h]|0; if(!l) return 0; const n=Math.min(2,Math.floor((Date.now()-(H[p.t]||Date.now()))/(8*3600e3))); const g=wdGl(p.k); let a=n*l*p.inc*(1+.1*g); if(!g) a=Math.floor(a/2); return Math.floor(a); }
+function wdPlPend(p){ const H=homeData(), l=H[p.h]|0; if(!l) return 0; const n=Math.min(2,Math.floor((Date.now()-(H[p.t]||Date.now()))/(8*3600e3))); const g=wdGl(p.k); let a=n*l*p.inc*(1+.1*g); if(!g) a=Math.floor(a/2); return Math.floor(a*jrAct()); }
 const MINE_COST=[150000,300000,600000];
 function wdMinePend(){ const H=homeData(), mn=H.mn|0; if(!mn) return 0; const n=Math.min(2,Math.floor((Date.now()-(H.mt||Date.now()))/(8*3600e3))); return n*mn*500; }
 function wdFly(kind){ document.querySelectorAll('.wdOv').forEach(x=>x.remove()); const H=homeData(); const go=()=>{ try{ const wp=PET3D.placeAt(kind,H.world); hPan.x=wp.x; hPan.z=wp.z; v25Fit=false; hZoom=.75; }catch(e){} };
@@ -6313,6 +6313,7 @@ function jrCt(m){ try{ const H=homeData(); H.ct=H.ct||{}; H.ct[m]=(H.ct[m]|0)+1;
 function jrCur(m){ const H=homeData(); return m==='p'?(+store.get('tr2_plays',0)||0):((H.ct&&H.ct[m])|0); }
 function jrXp(n){ const H=homeData(); H.mx=(H.mx|0)+n; }
 function jrLvl(){ const H=homeData(); let x=(H.mx|0)+5*jrCur('p'), l=0; while(l<2000&&x>=200+100*l){ x-=200+100*l; l++; } return {l:l,into:x,need:200+100*l}; }
+function jrAct(){ try{ const H=homeData(); if(!H.rc||H.rc.d!==todayKey()) H.rc={d:todayKey(),p0:jrCur('p'),c:0}; return 1+Math.min(1,.1*Math.max(0,jrCur('p')-H.rc.p0)); }catch(e){ return 1; } }
 function jrBonus(){ const H=homeData(); return Math.min(.5,.01*jrLvl().l)+Math.min(.4,.002*((H.rl||[]).length))+jrEvent().m; }
 const JR_ADJ=['Ancient','Golden','Glowing','Whispering','Frozen','Blazing','Silent','Royal','Tiny','Mighty','Cosmic','Lucky'], JR_NOUN=['Compass','Crown','Feather','Lantern','Amulet','Goblet','Key','Mask','Orb','Coin','Scroll','Gem'];
 function jrRelic(id){ return JR_ADJ[id%12]+' '+JR_NOUN[Math.floor(id/12)%12]; }
@@ -6334,6 +6335,10 @@ function jrUI(){ const old=document.querySelector('.wdOv>div'); const sc0=old?ol
   card.appendChild(mkE('div','font-weight:900;font-size:20px;text-align:center','\u{1F9ED} Journey'));
   card.appendChild(mkE('div','text-align:center;font-size:12px;opacity:.85','Goals that never run out. The more you do, the more you earn on every run.'));
   const ev=jrEvent(), jl=jrLvl(); let b=box(); b.appendChild(mkE('div','font-weight:900','\u{1F389} Today: '+ev.n)); b.appendChild(mkE('div','font-size:12px;opacity:.9','+'+Math.round(ev.m*100)+'% coins on every run today. Your total coin bonus from the Journey: +'+Math.round(jrBonus()*100)+'%'));
+  { const d=todayKey(); if(!H.rc||H.rc.d!==d) H.rc={d:d,p0:jrCur('p'),c:0}; const runs=jrCur('p')-H.rc.p0, th=i=>i<5?[5,15,30,60,100][i]:100+25*(i-4), rw=i=>i<5?[20000,50000,100000,200000,400000][i]:400000+50000*(i-4), ci=H.rc.c|0;
+    sec('Run chests - play Tap Rush!'); b=box(); b.appendChild(mkE('div','font-weight:900','Runs today: '+runs)); b.appendChild(mkE('div','font-size:12px;opacity:.9','Every run fills your next chest, and they never stop: after 100 runs there is a new chest every 25 runs. Runs also boost your places: payouts are +'+Math.round((jrAct()-1)*100)+'% right now (up to +100% after 10 runs).'));
+    const nx=th(ci); const bar2=mkE('div','height:12px;background:rgba(255,255,255,.15);border-radius:8px;margin:6px 0;overflow:hidden'); bar2.appendChild(mkE('div','height:100%;width:'+Math.min(100,Math.round(100*runs/nx))+'%;background:linear-gradient(#5fe38a,#25b85a)')); b.appendChild(bar2); b.appendChild(mkE('div','font-size:11px;opacity:.8','Chest '+(ci+1)+' opens at '+nx+' runs: '+rw(ci).toLocaleString()+' coins'));
+    if(runs>=nx) btn(b,'OPEN CHEST '+(ci+1)+': +'+rw(ci).toLocaleString()+' coins',true,()=>{ H.rc.c=ci+1; jrXp(80); give('c:'+rw(ci)); invSave(); again(); }); }
   sec('Mastery level '+jl.l); b=box(); b.appendChild(mkE('div','font-size:12px;opacity:.9','Playing runs and finishing goals fills the bar. There is no top level.')); const bar=mkE('div','height:12px;background:rgba(255,255,255,.15);border-radius:8px;margin:6px 0;overflow:hidden'); bar.appendChild(mkE('div','height:100%;width:'+Math.round(100*jl.into/jl.need)+'%;background:linear-gradient(#ffd447,#f0a020)')); b.appendChild(bar); b.appendChild(mkE('div','font-size:11px;opacity:.8',jl.into+' / '+jl.need+' to level '+(jl.l+1)));
   const mc=H.mc|0; if(jl.l>mc){ const n=mc+1, amt=10000+4000*n+(n%10===0?50000:0); btn(b,'CLAIM LEVEL '+n+' REWARD: '+amt.toLocaleString()+' coins'+(n%5===0?' + gourmet':''),true,()=>{ H.mc=n; give('c:'+amt+(n%5===0?',f:gourmet:1':'')); invSave(); again(); }); } else b.appendChild(mkE('div','font-size:12px;margin-top:4px;opacity:.8','Next reward at level '+(mc+1)+': '+(10000+4000*(mc+1)).toLocaleString()+' coins'));
   sec('Bounties (new ones forever)'); const bq=jrBq(); let allDone=true;
@@ -6347,7 +6352,7 @@ function jrUI(){ const old=document.querySelector('.wdOv>div'); const sc0=old?ol
   sec('Relics ('+rel.length+' of 144)'); b=box(); b.appendChild(mkE('div','font-size:12px;opacity:.9','Each relic gives +0.2% coins on every run (up to +40%).')); const rw=mkE('div','display:flex;flex-wrap:wrap;gap:4px;margin-top:6px'); rel.slice(-12).forEach(id=>rw.appendChild(mkE('div','font-size:11px;background:rgba(255,212,71,.2);border-radius:8px;padding:3px 7px',jrRelic(id)))); if(!rel.length) rw.appendChild(mkE('div','font-size:12px;opacity:.7','None found yet.')); b.appendChild(rw);
   const cl=mkE('button','width:100%;padding:12px;border:0;border-radius:12px;font-weight:900;cursor:pointer;margin-top:12px;background:#333;color:#fff','CLOSE'); cl.onclick=()=>ov.remove(); card.appendChild(cl);
   document.body.appendChild(ov); card.scrollTop=sc0; }
-window.jrUI=jrUI;
+window.jrUI=jrUI; setTimeout(()=>{ try{ jrAct(); invSave(); }catch(e){} },3000);
 setInterval(()=>{ try{ const H=homeData(); if(H.ex&&!H.ex.notified&&Date.now()>=H.ex.ready){ H.ex.notified=1; invSave(); socToastNow(H.ex.pet+' is back from the expedition! Open Journey to collect.'); } }catch(e){} },7000);
 window.wdUI=wdUI; window.wdMult=wdMult;
 // ===== v0.42 badges and achievements =====
@@ -6372,7 +6377,7 @@ function achCard(name,bd,best){ document.querySelectorAll('.achOv').forEach(x=>x
   const x=mkE('button','width:100%;padding:10px;border:0;border-radius:12px;font-weight:900;background:#333;color:#fff;cursor:pointer','CLOSE'); x.onclick=()=>ov.remove(); card.appendChild(x); document.body.appendChild(ov); }
 window.feedAdd=feedAdd; window.achCard=achCard; window.achShield=achShield; window.achData=achData; window.achTier=achTier; window.TIERN=TIERN;
 
-window.wdNext=function(L){ const H=homeData(); try{ const jl=jrLvl(), bq=jrBq(), rd=bq.list.filter(b=>!b.done&&jrCur(b.m)-b.base>=b.t).length+Math.max(0,jl.l-(H.mc|0)); L.push({i:'\u{1F9ED}',t:'Journey - Mastery level '+jl.l,s:rd?rd+' reward'+(rd>1?'s':'')+' ready!':jrEvent().n+' is on',f:()=>jrUI()}); if(H.ex){ const lf=H.ex.ready-Date.now(); L.unshift({i:'\u{1F9ED}',t:H.ex.pet+(lf>0?' is on an expedition':' is back from an expedition!'),s:lf>0?'Back in '+wdLeft(lf):'Tap to collect',f:()=>jrUI()}); } }catch(e){}
+window.wdNext=function(L){ const H=homeData(); try{ const jl=jrLvl(), bq=jrBq(), rd=bq.list.filter(b=>!b.done&&jrCur(b.m)-b.base>=b.t).length+Math.max(0,jl.l-(H.mc|0))+((H.rc&&H.rc.d===todayKey()&&jrCur('p')-H.rc.p0>=(((H.rc.c|0)<5)?[5,15,30,60,100][H.rc.c|0]:100+25*((H.rc.c|0)-4)))?1:0); L.push({i:'\u{1F9ED}',t:'Journey - Mastery level '+jl.l,s:rd?rd+' reward'+(rd>1?'s':'')+' ready!':jrEvent().n+' is on',f:()=>jrUI()}); if(H.ex){ const lf=H.ex.ready-Date.now(); L.unshift({i:'\u{1F9ED}',t:H.ex.pet+(lf>0?' is on an expedition':' is back from an expedition!'),s:lf>0?'Back in '+wdLeft(lf):'Tap to collect',f:()=>jrUI()}); } }catch(e){}
   if(H.trip){ const left=H.trip.ready-Date.now(); L.unshift(left>0?{i:'\u{1F680}',t:H.trip.pet+' is exploring '+H.trip.name+'\'s place',s:'Back in '+wdLeft(left),f:()=>wdTripUI()}:{i:'\u{1F43E}',t:H.trip.pet+' is back! Collect rewards',s:'Tap to see what it found',f:()=>wdTripUI()}); }
   const w0=H.world, w=H.world, lv=wdLvW(w), today=todayKey(), o=wdAll()[w];
   if(H.rd&&H.rd.w===w) L.push({i:'\u26A0\uFE0F',t:'A predator is at your resort!',s:'Protect your tribute chest',f:()=>wdUI()});
