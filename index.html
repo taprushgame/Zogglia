@@ -331,8 +331,9 @@ body.hub25on #hub25{display:block}
 #hub25 .htop{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 0;display:flex;gap:6px;align-items:center}
 .hav{flex:none;width:52px;height:52px;border-radius:14px;border:3px solid #ffd166;background:linear-gradient(#8fc8ff,#3a7ae0);box-shadow:0 4px 0 #14307a;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer}
 .hpill{flex:1;min-width:0;height:38px;border-radius:20px;background:linear-gradient(#2a3f9a,#17236a);box-shadow:0 3px 0 #0a1040,inset 0 2px 0 rgba(255,255,255,.25);display:flex;align-items:center;gap:6px;padding:0 10px 0 4px;font-weight:900;font-size:16px;cursor:pointer;white-space:nowrap}
-.hpill.hc{flex:2 1 auto;min-width:max-content}
-.hpill.h{min-width:50px}.hpill.s{min-width:78px}
+.hpill.hc{flex:1 1 auto;min-width:0}
+.hpill.h,.hpill.s{flex:0 0 auto;padding-right:12px}
+.hpill span{overflow:hidden}
 .hpill i{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;background:radial-gradient(circle at 35% 30%,#fff7b0,#ffc83a 50%,#c98400);box-shadow:0 2px 0 #7a4f00;color:#8a5a00}
 .hpill.h i{background:radial-gradient(circle at 35% 30%,#ffb0c0,#ff4a6a 55%,#b01030);color:#fff}
 .hpill.s i{background:radial-gradient(circle at 35% 30%,#c8f0ff,#3aa0f0 55%,#1850b0);color:#fff}
@@ -538,7 +539,7 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 
 <div class="screen" id="menu">
   <h1>TAP <span>RUSH</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.54.0</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.55.0</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -6226,7 +6227,7 @@ nb(ICN('shop'),'Shop',()=>$('shopBtn').click()); nb(ICN('trophy'),'Ranks',()=>so
 cv.onclick=()=>$('petBtn').click();
 let nxIt=null;
 function sync(){ if(!hub.classList.contains('x')) hub.classList.add('x'); try{ if(window.v26Sync) v26Sync(); }catch(e){}
-  try{ { const ce=document.getElementById('h25c'); ce.textContent=coins; ce.style.fontSize=String(coins).length>8?'13px':''; } document.getElementById('h25l').textContent=store.get('tr2_tokens',2); const li=lvlInfo(xp); document.getElementById('h25v').textContent='LV '+li.lv; document.getElementById('h25xf').style.width=Math.round(li.cur/li.need*100)+'%'; document.getElementById('h25xt').textContent='Level '+li.lv+'  \u2022  '+li.cur+' / '+li.need+' XP'; }catch(e){}
+  try{ { const ce=document.getElementById('h25c'); const n=Math.floor(coins); ce.textContent=n<1e6?n.toLocaleString('en-US'):(n<1e9?(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':(n/1e9).toFixed(2).replace(/\.?0+$/,'')+'B'); ce.title=String(n); } document.getElementById('h25l').textContent=store.get('tr2_tokens',2); const li=lvlInfo(xp); document.getElementById('h25v').textContent='LV '+li.lv; document.getElementById('h25xf').style.width=Math.round(li.cur/li.need*100)+'%'; document.getElementById('h25xt').textContent='Level '+li.lv+'  \u2022  '+li.cur+' / '+li.need+' XP'; }catch(e){}
   try{ const p=petActive(); const now=Date.now(); if(!p) av.textContent='\u{1F43E}'; else if(!av.firstChild||now-(av.__t||0)>4000){ av.__t=now; av.textContent=''; av.appendChild(socPortrait(socPetObj({s:p.sp,n:p.name,i:p.pi,y:p.style,h:p.hue}),46)); } }catch(e){}
   try{ const H=homeData(); const w=HWORLDS.find(q=>q[0]===H.world); wl.textContent=(w?w[1]:'Pet world')+'  \u2022  tap to visit'; }catch(e){}
   try{ const sl=spinsLeft(); tSpin.tm.textContent=sl>=1?'FREE':((4-(store.get('tr2_runs',0)%4))+' runs'); tSpin.t.classList.toggle('rdy',sl>=1); tSpin.bd.style.display=sl>=1?'flex':'none'; tSpin.bd.textContent=sl; }catch(e){}
@@ -6249,7 +6250,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.54.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.55.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
@@ -6430,7 +6431,11 @@ function jrCur(m){ const H=homeData(); return m==='p'?(+store.get('tr2_plays',0)
 function jrXp(n){ const H=homeData(); H.mx=(H.mx|0)+n; }
 function jrLvl(){ const H=homeData(); let x=(H.mx|0)+5*jrCur('p'), l=0; while(l<2000&&x>=200+100*l){ x-=200+100*l; l++; } return {l:l,into:x,need:200+100*l}; }
 function jrAct(){ try{ const H=homeData(); if(!H.rc||H.rc.d!==todayKey()) H.rc={d:todayKey(),p0:jrCur('p'),c:0}; return 1+Math.min(1,.1*Math.max(0,jrCur('p')-H.rc.p0)); }catch(e){ return 1; } }
-function jrBonus(){ const H=homeData(); return Math.min(.25,.005*jrLvl().l)+Math.min(.2,.001*((H.rl||[]).length))+jrEvent().m; }
+function lgLv(){ return Math.max(0,homeData().lg|0); }
+function lgCost(l){ return Math.round(1500000*Math.pow(1.28,l)/1000)*1000; }
+function lgTitle(l){ return l<1?'No rank yet':(l<5?'Bronze Legend':(l<10?'Silver Legend':(l<15?'Gold Legend':(l<20?'Platinum Legend':(l<30?'Diamond Legend':(l<50?'Mythic Legend':'Immortal Legend')))))); }
+window.lgLv=lgLv; window.lgTitle=lgTitle;
+function jrBonus(){ const H=homeData(); return Math.min(1,.01*lgLv())+Math.min(.25,.005*jrLvl().l)+Math.min(.2,.001*((H.rl||[]).length))+jrEvent().m; }
 const JR_ADJ=['Ancient','Golden','Glowing','Whispering','Frozen','Blazing','Silent','Royal','Tiny','Mighty','Cosmic','Lucky'], JR_NOUN=['Compass','Crown','Feather','Lantern','Amulet','Goblet','Key','Mask','Orb','Coin','Scroll','Gem'];
 function jrRelic(id){ return JR_ADJ[id%12]+' '+JR_NOUN[Math.floor(id/12)%12]; }
 const BQT=[{m:'p',tx:n=>'Play '+n+' runs',b:2,s:.15,r:6000},{m:'c',tx:n=>'Collect payouts '+n+' times',b:2,s:.1,r:7000},{m:'t',tx:n=>'Finish '+n+' pet trip'+(n>1?'s':'')+' to friends',b:1,s:.08,r:12000},{m:'e',tx:n=>'Bring back '+n+' expedition'+(n>1?'s':''),b:1,s:.08,r:14000},{m:'s',tx:n=>'Use your daily Lucky Spin or Zoo feed '+n+' time'+(n>1?'s':''),b:1,s:.05,r:5000}];
@@ -6453,6 +6458,8 @@ function jrUI(){ const old=document.querySelector('.wdOv>div'); const sc0=old?ol
   const again=()=>jrUI(); const give=(s,q)=>{ let o=[]; try{ o=wdGive(s); if(!q) T(o.join(', ')); }catch(e){} try{ refreshMenu(); }catch(e){} return o; };
   card.appendChild(mkE('div','font-weight:900;font-size:20px;text-align:center','\u{1F9ED} Journey'));
   const ev=jrEvent(), jl=jrLvl(); let b=box(); b.appendChild(mkE('div','font-weight:900',ev.on?'\u{1F389} Mega Weekend: +50% coins!':(ev.m?'\u26A1 Today: +'+Math.round(ev.m*100)+'% coins':'\u{1F389} Next Mega Weekend: '+jrNextWk()))); b.appendChild(mkE('div','font-size:12px;opacity:.9','Journey coin bonus: +'+Math.round(jrBonus()*100)+'%'));
+  { const L=lgLv(), cost=lgCost(L); sec('Legend Path'); const lb=box(); lb.style.border='2px solid #ffd447'; lb.appendChild(mkE('div','font-weight:900;font-size:17px','\u{1F451} Level '+L+' - '+lgTitle(L))); lb.appendChild(mkE('div','font-size:12px;opacity:.9','+'+Math.min(100,L)+'% run coins'+(L>=100?' (max)':'')+'  -  Next: +1%'+((L+1)%5===0?' and 10 gourmet treats':'')));
+    btn(lb,'ASCEND TO LEVEL '+(L+1)+' - '+cost.toLocaleString()+' coins',coins>=cost,()=>{ if(!spendK('lg:'+(L+1),cost)){ T('Not enough coins.'); return; } H.lg=L+1; if((L+1)%5===0) give('f:gourmet:10',1); invSave(); try{ refreshMenu(); }catch(e){} T('Legend level '+(L+1)+': '+lgTitle(L+1)+'!'); again(); }); if(coins<cost) lb.appendChild(mkE('div','font-size:12px;color:#ffd447;margin-top:4px','Need '+(cost-coins).toLocaleString()+' more')); }
   { const d=todayKey(); if(!H.rc||H.rc.d!==d) H.rc={d:d,p0:jrCur('p'),c:0}; const runs=jrCur('p')-H.rc.p0, th=i=>i<5?[5,15,30,60,100][i]:100+25*(i-4), rw=i=>i<5?[10000,25000,50000,100000,200000][i]:200000+25000*(i-4), ci=H.rc.c|0;
     sec('Run chests'); b=box(); b.appendChild(mkE('div','font-weight:900','Runs today: '+runs)); b.appendChild(mkE('div','font-size:12px;opacity:.9','Place payouts +'+Math.round((jrAct()-1)*100)+'% today'));
     const nx=th(ci); const bar2=mkE('div','height:12px;background:rgba(255,255,255,.15);border-radius:8px;margin:6px 0;overflow:hidden'); bar2.appendChild(mkE('div','height:100%;width:'+Math.min(100,Math.round(100*runs/nx))+'%;background:linear-gradient(#5fe38a,#25b85a)')); b.appendChild(bar2); b.appendChild(mkE('div','font-size:11px;opacity:.8','Chest '+(ci+1)+' opens at '+nx+' runs: '+rw(ci).toLocaleString()+' coins'));
