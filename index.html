@@ -539,7 +539,7 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 
 <div class="screen" id="menu">
   <h1>TAP <span>RUSH</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.55.0</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.56.0</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -4503,7 +4503,7 @@ function petStage(p){ let s=0; for(let i=0;i<4;i++) if(p.xp>=STX[i]) s=i; return
 function specOf(sp,pi,hue,stage,style,acc){ const d=PSP[sp], pal=d.pal[(pi||0)%4], h=hue||0; const c1=h?hsAdj(pal[1],h,0):pal[1], c2=h?hsAdj(pal[2],h,0):pal[2]; return {sp:sp,pi:(pi||0)%4,hue:h,col1:c1,col2:c2,col3:d.c3||shadeHex(c1,.5),m:d.m,mane:d.mane,stage:stage===undefined?2:stage,style:style||0,acc:acc||[]}; }
 function petGrow(p){ const s=petStage(p); return s>=3?3:s+Math.max(0,Math.min(1,(p.xp-STX[s])/(STX[s+1]-STX[s]))); }
 function petSpec(p,over){ return Object.assign(specOf(p.sp,p.pi,p.hue,petStage(p),p.style,p.acc),(over&&over.stage!==undefined?{}:{gr:petGrow(p)}),over||{}); }
-function petMult(){ let m=1; PETS.forEach(p=>{ if(!p.free) m+=PSP[p.sp].bonus; }); m=Math.min(m,1.5); try{ const a=petActive(); if(a&&window.calPetDays&&window.calPetDays().indexOf(a.sp)>=0) m+=.25; if(a&&window.skBonus&&window.skBonus(a.sp)) m+=.05; }catch(e){} return m; }
+function petMult(){ let m=1; PETS.forEach(p=>{ if(!p.free) m+=PSP[p.sp].bonus; }); m=Math.min(m,1.5); try{ const a=petActive(); if(a&&window.calPetDays&&window.calPetDays().indexOf(a.sp)>=0) m+=.25; if(a&&window.skBonus&&window.skBonus(a.sp)) m+=.05; if(a) m+=.02*Math.min(15,a.sr|0); }catch(e){} return m; }
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 function petTick(p,now){
   now=now||Date.now(); const h=Math.max(0,(now-(p.ts||now))/36e5); if(h<0.0008) return;
@@ -5058,7 +5058,7 @@ function persOf(p){ let h=0; const s=p.sp+(p.id||''); for(let i=0;i<s.length;i++
 function bondLv(p){ let l=0; for(let i=0;i<5;i++) if((p.bond||0)>=BONDX[i]) l=i; return l; }
 function cozy(){ const h=INV.home||{}; const n=(h.items||h.on||[]).length; return n>=6?2:n>=3?1:0; }
 function bondAdd(p,n){ if(!p) return; const l0=bondLv(p); p.bond=(p.bond||0)+n+(n>0?cozy():0); const l1=bondLv(p); petsSave(); return l1>l0?BONDN[l1]:null; }
-function abilOf(p){ if(!p) return null; const k=PAB[p.sp]; if(!k) return null; const T=PSP[p.sp].tier; const bl=bondLv(p); let lvl=T+(bl>=3?1:0); const weak=p.hun<20; if(weak) lvl--; lvl=Math.max(1,Math.min(6,lvl)); const A=AB[k], pw=Math.min(10,p.pw|0), vv=Math.round(A.v[lvl-1]*(1+.1*pw)), need=Math.round(A.base*(1-.07*(lvl-1))*(1-Math.min(.3,.04*pw))); return {k:k,n:A.n,lvl:lvl,v:vv,need:need,weak:weak,sleep:!!p.sleep,d:A.d(vv)+' Recharges in '+need+'s.'+(pw?' Pet Day upgrades: '+pw+'.':'')}; }
+function abilOf(p){ if(!p) return null; const k=PAB[p.sp]; if(!k) return null; const T=PSP[p.sp].tier; const bl=bondLv(p); let lvl=T+(bl>=3?1:0); const weak=p.hun<20; if(weak) lvl--; lvl=Math.max(1,Math.min(6,lvl)); const A=AB[k], pw=Math.min(10,p.pw|0), vv=Math.round(A.v[lvl-1]*(1+.1*pw+.05*Math.min(15,p.sr|0))), need=Math.round(A.base*(1-.07*(lvl-1))*(1-Math.min(.3,.04*pw))); return {k:k,n:A.n,lvl:lvl,v:vv,need:need,weak:weak,sleep:!!p.sleep,d:A.d(vv)+' Recharges in '+need+'s.'+(pw?' Pet Day upgrades: '+pw+'.':'')+((p.sr|0)?' Evolution stars: '+(p.sr|0)+'.':'')}; }
 function paInit(g){
   g.pa=null; try{ pfxReset(); }catch(e){} if(g.mode==='daily'||(g.mode==='challenge'&&!g.pow)) return;
   const p=petRunner(); const a=abilOf(p); if(!a||a.sleep) return;
@@ -6250,7 +6250,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.55.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.56.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
@@ -6431,6 +6431,20 @@ function jrCur(m){ const H=homeData(); return m==='p'?(+store.get('tr2_plays',0)
 function jrXp(n){ const H=homeData(); H.mx=(H.mx|0)+n; }
 function jrLvl(){ const H=homeData(); let x=(H.mx|0)+5*jrCur('p'), l=0; while(l<2000&&x>=200+100*l){ x-=200+100*l; l++; } return {l:l,into:x,need:200+100*l}; }
 function jrAct(){ try{ const H=homeData(); if(!H.rc||H.rc.d!==todayKey()) H.rc={d:todayKey(),p0:jrCur('p'),c:0}; return 1+Math.min(1,.1*Math.max(0,jrCur('p')-H.rc.p0)); }catch(e){ return 1; } }
+function evCost(p){ const pr=PSP[p.sp]?PSP[p.sp].price:20000; return Math.round(Math.max(1000000,pr*20)*Math.pow(1.6,p.sr|0)/1000)*1000; }
+function evTag(n){ return n<1?'Rookie':(n<5?'Trained':(n<10?'Elite':(n<15?'Champion':'Mythic'))); }
+function evUI(){ document.querySelectorAll('.evOv').forEach(x=>x.remove()); const mkE=(tag,css,t)=>{ const e=document.createElement(tag); if(css) e.style.cssText=css; if(t!==undefined) e.textContent=t; return e; };
+  const ov=mkE('div','position:fixed;inset:0;z-index:100600;background:rgba(5,3,25,.9);display:flex;align-items:center;justify-content:center;padding:10px'); ov.className='evOv'; ov.onclick=e=>{ if(e.target===ov) ov.remove(); };
+  const card=mkE('div','width:min(420px,100%);max-height:92vh;overflow:auto;background:linear-gradient(#2b1f7a,#171050);border:2px solid #ffd447;border-radius:20px;padding:14px;color:#fff;font-family:system-ui,sans-serif'); ov.appendChild(card);
+  card.appendChild(mkE('div','font-weight:900;font-size:20px;text-align:center','\u2B50 Pet Evolution'));
+  card.appendChild(mkE('div','font-size:12px;text-align:center;opacity:.85;margin:4px 0 10px','Each star: +2% run coins and +5% power strength when this pet is active. Up to 15 stars.'));
+  PETS.slice().sort((a,b)=>(b.sr|0)-(a.sr|0)).forEach(p=>{ const st=p.sr|0, row=mkE('div','display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);border-radius:14px;padding:8px;margin-bottom:8px'+(st>=10?';border:2px solid #ffd447':''));
+    let im=''; try{ im=thumb(p.sp,p.pi,2); }catch(e){} const i=mkE('img','width:56px;height:56px;object-fit:contain;flex:none'); if(im) i.src=im; row.appendChild(i);
+    const t=mkE('div','flex:1;min-width:0'); t.appendChild(mkE('div','font-weight:900;font-size:14px',p.name+'  -  '+evTag(st))); t.appendChild(mkE('div','color:#ffd447;font-size:14px;letter-spacing:1px','\u2605'.repeat(st)+'\u2606'.repeat(Math.min(5,15-st)))); t.appendChild(mkE('div','font-size:11px;opacity:.85',st+' / 15  -  +'+(st*2)+'% coins')); row.appendChild(t);
+    if(st>=15) row.appendChild(mkE('div','font-weight:900;color:#5fe38a;font-size:12px','MAX')); else { const c=evCost(p), ok=coins>=c; const b=mkE('button','border:0;border-radius:10px;padding:8px 10px;font-weight:900;font-size:12px;cursor:pointer;flex:none;background:'+(ok?'linear-gradient(#ffe08a,#e8a020);color:#4a2c00':'#555;color:#bbb'),'EVOLVE\n'+(c>=1e6?(c/1e6).toFixed(c%1e6?1:0)+'M':c.toLocaleString())); b.style.whiteSpace='pre'; b.onclick=()=>{ if(!ok){ socToastNow('Need '+(c-coins).toLocaleString()+' more coins.'); return; } if(!spendK('evo:'+p.id+':'+(st+1),c)){ socToastNow('Not enough coins.'); return; } p.sr=st+1; try{ petsSave(); refreshMenu(); }catch(e){} socToastNow(p.name+' reached '+(st+1)+' stars: '+evTag(st+1)+'!'); evUI(); }; row.appendChild(b); }
+    card.appendChild(row); });
+  const cl=mkE('button','width:100%;padding:12px;border:0;border-radius:11px;font-weight:900;cursor:pointer;margin-top:6px;background:#333;color:#fff','CLOSE'); cl.onclick=()=>ov.remove(); card.appendChild(cl); document.body.appendChild(ov); }
+window.evUI=evUI;
 function lgLv(){ return Math.max(0,homeData().lg|0); }
 function lgCost(l){ return Math.round(1500000*Math.pow(1.28,l)/1000)*1000; }
 function lgTitle(l){ return l<1?'No rank yet':(l<5?'Bronze Legend':(l<10?'Silver Legend':(l<15?'Gold Legend':(l<20?'Platinum Legend':(l<30?'Diamond Legend':(l<50?'Mythic Legend':'Immortal Legend')))))); }
@@ -6460,6 +6474,7 @@ function jrUI(){ const old=document.querySelector('.wdOv>div'); const sc0=old?ol
   const ev=jrEvent(), jl=jrLvl(); let b=box(); b.appendChild(mkE('div','font-weight:900',ev.on?'\u{1F389} Mega Weekend: +50% coins!':(ev.m?'\u26A1 Today: +'+Math.round(ev.m*100)+'% coins':'\u{1F389} Next Mega Weekend: '+jrNextWk()))); b.appendChild(mkE('div','font-size:12px;opacity:.9','Journey coin bonus: +'+Math.round(jrBonus()*100)+'%'));
   { const L=lgLv(), cost=lgCost(L); sec('Legend Path'); const lb=box(); lb.style.border='2px solid #ffd447'; lb.appendChild(mkE('div','font-weight:900;font-size:17px','\u{1F451} Level '+L+' - '+lgTitle(L))); lb.appendChild(mkE('div','font-size:12px;opacity:.9','+'+Math.min(100,L)+'% run coins'+(L>=100?' (max)':'')+'  -  Next: +1%'+((L+1)%5===0?' and 10 gourmet treats':'')));
     btn(lb,'ASCEND TO LEVEL '+(L+1)+' - '+cost.toLocaleString()+' coins',coins>=cost,()=>{ if(!spendK('lg:'+(L+1),cost)){ T('Not enough coins.'); return; } H.lg=L+1; if((L+1)%5===0) give('f:gourmet:10',1); invSave(); try{ refreshMenu(); }catch(e){} T('Legend level '+(L+1)+': '+lgTitle(L+1)+'!'); again(); }); if(coins<cost) lb.appendChild(mkE('div','font-size:12px;color:#ffd447;margin-top:4px','Need '+(cost-coins).toLocaleString()+' more')); }
+  { sec('Pet Evolution'); const eb=box(); const tot=PETS.reduce((s,p)=>s+(p.sr|0),0); eb.appendChild(mkE('div','font-weight:900','\u2B50 '+tot+' stars across '+PETS.length+' pets')); eb.appendChild(mkE('div','font-size:12px;opacity:.9','+2% run coins per star on your active pet')); btn(eb,'OPEN EVOLUTION',true,()=>evUI()); }
   { const d=todayKey(); if(!H.rc||H.rc.d!==d) H.rc={d:d,p0:jrCur('p'),c:0}; const runs=jrCur('p')-H.rc.p0, th=i=>i<5?[5,15,30,60,100][i]:100+25*(i-4), rw=i=>i<5?[10000,25000,50000,100000,200000][i]:200000+25000*(i-4), ci=H.rc.c|0;
     sec('Run chests'); b=box(); b.appendChild(mkE('div','font-weight:900','Runs today: '+runs)); b.appendChild(mkE('div','font-size:12px;opacity:.9','Place payouts +'+Math.round((jrAct()-1)*100)+'% today'));
     const nx=th(ci); const bar2=mkE('div','height:12px;background:rgba(255,255,255,.15);border-radius:8px;margin:6px 0;overflow:hidden'); bar2.appendChild(mkE('div','height:100%;width:'+Math.min(100,Math.round(100*runs/nx))+'%;background:linear-gradient(#5fe38a,#25b85a)')); b.appendChild(bar2); b.appendChild(mkE('div','font-size:11px;opacity:.8','Chest '+(ci+1)+' opens at '+nx+' runs: '+rw(ci).toLocaleString()+' coins'));
