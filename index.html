@@ -539,7 +539,7 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 
 <div class="screen" id="menu">
   <h1>TAP <span>RUSH</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.58.0</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.58.1</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -1332,11 +1332,12 @@ const GLBT={"dog":[0.791,0.226,0.0,0.644,0.443,0.485,1.049,0.239,0.966,0.197,0.7
     const FC=[[2.2,1.1,.3],[2.2,.5,.6],[.5,1.6,2.2],[1.6,2.2,.5],[2.2,2,.3]];
     const cutePet=(x,y0,z,dx,dz,c,s,ph)=>{ const hop=Math.abs(Math.sin(t*9+ph))*.06*s, ey=dc([.05,.05,.08]), dl=Math.hypot(dx,dz)||1; dx/=dl; dz/=dl; nB(x,y0+.3*s+hop,z,.27*s,c,'soft'); nB(x+dx*.2*s,y0+.62*s+hop,z+dz*.2*s,.2*s,c,'soft'); nB(x+dx*.2*s-dz*.11*s,y0+.82*s+hop,z+dz*.2*s+dx*.11*s,.07*s,c,'soft'); nB(x+dx*.2*s+dz*.11*s,y0+.82*s+hop,z+dz*.2*s-dx*.11*s,.07*s,c,'soft'); nB(x+dx*.36*s-dz*.07*s,y0+.66*s+hop,z+dz*.36*s+dx*.07*s,.035*s,ey,'dark'); nB(x+dx*.36*s+dz*.07*s,y0+.66*s+hop,z+dz*.36*s-dx*.07*s,.035*s,ey,'dark'); nB(x-dx*.3*s,y0+.35*s+hop,z-dz*.3*s,.11*s,dc([2,2,2]),'soft'); const lg=Math.sin(t*10+ph)*.12*s; nB(x-dz*.15*s+dx*lg,y0+.07*s,z+dx*.15*s+dz*lg,.07*s,c,'soft'); nB(x+dz*.15*s-dx*lg,y0+.07*s,z-dx*.15*s-dz*lg,.07*s,c,'soft'); };
     const VCC=[[2,.6,.6],[.6,1.2,2],[.9,1.8,.6],[2,1.6,.4],[1.6,.7,1.9],[2,1,.5],[.9,1.8,1.8],[1.9,1.9,1.9]];
-    const bR0=(px,pz,Rb)=>{ const d=Math.hypot(px,pz), a=Math.atan2(pz,px); let best=null; isl.forEach(o=>{ const od=Math.hypot(o.x,o.z); let da=Math.abs(Math.atan2(o.z,o.x)-a); if(da>Math.PI) da=2*Math.PI-da; if(da*od<o.s*1.1+2&&od+o.s<d-Rb-4){ if(!best||od>best.od) best={od:od,s:o.s}; } }); return best?best.od+best.s*.8:Math.max(15,E*1.3); };
-    const bridge=(px,pz,Rb,ph,vs,noWalk)=>{ const d=Math.hypot(px,pz), ux=px/d, uz=pz/d, r0=bR0(px,pz,Rb), r1=d-Rb+.4, ang=Math.atan2(ux,uz), wc=dc([1.2,.8,.45]), rc=dc([1.6,1.4,1.0]); const n=Math.floor((r1-r0)/1.1);
-      for(let i=0;i<=n;i++){ const r=r0+i*1.1, x=ux*r, z=uz*r; sc.part('q',x,.1,z,.7,.05,.55,wc,wc,'wood',0,ang,0); if(i%4===0){ [-1,1].forEach(sd=>{ const lx=x+uz*.8*sd, lz=z-ux*.8*sd; cyl(sc,lx,.5,lz,.05,.5,wc,'wood'); ball(sc,lx,1.05,lz,.1,dc([2.3,1.9,.8]),'glow'); }); } }
-      [-1,1].forEach(sd=>{ sc.part('q',ux*(r0+r1)/2+uz*.8*sd,.55,uz*(r0+r1)/2-ux*.8*sd,.03,.03,(r1-r0)/2,rc,rc,'wood',0,ang,0); });
-      if(noWalk) return; const len=r1-r0, walk=(c,off,s0)=>{ const u=((t*1.5/len+off)%2), uu=u>1?2-u:u, fw=u<=1?1:-1, r=r0+uu*len; cutePet(ux*r+uz*.2*(off*7%1-.5),.12,uz*r-ux*.2*(off*7%1-.5),ux*fw,uz*fw,c,s0,off*9); };
+    const bridge=(px,pz,Rb,ph,vs,noWalk)=>{ const d0=Math.hypot(px,pz); let st=null, bs=1e9; isl.forEach(o=>{ const od=Math.hypot(o.x,o.z); if(od+o.s>d0-Rb-3) return; const dd=Math.hypot(px-o.x,pz-o.z); if(dd<bs){ bs=dd; st=o; } });
+      let SX,SZ; if(st){ const dx=px-st.x, dz=pz-st.z, dd=Math.hypot(dx,dz); SX=st.x+dx/dd*st.s*.8; SZ=st.z+dz/dd*st.s*.8; } else { const rr=Math.max(15,E*1.3); SX=px/d0*rr; SZ=pz/d0*rr; }
+      const d=Math.hypot(px-SX,pz-SZ), ux=(px-SX)/d, uz=(pz-SZ)/d, r0=0, r1=d-Rb+.4, ang=Math.atan2(ux,uz), wc=dc([1.2,.8,.45]), rc=dc([1.6,1.4,1.0]); const n=Math.floor((r1-r0)/1.1);
+      for(let i=0;i<=n;i++){ const r=r0+i*1.1, x=SX+ux*r, z=SZ+uz*r; sc.part('q',x,.1,z,.7,.05,.55,wc,wc,'wood',0,ang,0); if(i%4===0){ [-1,1].forEach(sd=>{ const lx=x+uz*.8*sd, lz=z-ux*.8*sd; cyl(sc,lx,.5,lz,.05,.5,wc,'wood'); ball(sc,lx,1.05,lz,.1,dc([2.3,1.9,.8]),'glow'); }); } }
+      [-1,1].forEach(sd=>{ sc.part('q',SX+ux*(r0+r1)/2+uz*.8*sd,.55,SZ+uz*(r0+r1)/2-ux*.8*sd,.03,.03,(r1-r0)/2,rc,rc,'wood',0,ang,0); });
+      if(noWalk) return; const len=r1-r0, walk=(c,off,s0)=>{ const u=((t*1.5/len+off)%2), uu=u>1?2-u:u, fw=u<=1?1:-1, r=r0+uu*len; cutePet(SX+ux*r+uz*.2*(off*7%1-.5),.12,SZ+uz*r-ux*.2*(off*7%1-.5),ux*fw,uz*fw,c,s0,off*9); };
       walk(dc([1.9,1.2,.6]),ph,1.4); (vs||[]).slice(0,4).forEach((v,i)=>walk(dc(VCC[v%8]),ph+.23*(i+1)+i*.11,1.3)); };
     if(R.lm>0){ const lv=Math.min(5,R.lm|0), wp=wpos(w,L), wx=wp.x, wz=wp.z, gdv=Math.min(5,R.gd|0), RS=14;
       const WCs={cozy:[1.7,1.2,.8],garden:[.5,1.6,1.1],farm:[1.7,1.1,.4],beach:[1.8,1.8,1.9],desert:[1.8,1.4,.6],snow:[1.2,1.6,2.0],candy:[2.0,.8,1.3],jungle:[.4,1.5,.6],space:[.8,.9,2.0]};
@@ -5266,6 +5267,7 @@ const HWORLDS=[['cozy','Cozy Room',0,'A warm room with a window.'],['garden','Ga
 const LANDS=[['Starter Yard',0,'Your starting space.'],['Big Yard',4000,'More room, plus a Treasure Dig patch. Fresh treasure every day.'],['Park',9000,'Even bigger, plus a Dance Stage. Tap it for a pet party.'],['Grand Park',18000,'A huge space, plus a Carousel your pets can ride.'],['Royal Estate',40000,'A huge estate. Room for every building and 10 pets.'],['Metro Estate x5',3000000,'5 times the space of the Royal Estate, with a growing city of skyscrapers.'],['Mega City x10',15000000,'10 times the space. A big skyline and room for everything.'],['Sky Nation x50',80000000,'50 times the space. A giant city nation. Your whole world gets bigger too.']];
 const DIGS=[0,3,4,6,8,10,12,15];
 function homeE(){ return PET3D.LANDE[homeData().land||0]; }
+function homeRoam(){ const E=homeE(); return homeData().world==='cozy'?E:E*1.2; }
 function homeLim(){ return homeE()-.5; }
 const HDEF={rug:[0,.5],bed:[-2.2,-1.6],ball:[1.2,1.4],plant:[-2.8,2.2],lamp:[2.9,-2.6],box:[2.5,-.6],fish:[2.6,.9],trophy:[.0,0],banner:[1.2,0],sofa:[.2,-2.6],tower:[-2.5,.3],fountain:[2.0,2.2],beanbag:[-.8,1.8],shelf:[-1.4,-2.9],tent:[-2.4,-.6],pool:[1.6,.8],tv:[.9,-2.8],slide:[2.3,-1.5],arcade:[2.9,-.3],mirror:[-1.4,0]};
 const HWALL={trophy:1.45,banner:2.35,mirror:1.9};
@@ -5414,7 +5416,7 @@ function homeStep(dt,t){ hT=t; const H=homeData(), E=homeE(), z=PET3D.zoneList(H
     if(o.ride){ const r=o.ride, a=t*.7, c=r.z; o.x=c.x+Math.cos(a)*1.15; o.z=c.z+Math.sin(a)*1.15; o.y=.95+.25*Math.sin(t*2.2); o.face=a+PI/2; o.act='idle'; if(t-r.b>r.dur){ o.ride=null; o.steps=null; o.kind=''; o.x=c.x+1.9; o.z=c.z+.3; o.y=0; o.wait=1; } return; }
     if(o.steps){ const s=o.steps[o.si]; if(!s){ o.steps=null; o.kind=o.kind==='sleep'?'':''; o.wait=1+R_()*2.5; return; }
       const dx=s.x-o.x, dz=s.z-o.z, d=Math.hypot(dx,dz); o.y+=((s.y!==undefined?s.y:homeGY(o.x,o.z))-o.y)*Math.min(1,dt*5);
-      if(d>.1){ o.act='run'; const sp=(s.sp||1.1)*dt; o.x+=dx/d*Math.min(sp,d); o.z+=dz/d*Math.min(sp,d); let df=Math.atan2(dx,dz)-o.face; df=Math.atan2(Math.sin(df),Math.cos(df)); o.face+=df*Math.min(1,dt*7); }
+      if(d>.1){ o.act='run'; const sp=(s.sp||1.1)*dt*Math.max(1.25,Math.min(3.5,E/6)); o.x+=dx/d*Math.min(sp,d); o.z+=dz/d*Math.min(sp,d); let df=Math.atan2(dx,dz)-o.face; df=Math.atan2(Math.sin(df),Math.cos(df)); o.face+=df*Math.min(1,dt*7); }
       else { o.act=s.act||'idle'; if(s.f!==undefined){ let df=s.f-o.face; df=Math.atan2(Math.sin(df),Math.cos(df)); o.face+=df*Math.min(1,dt*5); } if(s.dig&&!s.fx){ s.fx=1; hFx.push({k:'dirt',x:s.x,z:s.z+.45,b:t,life:s.dur}); } if(s.d===undefined) s.d=s.dur; s.d-=dt; if(s.d<=0){ o.si++; if(s.after) s.after(o); } }
       return; }
     o.y+=(homeGY(o.x,o.z)-o.y)*Math.min(1,dt*5); o.act='idle'; o.wait-=dt; if(o.wait>0) return;
@@ -5429,7 +5431,7 @@ function homeStep(dt,t){ hT=t; const H=homeData(), E=homeE(), z=PET3D.zoneList(H
     const st=z.find(q=>q.k==='stage'), cr=z.find(q=>q.k==='car');
     if(r<.64&&st&&!hPets.some(w=>w!==o&&w.kind==='dance')){ homeAssign(o,[{x:st.x+(R_()*2-1)*.5,z:st.z+(R_()*2-1)*.5,y:.26,act:'cheer',dur:7}],'dance'); return; }
     if(r<.72&&cr&&!hPets.some(w=>w.ride||w.kind==='ride')){ homeAssign(o,[{x:cr.x+1.8,z:cr.z,act:'run',dur:0,after:q=>{ q.ride={b:t,dur:12,z:cr}; }}],'ride'); return; }
-    for(let k=0;k<8;k++){ const x=(R_()*2-1)*(E-.9), zz=(R_()*2-1)*(E-.9); if((!H.items.some(q=>!HWALL[q.id]&&Math.hypot(q.x-x,q.z-zz)<1.0)&&!cityHit(x,zz))||k===7){ homeAssign(o,[{x:x,z:zz,act:'idle',dur:0}],'walk'); o.wait=0; break; } } }); }
+    for(let k=0;k<8;k++){ const x=(R_()*2-1)*(homeRoam()-.5), zz=(R_()*2-1)*(homeRoam()-.5); if((!H.items.some(q=>!HWALL[q.id]&&Math.hypot(q.x-x,q.z-zz)<1.0)&&!cityHit(x,zz))||k===7){ homeAssign(o,[{x:x,z:zz,act:'idle',dur:0}],'walk'); o.wait=0; break; } } }); }
 function curScr(){ const e=document.querySelector('.screen:not(.hidden)'); return e?e.id:''; }
 function walkNear(){ const H=homeData(), o=hPets.find(q=>q.p===petActive()); if(!o) return null; let best=null, bd=1e9; const C=(x,z,r,lab,fn)=>{ const d=Math.hypot(o.x-x,o.z-z); if(d<r&&d<bd){ bd=d; best={lab:lab,fn:fn}; } };
   H.dig.spots.forEach(sp=>C(sp.x,sp.z,1.4,'Dig!',()=>homeDig(sp,o))); PET3D.zoneList(H.land).forEach(z=>{ if(z.k==='stage') C(z.x,z.z,z.r+.6,'Dance party!',()=>homeStage()); else if(z.k==='car') C(z.x,z.z,z.r+.6,'Ride!',()=>homeRide(o)); });
@@ -5568,12 +5570,12 @@ function homeZR(){ return PET3D.zoneRects(homeZn(),homeE()); }
 function homeCap(){ return Math.min(10,5+homeZn().length+(homeWild()?2:0)); }
 function homeWild(){ const H=homeData(); H.wild=H.wild||{}; return H.wild[H.world]?1:0; }
 function homeWR(){ if(!homeWild()) return null; const xe=PET3D.zoneExt(homeZn(),homeE()); return {x0:xe+.3,x1:xe+10.7,z0:-5.1,z1:5.1,cx:xe+5.5,cz:0,xe:xe}; }
-function homeExplore(o){ const wr=homeWR(); if(!wr) return; const st=[]; for(let i=0;i<3;i++) st.push({x:wr.cx+(R_()*2-1)*3.8,z:(R_()*2-1)*3.8,act:'run',dur:0,sp:1.4}); st.push({x:wr.cx+(R_()*2-1)*3.8,z:(R_()*2-1)*3.8,act:'idle',dur:1.4}); homeAssign(o,st,'wild'); }
-function homeRectsAll(){ const E=homeE(), L=E-.25, rs=[{x0:-L,x1:L,z0:-L,z1:L}]; const zr=homeZR(); const wr=homeWR(); if(wr) rs.push({x0:wr.x0-.3,x1:wr.x1,z0:wr.z0,z1:wr.z1}); if(zr.length||wr){ const xe=PET3D.zoneExt(homeZn(),E); rs.push({x0:E-.3,x1:xe+.4,z0:-.8,z1:.8}); zr.forEach(q=>rs.push({x0:q.x-2.6,x1:q.x+2.6,z0:q.z-2.7,z1:q.z+2.7})); } return rs; }
+function homeExplore(o){ const wr=homeWR(); if(!wr) return; const st=[]; for(let i=0;i<3;i++) st.push({x:wr.cx+(R_()*2-1)*4.8,z:(R_()*2-1)*4.5,act:'run',dur:0,sp:1.4}); st.push({x:wr.cx+(R_()*2-1)*3.8,z:(R_()*2-1)*3.8,act:'idle',dur:1.4}); homeAssign(o,st,'wild'); }
+function homeRectsAll(){ const E=homeE(), L=homeRoam()-.25, rs=[{x0:-L,x1:L,z0:-L,z1:L}]; const zr=homeZR(); const wr=homeWR(); if(wr) rs.push({x0:wr.x0-.3,x1:wr.x1,z0:wr.z0,z1:wr.z1}); if(zr.length||wr){ const xe=PET3D.zoneExt(homeZn(),E); rs.push({x0:E-.3,x1:xe+.4,z0:-.8,z1:.8}); zr.forEach(q=>rs.push({x0:q.x-2.6,x1:q.x+2.6,z0:q.z-2.7,z1:q.z+2.7})); } return rs; }
 function cityHit(x,z){ try{ const H=homeData(); return PET3D.cityList(H.land).some(b=>Math.abs(x-b.x)<b.w+.7&&Math.abs(z-b.z)<b.d+.7); }catch(e){ return false; } }
 function homeWalkable(x,z){ return homeRectsAll().some(r=>x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1)||homeVWalk(x,z); }
 function homeSnap(x,z){ let bx=x,bz=z,bd=1e9; { const v=homeVSnap(x,z); if(v&&v.p&&v.d<.5){ return v.p; } } homeRectsAll().forEach(r=>{ const cx=Math.max(r.x0,Math.min(r.x1,x)), cz=Math.max(r.z0,Math.min(r.z1,z)), d=Math.hypot(cx-x,cz-z); if(d<bd){ bd=d; bx=cx; bz=cz; } }); return [bx,bz]; }
-function homeAreaOf(x,z){ const E=homeE(); if(Math.abs(x)<=E+.05&&Math.abs(z)<=E+.05) return -1; const wr=homeWR(); if(wr&&x>=wr.x0-.1) return 100; const zr=homeZR(); for(let i=0;i<zr.length;i++){ if(Math.abs(x-zr[i].x)<=2.65&&Math.abs(z-zr[i].z)<=2.65) return i; } return -2; }
+function homeAreaOf(x,z){ const E=homeRoam(); if(Math.abs(x)<=E+.05&&Math.abs(z)<=E+.05) return -1; const wr=homeWR(); if(wr&&x>=wr.x0-.1) return 100; const zr=homeZR(); for(let i=0;i<zr.length;i++){ if(Math.abs(x-zr[i].x)<=2.65&&Math.abs(z-zr[i].z)<=2.65) return i; } return -2; }
 function homeRoute(o,steps){ if(!homeZn().length&&!homeWild()) return steps; const out=[]; let cx=o.x, cz=o.z; steps.forEach(s=>{ const a=homeAreaOf(cx,cz), b=homeAreaOf(s.x,s.z); if(a!==b){ if(a>=0) out.push({x:cx,z:0,act:'run',dur:0,sp:1.6}); if(b>=0) out.push({x:s.x,z:0,act:'run',dur:0,sp:1.6}); } out.push(s); cx=s.x; cz=s.z; }); return out; }
 function zEff(o,id0){ const id=ZMAP[id0]||id0; const p=o.p; if(p.friend) return; const d=todayKey(); if(!p.zv||p.zv.d!==d) p.zv={d:d}; const n=(p.zv[id]||0)+1, cap={kitchen:3,bedroom:3,living:3,pool:3,play:3,school:1,hospital:1,hotel:1,cinema:2}[id]||2; if(n>cap) return; p.zv[id]=n;
   if(id==='kitchen') p.hun=cl(p.hun+6,0,100); else if(id==='bedroom') p.ene=cl(p.ene+12,0,100); else if(id==='living') p.hap=cl(p.hap+5,0,100); else if(id==='pool') p.hap=cl(p.hap+7,0,100); else if(id==='play'){ p.hap=cl(p.hap+7,0,100); p.ene=cl(p.ene-2,0,100); } else if(id==='school'){ try{ petXpAdd(p,15); }catch(e){} p.hap=cl(p.hap-2,0,100); } else if(id==='hospital'){ p.hun=Math.max(p.hun,70); p.hap=Math.max(p.hap,70); p.ene=Math.max(p.ene,70); } else if(id==='hotel'){ p.ene=cl(p.ene+25,0,100); p.hap=cl(p.hap+12,0,100); } else if(id==='cinema') p.hap=cl(p.hap+8,0,100); else if(id==='field'){ p.hun=cl(p.hun+22,0,100); p.hap=cl(p.hap+4,0,100); if(Math.random()<.5){ const k=Math.random()<.7?'kibble':'treat'; INV.food[k]=(INV.food[k]|0)+1; invSave(); try{ toast(p.name+' found a '+k+' in the field!'); }catch(e){} } }
@@ -6034,6 +6036,7 @@ function vaultRemove(key){ const p=key.split(':'), t=p[0], id=p[1]; const H=home
   else if(t==='hworld'){ H.worlds=(H.worlds||[]).filter(x=>x!==id); if(H.world===id) H.world='cozy'; invSave(); }
   else if(t==='zone'){ H.zn=H.zn||{}; if(H.zn[id]) H.zn[id]=H.zn[id].filter(x=>x!==p[2]); invSave(); }
   else if(t==='wild'){ if(H.wild) delete H.wild[id]; invSave(); }
+  else if(t==='lg'){ const H2=homeData(); if((H2.lg|0)>=+id) H2.lg=Math.max(0,+id-1); invSave(); }
   else if(t==='land'){ const i=+p[2]; if(vLand(id)>=i) vSetLand(id,i-1); invSave(); } }
 function vaultLocalKeys(){ const k=[]; const H=homeData();
   SKINS.forEach(s=>{ if(s.p>0&&skinsOwned.indexOf(s.id)>=0) k.push('skin:'+s.id); }); OUTF.forEach(a=>{ if(INV.acc.indexOf(a[0])>=0) k.push('acc:'+a[0]); }); BGS.forEach(b=>{ if(b[2]>0&&INV.bgs.indexOf(b[0])>=0) k.push('bg:'+b[0]); });
@@ -6274,7 +6277,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.58.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.58.1')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
@@ -6477,7 +6480,7 @@ function evPop(p,lv){ const mkE=(tag,css,t)=>{ const e=document.createElement(ta
   const b=mkE('button','width:100%;padding:12px;border:0;border-radius:11px;font-weight:900;font-size:15px;cursor:pointer;background:linear-gradient(#5fe38a,#25b85a);color:#073','AMAZING!'); b.onclick=()=>{ ov.remove(); evUI(); }; card.appendChild(b); document.body.appendChild(ov); }
 window.evUI=evUI;
 function lgLv(){ return Math.max(0,homeData().lg|0); }
-function lgCost(l){ return Math.round(250000*Math.pow(1.17,l)/1000)*1000; }
+function lgCost(l){ return Math.min(2000000000,Math.round(250000*Math.pow(1.17,l)/1000)*1000); }
 function lgTitle(l){ return l<1?'No rank yet':(l<5?'Bronze Legend':(l<10?'Silver Legend':(l<15?'Gold Legend':(l<20?'Platinum Legend':(l<30?'Diamond Legend':(l<50?'Mythic Legend':'Immortal Legend')))))); }
 window.lgLv=lgLv; window.lgTitle=lgTitle;
 function jrBonus(){ const H=homeData(); return Math.min(2,.02*lgLv())+Math.min(.25,.005*jrLvl().l)+Math.min(.2,.001*((H.rl||[]).length))+jrEvent().m; }
