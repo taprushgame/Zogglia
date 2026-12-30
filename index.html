@@ -532,7 +532,9 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 @keyframes v25slide{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
 .v25rays{animation:none!important}
 </style>
-</head>
+<style>.hpill .hplus{margin-left:6px;width:22px;height:22px;border-radius:50%;background:linear-gradient(#5be15b,#2aa52a);border:2px solid #fff;color:#fff;font:900 16px/18px system-ui;text-align:center;box-shadow:0 2px 0 #146014;flex:none}
+.coinPlus{margin-left:8px!important;width:26px!important;min-width:0!important;height:26px!important;border-radius:50%!important;border:2px solid #fff!important;background:linear-gradient(#5be15b,#2aa52a)!important;color:#fff!important;font:900 18px/1 system-ui!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;box-shadow:0 2px 0 #146014!important;vertical-align:middle}
+</style></head>
 <body>
 <div id="zSplash"><div class="zsBg"></div><div class="zsSp"></div><div class="zsBox"><img id="zsImg" src="splash.jpg" alt="Zogglia" draggable="false"></div><div class="zsBar"><i></i></div><div class="zsTap">TAP TO START</div></div>
 <style>
@@ -569,7 +571,7 @@ s.addEventListener('pointerdown',go);var im=document.getElementById('zsImg');im.
 
 <div class="screen" id="menu">
   <h1>ZOG<span>GLIA</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.61.0</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.62.0</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -754,6 +756,7 @@ s.addEventListener('pointerdown',go);var im=document.getElementById('zsImg');im.
 <div class="screen hidden" id="shopScreen">
   <h2>Shop</h2>
   <div class="coinbar">Coins <b id="shopCoins">0</b></div>
+  <button class="primary" id="shopGetCoins" style="margin:6px auto;display:block;width:230px;font-size:17px">★ GET COINS</button>
   <div class="durrow" id="shopTabs"></div>
   <div id="shopList"></div>
   <p class="pmsg" id="shopMsg"></p>
@@ -1273,8 +1276,10 @@ const GLBT={"dog":[0.791,0.226,0.0,0.644,0.443,0.485,1.049,0.239,0.966,0.197,0.7
     else if(w==='space'){ [[X+4,6],[X+10,9],[X+16,12]].forEach((rg,ri)=>{ for(let k=0;k<rg[1];k++){ const a=k/rg[1]*PI2+ri*.5; P.push([Math.cos(a)*rg[0],Math.sin(a)*rg[0],1.2+H(ri*20+k,1)*1.2]); } }); }
     else if(w==='cozy'){ [X+3.5,X+10.2].forEach((R0,ri)=>{ const st=6.8; for(let u=-R0;u<=R0+.1;u+=st){ [[R0,u],[-R0,u],[u,R0],[u,-R0]].forEach((q,qi)=>{ if(Math.abs(q[0])===Math.abs(q[1])&&qi>1) return; P.push([q[0],q[1],2.0+H(ri*50+u+qi,1)*.6]); }); } }); }
     return P; }
+  function vik(e){ return Math.min(1.8,Math.max(1,Math.pow(e/3.4,.4))); }
+  function vbk(e){ return Math.min(2,Math.max(1,Math.pow(e/3.4,.45))); }
   function vlay(w,E,zi,wild){ const pal=VPAL[w]; if(!pal) return null; const X=Math.max(E*1.8+.6,(zi.length||wild)?zoneExt(zi,E)+(wild?10.7:0)+1.2:0)+1.2, isl=[], roads=[];
-    vpos(w,X).forEach(q=>{ if(isl.length>=36) return; if(Math.hypot(q[0],q[1])<X+.6) return; if(isl.every(o=>Math.hypot(o.x-q[0],o.z-q[1])>=o.s+q[2]+.7)) isl.push({x:q[0],z:q[1],s:q[2],i:isl.length}); });
+    vpos(w,X).forEach(q=>{ if(isl.length>=36) return; if(Math.hypot(q[0],q[1])<X+.6) return; if(isl.every(o=>Math.hypot(o.x-q[0],o.z-q[1])>=o.s+q[2]+.7)) isl.push({x:q[0],z:q[1],s:q[2]*vik(E),i:isl.length}); });
     const pr=[]; for(let i=0;i<isl.length;i++) for(let j=i+1;j<isl.length;j++){ const d=Math.hypot(isl[j].x-isl[i].x,isl[j].z-isl[i].z); pr.push([d,i,j]); } pr.sort((u,v)=>u[0]-v[0]);
     const uf=isl.map((_,i)=>i), fd=i=>{ while(uf[i]!==i){ uf[i]=uf[uf[i]]; i=uf[i]; } return i; }, deg=isl.map(()=>0); const add=(i,j)=>{ const A=isl[i], B=isl[j], d=Math.hypot(B.x-A.x,B.z-A.z), ux=(B.x-A.x)/d, uz=(B.z-A.z)/d; roads.push({i:i,j:j,a:[A.x+ux*A.s*.55,A.z+uz*A.s*.55],b:[B.x-ux*B.s*.55,B.z-uz*B.s*.55]}); deg[i]++; deg[j]++; };
     pr.forEach(q=>{ const i=q[1], j=q[2]; if(fd(i)!==fd(j)){ uf[fd(i)]=fd(j); add(i,j); } else if(q[0]<7.4&&deg[i]<3&&deg[j]<3){ add(i,j); } });
@@ -1302,7 +1307,7 @@ const GLBT={"dog":[0.791,0.226,0.0,0.644,0.443,0.485,1.049,0.239,0.966,0.197,0.7
       const nx=Math.cos(ang), nz=-Math.sin(ang); [-1,1].forEach(sd=>{ sc.part('q',mx+nx*.4*sd,.28,mz+nz*.4*sd,.03,.03,d/2,railC,railC,'wood',0,ang,0); }); const n=Math.max(2,Math.floor(d/2.2)); for(let k=0;k<=n;k++){ const f=k/n, px=ax+dx*f, pz=az+dz*f; [-1,1].forEach(sd=>{ sc.part('y',px+nx*.4*sd,.17,pz+nz*.4*sd,.04,.14,.04,edgeC,edgeC,'wood'); }); if(pal.water&&k%3===0) sc.part('y',px,-.8,pz,.07,.8,.07,edgeC,edgeC,'wood'); } };
     L.roads.forEach(r=>road(r.a[0],r.a[1],r.b[0],r.b[1]));
     const il=R.il||{}, TC=[[.3,1.6,.4],[1.8,1.5,.3],[1.9,.3,.45]];
-    isl.forEach(o=>{ const i=o.i, s=o.s; sc.push(o.x,0,o.z);
+    const ISK=vik(E); isl.forEach(o=>{ const i=o.i, s=o.s/ISK; sc.push(o.x,0,o.z,0,0,0,ISK,ISK,ISK);
       if(pal.water) cyl(sc,0,-1.49,0,s+.7,.03,[2.2*dim,2.3*dim,2.4*dim],'soft');
       cyl(sc,0,-.95,0,s,.95,side,'soft'); cyl(sc,0,.02,0,s+.1,.07,dc([pal.top[0]*1.12,pal.top[1]*1.12,pal.top[2]*1.12]),'soft'); cyl(sc,0,.1,0,s*.97,.06,top,'soft');
       if(s>1.9){ cyl(sc,0,.3,0,s*.62,.14,top2,'soft'); cyl(sc,0,.18,0,s*.64,.05,side,'soft'); }
@@ -1362,11 +1367,11 @@ const GLBT={"dog":[0.791,0.226,0.0,0.644,0.443,0.485,1.049,0.239,0.966,0.197,0.7
     const FC=[[2.2,1.1,.3],[2.2,.5,.6],[.5,1.6,2.2],[1.6,2.2,.5],[2.2,2,.3]];
     const cutePet=(x,y0,z,dx,dz,c,s,ph)=>{ const hop=Math.abs(Math.sin(t*9+ph))*.06*s, ey=dc([.05,.05,.08]), dl=Math.hypot(dx,dz)||1; dx/=dl; dz/=dl; nB(x,y0+.3*s+hop,z,.27*s,c,'soft'); nB(x+dx*.2*s,y0+.62*s+hop,z+dz*.2*s,.2*s,c,'soft'); nB(x+dx*.2*s-dz*.11*s,y0+.82*s+hop,z+dz*.2*s+dx*.11*s,.07*s,c,'soft'); nB(x+dx*.2*s+dz*.11*s,y0+.82*s+hop,z+dz*.2*s-dx*.11*s,.07*s,c,'soft'); nB(x+dx*.36*s-dz*.07*s,y0+.66*s+hop,z+dz*.36*s+dx*.07*s,.035*s,ey,'dark'); nB(x+dx*.36*s+dz*.07*s,y0+.66*s+hop,z+dz*.36*s-dx*.07*s,.035*s,ey,'dark'); nB(x-dx*.3*s,y0+.35*s+hop,z-dz*.3*s,.11*s,dc([2,2,2]),'soft'); const lg=Math.sin(t*10+ph)*.12*s; nB(x-dz*.15*s+dx*lg,y0+.07*s,z+dx*.15*s+dz*lg,.07*s,c,'soft'); nB(x+dz*.15*s-dx*lg,y0+.07*s,z-dx*.15*s-dz*lg,.07*s,c,'soft'); };
     const VCC=[[2,.6,.6],[.6,1.2,2],[.9,1.8,.6],[2,1.6,.4],[1.6,.7,1.9],[2,1,.5],[.9,1.8,1.8],[1.9,1.9,1.9]];
-    const bridge=(px,pz,Rb,ph,vs,noWalk)=>{ const d0=Math.hypot(px,pz); let st=null, bs=1e9; isl.forEach(o=>{ const od=Math.hypot(o.x,o.z), dd=Math.hypot(px-o.x,pz-o.z)+(od+o.s>d0-Rb-3?1000:0); if(dd<bs){ bs=dd; st=o; } });
+    const BK=vbk(E); const bridge=(px,pz,Rb,ph,vs,noWalk)=>{ const d0=Math.hypot(px,pz); let st=null, bs=1e9; isl.forEach(o=>{ const od=Math.hypot(o.x,o.z), dd=Math.hypot(px-o.x,pz-o.z)+(od+o.s>d0-Rb-3?1000:0); if(dd<bs){ bs=dd; st=o; } });
       let SX,SZ; if(st){ const dx=px-st.x, dz=pz-st.z, dd=Math.hypot(dx,dz); SX=st.x+dx/dd*st.s*.8; SZ=st.z+dz/dd*st.s*.8; } else { const rr=Math.max(15,E*1.3); SX=px/d0*rr; SZ=pz/d0*rr; }
       const d=Math.hypot(px-SX,pz-SZ), ux=(px-SX)/d, uz=(pz-SZ)/d, r0=0, r1=d-Rb+.4, ang=Math.atan2(ux,uz), wc=dc([1.2,.8,.45]), rc=dc([1.6,1.4,1.0]); const n=Math.floor((r1-r0)/1.1);
-      for(let i=0;i<=n;i++){ const r=r0+i*1.1, x=SX+ux*r, z=SZ+uz*r; sc.part('q',x,.1,z,.7,.05,.55,wc,wc,'wood',0,ang,0); if(i%4===0){ [-1,1].forEach(sd=>{ const lx=x+uz*.8*sd, lz=z-ux*.8*sd; cyl(sc,lx,.5,lz,.05,.5,wc,'wood'); ball(sc,lx,1.05,lz,.1,dc([2.3,1.9,.8]),'glow'); }); } }
-      [-1,1].forEach(sd=>{ sc.part('q',SX+ux*(r0+r1)/2+uz*.8*sd,.55,SZ+uz*(r0+r1)/2-ux*.8*sd,.03,.03,(r1-r0)/2,rc,rc,'wood',0,ang,0); });
+      for(let i=0;i<=n;i++){ const r=r0+i*1.1, x=SX+ux*r, z=SZ+uz*r; sc.part('q',x,.1,z,.7*BK,.05,.55*BK,wc,wc,'wood',0,ang,0); if(i%4===0){ [-1,1].forEach(sd=>{ const lx=x+uz*.8*BK*sd, lz=z-ux*.8*BK*sd; cyl(sc,lx,.5*BK,lz,.05*BK,.5*BK,wc,'wood'); ball(sc,lx,1.05*BK,lz,.1*BK,dc([2.3,1.9,.8]),'glow'); }); } }
+      [-1,1].forEach(sd=>{ sc.part('q',SX+ux*(r0+r1)/2+uz*.8*BK*sd,.55*BK,SZ+uz*(r0+r1)/2-ux*.8*BK*sd,.03*BK,.03*BK,(r1-r0)/2,rc,rc,'wood',0,ang,0); });
       if(noWalk) return; const len=r1-r0, walk=(c,off,s0)=>{ const u=((t*1.5/len+off)%2), uu=u>1?2-u:u, fw=u<=1?1:-1, r=r0+uu*len; cutePet(SX+ux*r+uz*.2*(off*7%1-.5),.12,SZ+uz*r-ux*.2*(off*7%1-.5),ux*fw,uz*fw,c,s0,off*9); };
       walk(dc([1.9,1.2,.6]),ph,1.4); (vs||[]).slice(0,4).forEach((v,i)=>walk(dc(VCC[v%8]),ph+.23*(i+1)+i*.11,1.3)); };
     if(R.lm>0){ const lv=Math.min(5,R.lm|0), wp=wpos(w,L), wx=wp.x, wz=wp.z, gdv=Math.min(5,R.gd|0), RS=14;
@@ -1799,7 +1804,7 @@ Object.assign(FURN,FX_NEW);
 
   function zoneParts(sc,R,t){ ZW=R.world||'cozy'; const ids=R.zones||[]; if(!ids.length&&!R.wild) return; const rs=zoneRects(ids,E), xe=zoneExt(ids,E);
    boxS(sc,(E+xe)/2,-.1,0,(xe-E)/2+.1,.1,ZRD/2+.05,[.27,.28,.33],'cloth'); for(let x=E+.5;x<xe-.2;x+=1.2) boxS(sc,x,.01,0,.3,.01,.05,[.95,.9,.5],'cloth');
-   rs.forEach(q=>{ const f=ZART[q.id]; if(!f) return; sc.push(q.x,0,q.z,0,0,0,1,1,1); f(sc,t); sc.pop(); }); if(R.wild) wildParts(sc,R,t); }
+   const ZK=Math.max(1,Math.min(1.3,Math.pow(E/3.4,.2))); rs.forEach(q=>{ const f=ZART[q.id]; if(!f) return; sc.push(q.x,0,q.z,0,0,0,ZK,ZK,ZK); f(sc,t); sc.pop(); }); if(R.wild) wildParts(sc,R,t); }
   const CITYC={};
   function cityList(land){ land=land|0; if(land<5) return []; if(CITYC[land]) return CITYC[land]; const Em=LANDE[land], cell=land>=7?9:(land===6?6.5:5.5), clr=land>=6?11:10, out=[], n=Math.floor(Em/cell);
     for(let gx=-n;gx<n;gx++) for(let gz=-n;gz<n;gz++){ const cx=(gx+.5)*cell, cz=(gz+.5)*cell, m=Math.max(Math.abs(cx),Math.abs(cz)); if(m<clr||m>Em-cell*.7) continue; const k=gx*31+gz*17+land; if(vhash(k,7)<.42) continue; out.push({x:cx+(vhash(k,11)-.5)*1.2,z:cz+(vhash(k,12)-.5)*1.2,w:1.5+vhash(k,8)*1.3,d:1.5+vhash(k,9)*1.3,h:land>=7?(5+vhash(k,10)*19):(3+vhash(k,10)*9),c:Math.floor(vhash(k,13)*6)}); }
@@ -1809,7 +1814,7 @@ Object.assign(FURN,FX_NEW);
       const rows=Math.min(8,Math.floor(b.h/1.5)); for(let r=0;r<rows;r++){ const y=1.1+r*(b.h-1.5)/Math.max(1,rows), lit=((r*7+b.c*3+Math.floor(Math.abs(b.x)))%3)!==0, on=NIGHT>.3&&lit, wc=NIGHT>.3?(lit?[2.3,1.9,.8]:[.25,.3,.4]):[.5,.8,1.2]; boxS(sc,b.x,y,b.z+b.d+.02,b.w*.78,.2,.015,wc,on?'glow':'soft'); boxS(sc,b.x+b.w+.02,y,b.z,.015,.2,b.d*.78,wc,on?'glow':'soft'); }
       if(b.h>13){ cyl(sc,b.x,b.h+1.1,b.z,.05,.9,[1.4,1.4,1.5],'metal'); ball(sc,b.x,b.h+2.05,b.z,.14,[2.3,.3,.3],'glow'); } }); }
   function roomParts(R,t){ const sc=Scene(); shell(sc,R,t); try{ cityParts(sc,R,t); }catch(e){} zoneParts(sc,R,t); fxParts(sc,R,t);
-   (R.items||[]).forEach(it=>{ const f=FURN[it.id]; if(!f) return; const wy=WALLITEM[it.id]; sc.push(it.x,wy||0,wy?-(E-.12):it.z,0,wy?0:(it.r||0)*Math.PI/2,0,1,1,1); f(sc,t); sc.pop(); });
+   const IK=Math.max(1,Math.min(2.6,Math.pow(E/3.4,.55))); (R.items||[]).forEach(it=>{ const f=FURN[it.id]; if(!f) return; const wy=WALLITEM[it.id]; sc.push(it.x,wy||0,wy?-(E-.12):it.z,0,wy?0:(it.r||0)*Math.PI/2,0,IK,IK,IK); f(sc,t); sc.pop(); });
    if(R.sel){ const it=(R.items||[]).find(q=>q.id===R.sel); if(it){ const wy=WALLITEM[it.id]; sc.part('o',it.x,wy?wy-.7:.05,wy?-(E-.2):it.z,1.1,.3,1.1,[1,.85,.2],[1,.85,.2],'glow',wy?Math.PI/2:0,0,0); } }
    return sc.parts; }
   function glbPrep(spec,act,t,W){ const gm=glbWant(spec.sp); if(!gm) return null; const G=GLBT[spec.sp], a=anim(act||'idle',t), gg=grow(spec), k=G[0]*L(gg,[.8,.9,1,1.06]), dy=a.jump+a.bob-(act==='sleep'?.05*k:0)-legDrop(gm,spec,k), hsc=L(gg,[1.38,1.2,1,1.03]);
@@ -6095,6 +6100,60 @@ async function walSync(){ if(WAL.busy||!WAL.ok||!accSess()) return; const run=WA
 
 setInterval(()=>{ try{ if(socBusy()) return; if(SOC_POPQ.length&&!SOC_POPON) socNextPop(); if(!SOC_POPON&&SOC_TQ.length){ const t=SOC_TQ.shift(); socToastNow(t[0],t[1]); } }catch(e){} },1200);
 
+
+// ================= COIN SHOP + GOOGLE PLAY BILLING (v0.62) =================
+const COIN_PACKS=[
+ {id:'coins_100k',coins:100000,bonus:0,usd:1.99,art:1},
+ {id:'coins_250k',coins:250000,bonus:25000,usd:3.99,art:2},
+ {id:'coins_500k',coins:500000,bonus:75000,usd:5.99,art:3,tag:'Popular'},
+ {id:'coins_1200k',coins:1200000,bonus:300000,usd:11.99,art:4},
+ {id:'coins_3m',coins:3000000,bonus:1000000,usd:24.99,art:5,tag:'Best value'},
+ {id:'coins_8m',coins:8000000,bonus:4000000,usd:49.99,art:6},
+ {id:'coins_20m',coins:20000000,bonus:12500000,usd:99.99,art:7}
+];
+function bToast(m){ try{ socToastNow(m); }catch(e){ try{ socToast(m); }catch(x){ alert(m); } } }
+const BILL={ready:false,prices:{},seen:{},err:''};
+function fmtN(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+function billPrices(){ try{ const P=window.CdvPurchase; if(!P) return; COIN_PACKS.forEach(p=>{ const pr=P.store.get(p.id,P.Platform.GOOGLE_PLAY), o=pr&&pr.getOffer&&pr.getOffer(); if(o&&o.pricing&&o.pricing.price) BILL.prices[p.id]=o.pricing.price; }); if(document.getElementById('csOv')) coinShop(true); }catch(e){} }
+function billInit(){ if(BILL.ready) return true; const P=window.CdvPurchase; if(!P||!P.store) return false; try{ const st=P.store;
+  st.register(COIN_PACKS.map(p=>({id:p.id,type:P.ProductType.CONSUMABLE,platform:P.Platform.GOOGLE_PLAY})));
+  st.when().productUpdated(()=>billPrices()).approved(tr=>billApproved(tr));
+  st.error(e=>{ BILL.err=String(e&&e.message||e); try{ bToast('Purchase problem: '+BILL.err.slice(0,80)); }catch(x){} });
+  BILL.ready=true; st.initialize([P.Platform.GOOGLE_PLAY]).then(()=>billPrices()).catch(e=>{ BILL.err=String(e&&e.message||e); }); return true; }catch(e){ BILL.err=String(e&&e.message||e); return false; } }
+function billApproved(tr){ try{ const id=tr.products&&tr.products[0]&&tr.products[0].id, pack=COIN_PACKS.find(p=>p.id===id); if(!pack) return;
+  const token=(tr.nativePurchase&&tr.nativePurchase.purchaseToken)||(tr.parentReceipt&&tr.parentReceipt.purchaseToken)||tr.transactionId; if(!token) return; if(BILL.seen[token]) return;
+  if(!accSess()){ bToast('Sign in to receive your coins. Your purchase is safe and will be delivered after you sign in (open Coin shop > Restore purchases).'); return; }
+  BILL.seen[token]=1;
+  sbq('/functions/v1/verify-purchase',{method:'POST',body:JSON.stringify({productId:id,purchaseToken:token})}).then(j=>{
+    if(j&&j.ok){ if(typeof j.coins==='number'&&WAL.ok&&WAL.base!==null){ const d=j.coins-WAL.base; WAL.base=j.coins; coins+=d; saveProg(); } else { try{ walRefresh(); }catch(e){} } try{ refreshMenu(); }catch(e){} try{ tr.finish(); }catch(e){}
+      if(!j.dup){ billThanks(pack); } }
+    else { delete BILL.seen[token]; bToast('Your purchase could not be checked yet. We will try again next time you open the game.'); } }).catch(e=>{ delete BILL.seen[token]; bToast('Could not reach the game server to deliver your coins. We will try again next time you open the game.'); });
+ }catch(e){} }
+function billBuy(p){ if(!accSess()){ bToast('Please sign in first, so your coins are saved to your account.'); try{ const b=document.querySelector('.socBtn'); if(b) b.click(); }catch(e){} return; }
+  const P=window.CdvPurchase; if(!P||!billInit()){ bToast('Coin purchases work in the Zogglia app from Google Play.'); return; }
+  try{ const pr=P.store.get(p.id,P.Platform.GOOGLE_PLAY), o=pr&&pr.getOffer&&pr.getOffer(); if(!o){ bToast('This pack is not available yet. Try again in a moment.'); return; } P.store.order(o).then(e=>{ if(e&&e.isError&&e.code!==6777003){ bToast('Purchase did not go through.'); } }); }catch(e){ bToast('Purchase did not go through.'); } }
+function billRestore(){ try{ const P=window.CdvPurchase; if(P&&billInit()){ P.store.restorePurchases(); bToast('Checking for purchases you have not received yet...'); } else bToast('Restore works in the Zogglia app from Google Play.'); }catch(e){} }
+function billThanks(pack){ const ov=document.createElement('div'); ov.style.cssText='position:fixed;inset:0;z-index:100800;background:#000b;display:flex;align-items:center;justify-content:center'; const c=document.createElement('div'); c.style.cssText='width:min(86vw,340px);background:linear-gradient(#5b3bd6,#2a1a85);border:4px solid #ffcf3f;border-radius:22px;padding:22px 16px;text-align:center;color:#fff;font-family:inherit;box-shadow:0 10px 40px #000a';
+  c.innerHTML='<div style="font-size:54px">\u{1F4B0}</div><div style="font:900 22px system-ui;margin:6px 0">Thank you!</div><div style="font:900 30px system-ui;color:#ffd447">+'+fmtN(pack.coins+pack.bonus)+'</div><div style="opacity:.85;margin:4px 0 14px">coins added to your account</div>'; const b=document.createElement('button'); b.className='primary'; b.textContent='AWESOME'; b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+function coinArt(k){ const st=[[60,62,4],[34,66,3],[86,66,3],[46,50,3],[74,48,3],[60,36,2],[20,54,2],[100,54,2]].slice(0,Math.min(8,k+1)); let s='<svg viewBox="0 0 120 84" width="100%" height="84"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".5" stop-color="#ffc928"/><stop offset="1" stop-color="#d98a08"/></linearGradient></defs>';
+  st.forEach(a=>{ for(let i=0;i<a[2];i++){ const y=a[1]-i*6; s+='<ellipse cx="'+a[0]+'" cy="'+(y+3)+'" rx="15" ry="6" fill="#a8620a"/><ellipse cx="'+a[0]+'" cy="'+y+'" rx="15" ry="6" fill="url(#cg)" stroke="#b9730b" stroke-width="1"/>'; } }); return s+'</svg>'; }
+function coinShop(rebuild){ let ov=document.getElementById('csOv'); if(ov){ if(!rebuild) return; ov.remove(); } billInit();
+  ov=document.createElement('div'); ov.id='csOv'; ov.style.cssText='position:fixed;inset:0;z-index:100650;background:linear-gradient(#1b1068,#0c0a3a);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 30px';
+  let h='<div style="position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:linear-gradient(#3347d8,#1f2aa0);border-bottom:3px solid #ff9a1f"><div style="background:#ffffffdd;color:#2a2a6a;border-radius:20px;padding:5px 12px;font:900 16px system-ui">\u2605 '+fmtN(coins)+'</div><div style="font:900 26px system-ui;color:#fff;text-shadow:0 3px 0 #b36a00,0 0 8px #ffcf3f">Coin Shop</div><button id="csX" style="width:40px;height:40px;min-width:0;border-radius:50%;border:3px solid #fff;background:#d92b2b;color:#fff;font:900 20px system-ui;padding:0">\u2715</button></div>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 12px 6px">';
+  COIN_PACKS.forEach((p,i)=>{ const price=BILL.prices[p.id]||('$'+p.usd.toFixed(2)); const last=(i===COIN_PACKS.length-1&&COIN_PACKS.length%2===1);
+    h+='<div class="csCard" data-i="'+i+'" style="'+(last?'grid-column:1/3;':'')+'position:relative;background:linear-gradient(#fff,#ddd6c8);border:4px solid #ffb02e;border-radius:18px;overflow:hidden;box-shadow:0 5px 0 #b56a00;text-align:center">'
+     +(p.tag?'<div style="position:absolute;left:-30px;top:10px;transform:rotate(-38deg);background:#6a35d6;color:#fff;font:900 11px system-ui;padding:3px 34px;z-index:1">'+p.tag+'</div>':'')
+     +'<div style="padding:8px 6px 0;background:radial-gradient(circle,#fff6c4,#f4e2a3)">'+coinArt(p.art)+'</div>'
+     +'<div style="font:900 22px system-ui;color:#2a2a7a;-webkit-text-stroke:0;margin-top:2px">'+fmtN(p.coins)+'</div>'
+     +(p.bonus?'<div style="margin:3px auto 0;display:inline-block;background:#e8236b;color:#fff;border-radius:10px;padding:2px 9px;font:900 12px system-ui">+'+fmtN(p.bonus)+' FREE</div>':'<div style="height:21px"></div>')
+     +'<div style="padding:8px"><button class="csBuy" data-i="'+i+'" style="width:100%;min-width:0;border-radius:12px;border:2px solid #fff8;background:linear-gradient(#5be15b,#27a327);color:#fff;font:900 17px system-ui;padding:9px 4px;box-shadow:0 3px 0 #146014;text-shadow:0 2px 0 #0b4a0b">'+price+'</button></div></div>'; });
+  h+='</div><div style="text-align:center;padding:6px 18px;color:#cfd0ff;font:12px system-ui;line-height:1.45">Coins are added to your Zogglia account, so you keep them on any phone. Prices are charged by Google Play. Sign in before you buy.</div><div style="text-align:center;padding:8px"><button id="csRest" style="min-width:0;width:auto;padding:8px 16px;border-radius:12px;font:900 13px system-ui" class="secondary">Restore purchases</button></div>';
+  ov.innerHTML=h; document.body.appendChild(ov); ov.querySelector('#csX').onclick=()=>ov.remove(); ov.querySelector('#csRest').onclick=billRestore; ov.querySelectorAll('.csBuy').forEach(b=>b.onclick=()=>billBuy(COIN_PACKS[+b.dataset.i])); }
+(function(){ document.addEventListener('deviceready',()=>setTimeout(billInit,500)); let n=0; const iv=setInterval(()=>{ if(billInit()||++n>20) clearInterval(iv); },1500);
+  setTimeout(()=>{ ['pCoins','pCoins2','shopCoins'].forEach(id=>{ const e=document.getElementById(id); if(!e||!e.parentNode) return; const p=e.parentNode; p.style.cursor='pointer'; p.addEventListener('click',()=>coinShop()); const b=document.createElement('button'); b.className='coinPlus'; b.textContent='+'; b.onclick=ev=>{ ev.stopPropagation(); coinShop(); }; p.appendChild(b); }); const g=document.getElementById('shopGetCoins'); if(g) g.onclick=()=>coinShop(); },400); })();
+window.coinShop=coinShop;
+
 // ================= SERVER VAULT (v0.21): purchases are owned on the server =================
 const VAULT={ent:null,q:store.get('tr_vq',[]),busy:false};
 if(!Array.isArray(VAULT.q)) VAULT.q=[];
@@ -6265,7 +6324,7 @@ const hub=el('div'); hub.id='hub25'; document.body.appendChild(hub);
 const cv=el('canvas','hbg'); cv.width=432; cv.height=768; hub.appendChild(cv); hub.appendChild(el('div','hshade'));
 const top=el('div','htop'); hub.appendChild(top);
 const av=el('div','hav','\u{1F43E}'); av.onclick=()=>$('profBtn').click(); top.appendChild(av);
-const pc=el('div','hpill hc','<i>\u2605</i><span id="h25c">0</span>'); pc.onclick=()=>$('shopBtn').click(); top.appendChild(pc);
+const pc=el('div','hpill hc','<i>\u2605</i><span id="h25c">0</span><b class="hplus">+</b>'); pc.onclick=()=>window.coinShop(); top.appendChild(pc);
 const pl=el('div','hpill h','<i>\u2665</i><span id="h25l">2</span>'); pl.onclick=()=>$('shopBtn').click(); top.appendChild(pl);
 const ps=el('div','hpill s','<i>\u2605</i><span id="h25v">LV 1</span>'); ps.onclick=()=>$('progBtn').click(); top.appendChild(ps);
 const gear=el('button','hgear','\u2699'); gear.onclick=()=>settings(); top.appendChild(gear);
@@ -6359,7 +6418,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.61.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.62.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
