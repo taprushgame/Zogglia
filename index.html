@@ -552,6 +552,12 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 @keyframes zsLoad{to{width:100%}}
 @keyframes zsTp{to{opacity:1}}
 @keyframes zsPulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+
+.v25hc{gap:7px!important}
+.v25hc button,.hfs .v25hc button{min-width:0!important;width:50px!important;height:54px;padding:2px 0 0!important;border-radius:16px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:linear-gradient(#3b46b8cc,#1c1f78cc)!important;border:2px solid #ffffff55!important;box-shadow:0 3px 0 #0a0a4a,0 6px 12px #0006!important;backdrop-filter:blur(3px);color:#fff!important}
+.v25hc button b{font-size:21px;line-height:1.05;font-weight:400}
+.v25hc button i{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.3px;line-height:1}
+.v25hc button.on{background:linear-gradient(#ffe36b,#ffb81f)!important;color:#4a2a00!important;border-color:#fff8c0!important}
 </style>
 <script>
 (function(){var s=document.getElementById('zSplash');if(!s)return;var done=false;function go(){if(done)return;done=true;s.classList.add('out');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},520);}
@@ -563,7 +569,7 @@ s.addEventListener('pointerdown',go);var im=document.getElementById('zsImg');im.
 
 <div class="screen" id="menu">
   <h1>ZOG<span>GLIA</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.60.1</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.61.0</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -2060,7 +2066,7 @@ const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 // ---------- storage ----------
 const store = {
   get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
-  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} try{ if(k.indexOf('tr2_')===0) cloudDirty(k); accDirty(k); }catch(e){} }
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} try{ if(syncKey(k)&&k.indexOf('tr_')!==0) cloudDirty(k); accDirty(k); }catch(e){} }
 };
 let sound = store.get('tr2_sound', true);
 let vib = store.get('tr2_vib', true);
@@ -2575,13 +2581,14 @@ function closeVault(){ stopSong(); $('vaultScreen').classList.add('hidden'); toM
 // To switch on automatic online saving, paste your Firebase Realtime Database address between the quotes (see CLOUD_SETUP.txt).
 var CLOUD_URL='https://zogglia-default-rtdb.europe-west1.firebasedatabase.app';
 var NOSYNC={tr2_pid:1,tr2_cloud_t:1};
+function syncKey(k){ return !!k&&/^(tr2?|x\d\d|v\d\d)_/.test(k); }
 var cloudTimer=0, cloudApplying=false, cloudState='';
 function cloudOn(){ return /^https:\/\/[a-z0-9.-]+/i.test(CLOUD_URL); }
 function randId(n){ const a='abcdefghjkmnpqrstuvwxyz23456789'; let o=''; const u=new Uint8Array(n); try{ crypto.getRandomValues(u); }catch(e){ for(let i=0;i<n;i++) u[i]=Math.random()*256; } for(let i=0;i<n;i++) o+=a[u[i]%a.length]; return o; }
 function getPid(){ let p=store.get('tr2_pid',''); if(!p||p.length<12){ p=randId(20); store.set('tr2_pid',p); } return p; }
-function collectData(){ const o={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.indexOf('tr2_')===0&&!NOSYNC[k]) o[k]=localStorage.getItem(k); } }catch(e){} return o; }
+function collectData(){ const o={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(syncKey(k)&&!NOSYNC[k]) o[k]=localStorage.getItem(k); } }catch(e){} return o; }
 function progressOf(o){ try{ const st=JSON.parse(o.tr2_stats||'{}'), b=JSON.parse(o.tr2_bop||'{}'); return (st.runs||0)*1000+(JSON.parse(o.tr2_xp||'0')||0)+(b.xp||0)+((JSON.parse(o.tr2_skins||'[]')||[]).length*50); }catch(e){ return 0; } }
-function applyData(d){ cloudApplying=true; let n=0; Object.keys(d||{}).forEach(k=>{ if(/^tr2_[a-z0-9_]+$/i.test(k)&&!NOSYNC[k]&&typeof d[k]==='string'&&d[k].length<200000){ try{ JSON.parse(d[k]); localStorage.setItem(k,d[k]); n++; }catch(e){} } }); cloudApplying=false; return n; }
+function applyData(d){ cloudApplying=true; let n=0; Object.keys(d||{}).forEach(k=>{ if(/^(tr2|x\d\d|v\d\d)_[a-z0-9_]+$/i.test(k)&&!NOSYNC[k]&&typeof d[k]==='string'&&d[k].length<300000){ try{ JSON.parse(d[k]); localStorage.setItem(k,d[k]); n++; }catch(e){} } }); cloudApplying=false; return n; }
 function cloudDirty(k){ if(!cloudOn()||cloudApplying||NOSYNC[k]) return; clearTimeout(cloudTimer); cloudTimer=setTimeout(cloudPush,3500); }
 async function cloudFetch(url,opt){ const ac=new AbortController(), to=setTimeout(()=>ac.abort(),9000); try{ opt=opt||{}; opt.signal=ac.signal; return await fetch(url,opt); } finally{ clearTimeout(to); } }
 async function cloudPush(){
@@ -5553,7 +5560,7 @@ function hTap(nx,ny){ const H=homeData(), hit=hPickAll(hVP,nx,ny);
 let pCam={x:0,z:1}, hLastP=0, pVP=null, hSimT=-1;
 function homeFxList(t){ const H=homeData(), L=[]; H.dig.spots.forEach(s=>L.push({k:'mound',x:s.x,z:s.z})); hFx=hFx.filter(f=>t-f.b<f.life); hFx.forEach(f=>L.push({k:f.k,x:f.x,y:f.y||0,z:f.z,a:(t-f.b)/f.life,col:f.col})); return L; }
 function homeSimTick(t,dt){ if(hSimT===t) return; hSimT=t; if(!hPets.length||hPets.length!==Math.min(homeCap(),petHome().length)+spGuests().length||!hPets.some(q=>q.p===petActive())) homeInitPets(); homeDigRefresh.last||(homeDigRefresh.last=0); if(Date.now()-homeDigRefresh.last>60000){ homeDigRefresh.last=Date.now(); homeDigRefresh(); } homeStep(dt,t); }
-function homePetsR(act){ return hPets.map(o=>({spec:petSpec(o.p),x:o.x,y:o.y||0,z:o.z,face:o.face,act:o.act,s:(act&&o.p===act)?1.7:1.3})); }
+function homePetsR(act){ return hPets.map(o=>({spec:petSpec(o.p),x:o.x,y:o.y||0,z:o.z,face:o.face,act:o.act,s:((act&&o.p===act)?1.7:1.3)*Math.max(1,Math.min(2.6,Math.pow(homeE()/3.4,.55)))})); }
 function homeLoop(t,dt){ const now=performance.now(); if(now-hLast<30) return; const dd=Math.min(.06,(now-hLast)/1000); hLast=now; homeSimTick(t,dd); const H=homeData();
   const walk=hMode==='walk', wo=walk?hPets.find(q=>q.p===petActive()):null; if(wo){ const k=Math.min(1,dd*3); wCam.x+=(wo.x-wCam.x)*k; wCam.z+=(wo.z-wCam.z)*k; const nr=walkNear(); const b=$('walkAct'); const lab=nr?nr.lab:'Nothing near'; if(b.textContent!==lab){ b.textContent=lab; } b.disabled=!nr||!!wo.steps; }
   const R={world:H.world,land:H.land,zones:homeZn(),wild:homeWild(),items:H.items,pets:homePetsR(walk?petActive():null),fx:homeFxList(t),party:t<hParty,night:homeNight(),t:t,yaw:hYaw,pitch:hPit,zoom:hZoom,pan:1,size:640,sel:hMode==='deco'?hSel:'',wall:H.wall,floor:H.floor};
@@ -5818,9 +5825,9 @@ function accSet(s){ try{ if(s) localStorage.setItem('tr_sb',JSON.stringify(s)); 
 async function accFetch(path,opt,tok){ const ac=new AbortController(), to=setTimeout(()=>ac.abort(),12000); try{ opt=opt||{}; opt.signal=ac.signal; opt.headers=Object.assign({'apikey':SB_KEY,'Content-Type':'application/json'},opt.headers||{}); if(tok) opt.headers['Authorization']='Bearer '+tok; return await fetch(SB_URL+path,opt); } finally{ clearTimeout(to); } }
 function accUser(r){ const s={access:r.access_token,refresh:r.refresh_token,exp:Date.now()+((r.expires_in||3600)-60)*1000,email:(r.user&&r.user.email)||'',uid:(r.user&&r.user.id)||''}; return s; }
 async function accToken(){ let s=accSess(); if(!s) return null; if(Date.now()<s.exp) return s.access; try{ const r=await accFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:s.refresh})}); if(!r.ok){ if(r.status===400||r.status===401){ accSet(null); } return null; } const j=await r.json(); const n=accUser(j); if(!n.uid) n.uid=s.uid; if(!n.email) n.email=s.email; accSet(n); return n.access; }catch(e){ return null; } }
-function accCollect(){ const o={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&(k.indexOf('tr2_')===0||k.indexOf('tr_')===0)&&!ACC_SKIP[k]&&!NOSYNC[k]) o[k]=localStorage.getItem(k); } }catch(e){} return o; }
-function accApply(d){ accApplying=true; let n=0; Object.keys(d||{}).forEach(k=>{ if(/^tr2?_[a-z0-9_]+$/i.test(k)&&!ACC_SKIP[k]&&!NOSYNC[k]&&k!=='tr2_coins'&&typeof d[k]==='string'&&d[k].length<400000){ try{ JSON.parse(d[k]); localStorage.setItem(k,d[k]); n++; }catch(e){} } }); accApplying=false; return n; }
-function accDirty(k){ if(accApplying||!accSess()||ACC_SKIP[k]||NOSYNC[k]) return; if(!(k.indexOf('tr2_')===0||k.indexOf('tr_')===0)) return; clearTimeout(accTimer); accTimer=setTimeout(accPush,4000); }
+function accCollect(){ const o={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(syncKey(k)&&!ACC_SKIP[k]&&!NOSYNC[k]) o[k]=localStorage.getItem(k); } }catch(e){} return o; }
+function accApply(d){ accApplying=true; let n=0; Object.keys(d||{}).forEach(k=>{ if(/^(tr2?|x\d\d|v\d\d)_[a-z0-9_]+$/i.test(k)&&!ACC_SKIP[k]&&!NOSYNC[k]&&k!=='tr2_coins'&&typeof d[k]==='string'&&d[k].length<400000){ try{ JSON.parse(d[k]); localStorage.setItem(k,d[k]); n++; }catch(e){} } }); accApplying=false; return n; }
+function accDirty(k){ if(accApplying||!accSess()||ACC_SKIP[k]||NOSYNC[k]) return; if(!syncKey(k)) return; clearTimeout(accTimer); accTimer=setTimeout(accPush,4000); }
 async function accPush(){ clearTimeout(accTimer); accTimer=0; const s=accSess(); if(!s) return false; const tok=await accToken(); if(!tok){ accState='err'; accUi(); return false; }
   try{ const body={user_id:s.uid,data:accCollect(),updated_at:new Date().toISOString()}; const r=await accFetch('/rest/v1/saves?on_conflict=user_id',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(body)},tok); if(!r.ok) throw new Error('http'+r.status); accState='ok'; try{ localStorage.setItem('tr_sb_t',String(Date.now())); }catch(e){} accUi(); return true; }catch(e){ accState='err'; accUi(); return false; } }
 async function accPull(){ const tok=await accToken(); if(!tok) return undefined; try{ const r=await accFetch('/rest/v1/saves?select=data,updated_at',{method:'GET'},tok); if(!r.ok) throw new Error('http'); const j=await r.json(); return j.length?j[0].data:null; }catch(e){ return undefined; } }
@@ -6352,7 +6359,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.60.1')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.61.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
@@ -6648,12 +6655,10 @@ window.wdNext=function(L){ const H=homeData(); try{ const jl=jrLvl(), bq=jrBq(),
   (H.fd||[]).filter(x=>Date.now()-x.t<864e5).slice(0,2).forEach(x=>L.push({i:x.i,t:x.x,s:'Recent activity',f:()=>wdUI()})); };
 
 function addCtl(){ const c=$('homeCv'); if(!c||!c.parentNode||$('v25hc')) return; const w=el('div','v25hc'); w.id='v25hc'; const mk=(t,fn)=>{ const b=el('button','secondary',t); b.onclick=fn; w.appendChild(b); return b; };
-  const bf=mk('\u{1F30D} Whole world',()=>{ v25Fit=!v25Fit; hPan.x=hPan.z=0; bf.classList.toggle('on',v25Fit); if(v25Fit){ hZoom=Math.min(hZoom,1); } });
-  const bp=mk('\u270B Move view',()=>{ panMode=!panMode; bp.classList.toggle('on',panMode); });
-  mk('\u{1F3DD} Island trials',()=>trialsUI());
-  mk('\u{1F3F0} Resort',()=>wdUI());
-  mk('\u{1F9ED} Journey',()=>window.jrUI&&window.jrUI());
-  mk('\u21BA Reset',()=>{ v25Fit=false; hPan.x=hPan.z=0; hZoom=1; hYaw=-.6; hPit=.62; bf.classList.remove('on'); });
+  const bf=mk('<b>\u{1F30D}</b><i>World</i>',()=>{ v25Fit=!v25Fit; hPan.x=hPan.z=0; bf.classList.toggle('on',v25Fit); if(v25Fit){ hZoom=Math.min(hZoom,1); } });
+  const bp=mk('<b>\u270B</b><i>Move</i>',()=>{ panMode=!panMode; bp.classList.toggle('on',panMode); });
+  mk('<b>\u{1F3DD}</b><i>Trials</i>',()=>trialsUI());
+  mk('<b>\u21BA</b><i>Reset</i>',()=>{ v25Fit=false; hPan.x=hPan.z=0; hZoom=1; hYaw=-.6; hPit=.62; bf.classList.remove('on'); });
   c.parentNode.appendChild(w); }
 addCtl();
 (function(){ const c=$('homeCv'); if(!c) return; const P=new Map(); let g=null, dragIt=null;
