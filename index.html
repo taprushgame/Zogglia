@@ -2573,7 +2573,7 @@ function openVault(autoFirst){
 function closeVault(){ stopSong(); $('vaultScreen').classList.add('hidden'); toMenu(); }
 // ---------- CLOUD SAVE + SAVE CODE ----------
 // To switch on automatic online saving, paste your Firebase Realtime Database address between the quotes (see CLOUD_SETUP.txt).
-var CLOUD_URL='';
+var CLOUD_URL='https://zogglia-default-rtdb.europe-west1.firebasedatabase.app';
 var NOSYNC={tr2_pid:1,tr2_cloud_t:1};
 var cloudTimer=0, cloudApplying=false, cloudState='';
 function cloudOn(){ return /^https:\/\/[a-z0-9.-]+/i.test(CLOUD_URL); }
