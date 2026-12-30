@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>TAP RUSH</title>
-<meta name="description" content="TAP RUSH: a fast, colorful rhythm tapping game with pets, a 3D world and mini-games.">
+<title>Zogglia</title>
+<meta name="description" content="Zogglia: a fast, colorful rhythm tapping game with pets, a 3D world and mini-games.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0e24">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="TAP RUSH">
+<meta name="apple-mobile-web-app-title" content="Zogglia">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <style>
@@ -538,8 +538,8 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 <button id="pauseBtn" aria-label="Pause">II</button>
 
 <div class="screen" id="menu">
-  <h1>TAP <span>RUSH</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.58.5</small></p>
+  <h1>ZOG<span>GLIA</span></h1>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.59.0</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -2477,7 +2477,7 @@ function makeRingtone(e,btn){
     const buf=new ArrayBuffer(44+n*2), dv=new DataView(buf), W=(p,t)=>{ for(let i=0;i<t.length;i++) dv.setUint8(p+i,t.charCodeAt(i)); }, sr=actx.sampleRate;
     W(0,'RIFF'); dv.setUint32(4,36+n*2,true); W(8,'WAVE'); W(12,'fmt '); dv.setUint32(16,16,true); dv.setUint16(20,1,true); dv.setUint16(22,1,true); dv.setUint32(24,sr,true); dv.setUint32(28,sr*2,true); dv.setUint16(32,2,true); dv.setUint16(34,16,true); W(36,'data'); dv.setUint32(40,n*2,true);
     for(let i=0;i<n;i++){ let v=pcm[i]*gain; if(i>n-fade) v*=(n-i)/fade; v=Math.max(-1,Math.min(1,v)); dv.setInt16(44+i*2,v<0?v*32768:v*32767,true); }
-    const url=URL.createObjectURL(new Blob([buf],{type:'audio/wav'})), nm='TapRush-'+songOf(e.seed).title.replace(/[^A-Za-z0-9]+/g,'-')+'-ringtone.wav';
+    const url=URL.createObjectURL(new Blob([buf],{type:'audio/wav'})), nm='Zogglia-'+songOf(e.seed).title.replace(/[^A-Za-z0-9]+/g,'-')+'-ringtone.wav';
     box.innerHTML='<b>Your ringtone is ready (30 seconds)</b><br><a href="'+url+'" download="'+nm+'" style="display:inline-block;margin:8px 0;padding:10px 18px;border-radius:20px;background:#00e0b0;color:#06222a;font-weight:800;text-decoration:none">Download ringtone</a><br><span style="font-size:12px;opacity:.9">Android: open the file, or Settings > Sound > Phone ringtone > Add, and choose it.<br>iPhone: save to Files, open GarageBand, import the file as a song, then Share > Ringtone > Export > Use sound as Standard Ringtone.<br>The game cannot change your ringtone by itself. Your phone only allows you to do that.</span>';
     ringBusy=false;
   }
@@ -2485,11 +2485,11 @@ function makeRingtone(e,btn){
 function songMsg(e){
   const S=songOf(e.seed), dc=e.dur===0?'e':String(e.dur), code=e.seed.toString(36).toUpperCase()+'-'+e.score+'-'+dc, base=gameBase();
   const link=base?base+'#s='+e.seed.toString(36)+'.'+e.score+'.'+dc:'';
-  return 'My TAP RUSH run wrote a song: "'+S.title+'" ('+KEYN[S.key%12]+' '+MODEN[S.mode]+', '+KINDN[S.kind]+' sound). I scored '+e.score+' ('+durLabel(e.dur)+').\n\nListen to it and try to beat my score with the same targets:\n'+(link?'▶ '+link+'\n\n':'')+'Challenge code: '+code;
+  return 'My Zogglia run wrote a song: "'+S.title+'" ('+KEYN[S.key%12]+' '+MODEN[S.mode]+', '+KINDN[S.kind]+' sound). I scored '+e.score+' ('+durLabel(e.dur)+').\n\nListen to it and try to beat my score with the same targets:\n'+(link?'▶ '+link+'\n\n':'')+'Challenge code: '+code;
 }
 async function shareSong(e){
   const txt=songMsg(e); $('vShareBox').classList.remove('hidden'); $('vShareTxt').value=txt; $('vMsg').textContent='';
-  if(navigator.share){ try{ await navigator.share({title:'TAP RUSH song',text:txt}); return; }catch(err){ if(err&&err.name==='AbortError') return; } }
+  if(navigator.share){ try{ await navigator.share({title:'Zogglia song',text:txt}); return; }catch(err){ if(err&&err.name==='AbortError') return; } }
   $('vShareTxt').scrollIntoView&&$('vShareTxt').scrollIntoView({block:'center'});
 }
 $('vCopy').onclick=async()=>{ const t=$('vShareTxt').value; try{ await navigator.clipboard.writeText(t); $('vMsg').style.color='#00e0b0'; $('vMsg').textContent='Copied! Paste it in a chat.'; }catch(e){ const ta=$('vShareTxt'); ta.focus(); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(_){} $('vMsg').style.color='#ffd166'; $('vMsg').textContent='Text selected. Press and hold, then tap Copy.'; } };
@@ -4005,10 +4005,10 @@ function buildShare(){
   const g=G; if(!g) return;
   const dc=durCode(g.dur), code=g.seed.toString(36).toUpperCase()+'-'+g.score+'-'+dc, base=gameBase();
   const link=base ? base+'#c='+g.seed.toString(36)+'.'+g.score+'.'+dc : '';
-  shareMsgText='I scored '+g.score+' on TAP RUSH ('+durLabel(g.dur)+', '+g.rankName+', '+g.maxCombo+' streak'+(g.wordsDone?', '+g.wordsDone+' words':'')+'). You get the exact same targets. Can you beat me?'+(g.song?'\nMy run wrote the song "'+g.song.title+'"':'')+'\n\n'
+  shareMsgText='I scored '+g.score+' on Zogglia ('+durLabel(g.dur)+', '+g.rankName+', '+g.maxCombo+' streak'+(g.wordsDone?', '+g.wordsDone+' words':'')+'). You get the exact same targets. Can you beat me?'+(g.song?'\nMy run wrote the song "'+g.song.title+'"':'')+'\n\n'
     +(link?'▶ Tap to play: '+link+'\n\n':'')
     +'Challenge code: '+code
-    +(link?'\n(If the link does not open the game, open TAP RUSH, tap "Challenge code" and paste this code.)':'')
+    +(link?'\n(If the link does not open the game, open Zogglia, tap "Challenge code" and paste this code.)':'')
     +(link?'\n\nTip: open the link on your phone, then tap Share → Add to Home Screen to install it like an app.':'');
   $('shareCode').textContent=code; $('shareText').value=shareMsgText;
   $('linkBox').style.display=/^https?:/.test(location.href)?'none':'';
@@ -4032,7 +4032,7 @@ async function copyShare(){
   msg.textContent=ok?'Copied! Now paste it into WhatsApp, iMessage or any chat.':'Could not copy automatically. Press and hold the text above, choose Select All, then Copy.';
 }
 async function sendShare(){
-  try{ await navigator.share({title:'TAP RUSH challenge',text:shareMsgText}); $('shareMsg').style.color='#00e0b0'; $('shareMsg').textContent='Shared!'; }
+  try{ await navigator.share({title:'Zogglia challenge',text:shareMsgText}); $('shareMsg').style.color='#00e0b0'; $('shareMsg').textContent='Shared!'; }
   catch(e){ if(e&&e.name==='AbortError') return; $('shareMsg').style.color='#ffd166'; $('shareMsg').textContent='Sharing is blocked here. Use COPY instead.'; }
 }
 
@@ -5659,7 +5659,7 @@ function spCardMake(p){ const W=1080,H=1350, cv=document.createElement('canvas')
   const TH=[['#1a1450','#2d1b6b'],['#0b3d4a','#127a78'],['#4a0f2e','#a02a62'],['#10351f','#2f8a4a'],['#4a2a08','#c26a14'],['#0d2a5c','#2a6fd6'],['#2a1a40','#7a3ac0'],['#3a1010','#c0392b']]; let hh=0; { const z=p.name+p.sp+(p.pi||0); for(let i=0;i<z.length;i++) hh=(hh*31+z.charCodeAt(i))>>>0; } const th=TH[(hh+petStage(p))%TH.length], FR=['#9be8a8','#8fc6ff','#d6a8ff','#ffd166'][petStage(p)];
   const g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,th[0]); g.addColorStop(.6,th[1]); g.addColorStop(1,ty.c); c.fillStyle=g; c.fillRect(0,0,W,H); c.strokeStyle=FR; c.lineWidth=16; c.strokeRect(18,18,W-36,H-36); c.lineWidth=4; c.strokeStyle='rgba(255,255,255,.5)'; c.strokeRect(40,40,W-80,H-80);
   c.globalAlpha=.12; c.fillStyle='#fff'; for(let i=0;i<14;i++){ c.beginPath(); c.arc((i*211)%W,(i*389)%H,30+(i%4)*22,0,7); c.fill(); } c.globalAlpha=1;
-  c.textAlign='center'; c.fillStyle='#fff'; c.font='900 70px sans-serif'; c.fillText('TAP RUSH',W/2,110);
+  c.textAlign='center'; c.fillStyle='#fff'; c.font='900 70px sans-serif'; c.fillText('Zogglia',W/2,110);
   const rg=c.createRadialGradient(W/2,640,40,W/2,640,420); rg.addColorStop(0,'rgba(255,255,255,.35)'); rg.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=rg; c.fillRect(0,200,W,900);
   petDraw(c,180,230,720,720,p,{t:2.05,act:'idle',size:512,yaw:-.5,pitch:.15,zoom:1.12});
   c.fillStyle='#fff'; c.font='900 110px sans-serif'; c.fillText(p.name,W/2,1030);
@@ -5695,18 +5695,18 @@ function spFriendPrompt(d){ const n=spClean(d.n); if(!n||!PSP[d.s]) return; cons
   y.onclick=()=>{ const r=spAddFriend(d); o.remove(); const m=document.createElement('div'); m.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(10,8,30,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;color:#fff'; const tt=document.createElement('div'); tt.style.cssText='font-size:20px;font-weight:900'; tt.textContent=n+' is now your pal!'; const pp=document.createElement('p'); pp.className='fine'; pp.style.maxWidth='300px'; pp.textContent='Send your pet back so '+n+'\'s owner can add yours too. Then both pets visit each other.'; const b1=document.createElement('button'); b1.className='primary'; b1.textContent='Send my pet back'; const b2=document.createElement('button'); b2.className='secondary'; b2.textContent='Later'; m.appendChild(tt); m.appendChild(pp); m.appendChild(b1); m.appendChild(b2); document.body.appendChild(m); b2.onclick=()=>m.remove(); b1.onclick=()=>{ m.remove(); spInviteShare(); }; };
 }
 function spInviteShareOld(){ const p=petActive(); if(!p) return; if(!store.get('tr_myname','')){ const nm=spClean(prompt('Your name for friends to see (optional):','')||''); store.set('tr_myname',nm); }
-  const link=spLink(p,true); const text='Be pals with '+p.name+' in TAP RUSH! Our pets can visit each other and play together.'+(link?' Tap to open: '+link:'');
-  if(navigator.share){ navigator.share(link?{text:'Be pals with '+p.name+' in TAP RUSH! Our pets can visit each other and play together.',title:'TAP RUSH',url:link}:{text:text,title:'TAP RUSH'}).catch(e=>{ if(!e||e.name!=='AbortError') spCardOverlay('',text); }); return; }
+  const link=spLink(p,true); const text='Be pals with '+p.name+' in Zogglia! Our pets can visit each other and play together.'+(link?' Tap to open: '+link:'');
+  if(navigator.share){ navigator.share(link?{text:'Be pals with '+p.name+' in Zogglia! Our pets can visit each other and play together.',title:'Zogglia',url:link}:{text:text,title:'Zogglia'}).catch(e=>{ if(!e||e.name!=='AbortError') spCardOverlay('',text); }); return; }
   spCardOverlay('',text); }
 function spCardShare(){ const p=petActive(); if(!p){ return; } const msg=$('spCardMsg'); if(msg) msg.textContent='';
   let url; try{ url=spCardMake(p).toDataURL('image/png'); }catch(e){ if(msg) msg.textContent='Could not make the card.'; return; }
   if(!store.get('tr_myname','')&&!store.get('tr_asked',0)){ store.set('tr_asked',1); store.set('tr_myname',spClean(prompt('Your name for friends to see (optional):','')||'')); }
   const link=spLink(p,true);
   try{ if(link&&navigator.clipboard) navigator.clipboard.writeText(link).then(()=>{ if(msg) msg.textContent='Friend link copied too - paste it if your chat drops it.'; }).catch(()=>{}); }catch(e){}
-  const text=p.name+', my '+PSP[p.sp].n.toLowerCase()+', is a '+spType(p).n+' in TAP RUSH. Can you beat us? Be pals and our pets visit each other.'+(link?' '+link:'');
-  let f=null; try{ const b=atob(url.split(',')[1]), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); f=new File([u],'TapRush-'+p.name+'.png',{type:'image/png'}); }catch(e){}
-  const textOnly=()=>{ if(navigator.share) navigator.share({text:text,title:'TAP RUSH'}).catch(e=>{ if(!e||e.name!=='AbortError') spCardOverlay(url,text); }); else spCardOverlay(url,text); };
-  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],text:text,title:'TAP RUSH'}).catch(e=>{ if(!e||e.name==='AbortError') return; textOnly(); }); return; }
+  const text=p.name+', my '+PSP[p.sp].n.toLowerCase()+', is a '+spType(p).n+' in Zogglia. Can you beat us? Be pals and our pets visit each other.'+(link?' '+link:'');
+  let f=null; try{ const b=atob(url.split(',')[1]), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); f=new File([u],'Zogglia-'+p.name+'.png',{type:'image/png'}); }catch(e){}
+  const textOnly=()=>{ if(navigator.share) navigator.share({text:text,title:'Zogglia'}).catch(e=>{ if(!e||e.name!=='AbortError') spCardOverlay(url,text); }); else spCardOverlay(url,text); };
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],text:text,title:'Zogglia'}).catch(e=>{ if(!e||e.name==='AbortError') return; textOnly(); }); return; }
   textOnly(); }
 (function(){ try{ const m=String(location.hash).match(/f=([A-Za-z0-9_.]+)/); if(m){ const d=spDec(m[1]); if(d) setTimeout(()=>{ try{ spFriendPrompt(d); }catch(e){} },1500); } }catch(e){} })();
 $('spCardBtn').onclick=spCardShare; $('skinBack').onclick=()=>go('menu');
@@ -5721,11 +5721,11 @@ function spSendVisit(){ const p=petActive(); if(!p) return; const msg=$('spFrMsg
   if(!store.get('tr_myname','')){ store.set('tr_myname',spClean(prompt('Your name for friends to see (optional):','')||'')); }
   const link=spVisitLink(p,24); if(!link){ if(msg) msg.textContent='Add your game link first (tap Share my pet once).'; return; }
   p.away=Date.now()+24*36e5; if(PACT===p.id){ const o=petHome()[0]; if(o) PACT=o.id; } petsSave();
-  const text=p.name+' is coming to visit you in TAP RUSH for 24 hours! Open this to let '+p.name+' in: '+link;
+  const text=p.name+' is coming to visit you in Zogglia for 24 hours! Open this to let '+p.name+' in: '+link;
   try{ navigator.clipboard.writeText(link).catch(()=>{}); }catch(e){}
-  if(navigator.share) navigator.share({text:text,title:'TAP RUSH',url:link}).catch(()=>{}); else spCardOverlay('',text);
+  if(navigator.share) navigator.share({text:text,title:'Zogglia',url:link}).catch(()=>{}); else spCardOverlay('',text);
   try{ petRender(); }catch(e){} }
-function spCallBack(p){ p.away=0; petsSave(); const text='Please send '+p.name+' home in TAP RUSH (My Pet > Friends > Send home). Thank you!'; if(navigator.share) navigator.share({text:text,title:'TAP RUSH'}).catch(()=>{}); try{ navigator.clipboard.writeText(text).catch(()=>{}); }catch(e){} try{ petRender(); }catch(e){} }
+function spCallBack(p){ p.away=0; petsSave(); const text='Please send '+p.name+' home in Zogglia (My Pet > Friends > Send home). Thank you!'; if(navigator.share) navigator.share({text:text,title:'Zogglia'}).catch(()=>{}); try{ navigator.clipboard.writeText(text).catch(()=>{}); }catch(e){} try{ petRender(); }catch(e){} }
 function spSendHome(id){ const f=spFriends(); const q=f.find(z=>z.id===id); if(q){ q.u=0; store.set('tr_friends',f); delete SPG[id]; } try{ petRender(); }catch(e){} }
 function spFriendsUI(T,btn,row){ if(accSess()||!spFriends().length){ return socFriendsMini(T,btn,row); } const fr=spFriends(), now=Date.now(); const h=document.createElement('p'); h.className='fine'; h.style.fontWeight='800'; h.textContent='Friends'; T.appendChild(h);
   const hp=document.createElement('p'); hp.className='fine'; hp.textContent=fr.length?'Pals can visit each other. A visiting pet stays up to 24 hours, then goes home. It leaves its owner\'s home while it is away.':'No friends yet. Tap Share my pet and send it. When they accept, you are pals.'; T.appendChild(hp);
@@ -6089,7 +6089,7 @@ const BACKMAP={progScreen:'progBack',spinScreen:'spinBack',shareScreen:'shareBac
 Object.keys(BACKMAP).forEach(id=>{ const sc=$(id); if(!sc) return; sc.classList.add('hasback'); const b=document.createElement('button'); b.className='topback'; b.textContent='← Back'; b.onclick=()=>{ const t=$(BACKMAP[id]); if(t) t.click(); }; sc.insertBefore(b,sc.firstChild); });
 if(/^em_/.test(skinId)){ skinId='classic'; saveProg(); }
 
-/* ===== TAP RUSH v0.25.0 additions ===== */
+/* ===== Zogglia v0.25.0 additions ===== */
 (function(){
 'use strict';
 function el(tag,cls,html,css){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined&&html!==null) e.innerHTML=html; if(css) e.style.cssText=css; return e; }
@@ -6279,7 +6279,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.58.5')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.59.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
@@ -6599,7 +6599,7 @@ addCtl();
 })();
 })();
 
-/* ===== TAP RUSH v0.27.0: Christmas & New Year festival ===== */
+/* ===== Zogglia v0.27.0: Christmas & New Year festival ===== */
 (function(){
 'use strict';
 function el(tag,cls,html,css){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined&&html!==null) e.innerHTML=html; if(css) e.style.cssText=css; return e; }
@@ -7037,7 +7037,7 @@ return {play:play}; })();
   const sell=(arr)=>{ const tot=arr.reduce((a,s)=>a+s.val,0); const ids=new Set(arr.map(s=>s.id)); ss('x30_snaps',snaps().filter(s=>!ids.has(s.id))); return apply('c:'+tot); };
   function snapReveal(sn){ const T=window.v25Tools, ov=T.overlay(), card=el('div','v25card'); card.appendChild(el('div','v25rib','NEW PET SNAP!')); const box=el('div','v30sn r'+sn.r); box.appendChild(snapImg(sn,'width:100%;display:block;border-radius:12px')); card.appendChild(box); const ra=RAR[sn.r];
     card.appendChild(el('div','v25ev','<span>\u{1F0CF}</span><div>'+ra[0]+' '+TH12[sn.t][0]+' - worth '+sn.val+' coins</div>')); const row=el('div','v30row'); const sh=el('button','v25btn blue small','SHARE'); sh.onclick=()=>shareSnap(sn); const sl=el('button','v25btn blue small','SELL '+sn.val); sl.onclick=()=>{ if(sl.dataset.c!=='1'){ sl.dataset.c='1'; sl.textContent='SURE? +'+sn.val; return; } sell([sn]); try{ walRefresh&&0; }catch(e){} T.closeCard(ov,card); socToastNow('Sold for '+sn.val+' coins'); }; row.appendChild(sh); row.appendChild(sl); card.appendChild(row); const b=el('button','v25btn gold','KEEP IN COLLECTION'); b.onclick=()=>T.closeCard(ov,card,sn.r>=1?()=>{}:undefined); card.appendChild(b); const cl=el('button','v25btn blue small','OPEN COLLECTION'); cl.onclick=()=>T.closeCard(ov,card,()=>openSnaps()); card.appendChild(cl); ov.appendChild(card); try{ T.confetti(ov,sn.r*20+10); T.sfx([700,900,1200+sn.r*200]); }catch(e){} }
-  function shareSnap(sn){ snapCanvas(sn,cv=>{ cv.toBlob(async bl=>{ try{ const f=new File([bl],'taprush-snap.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],title:'My TAP RUSH pet card'}); else { const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download='taprush-snap.png'; a.click(); } }catch(e){} }); },300,400); }
+  function shareSnap(sn){ snapCanvas(sn,cv=>{ cv.toBlob(async bl=>{ try{ const f=new File([bl],'zogglia-snap.png',{type:'image/png'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],title:'My Zogglia pet card'}); else { const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download='zogglia-snap.png'; a.click(); } }catch(e){} }); },300,400); }
   window.openSnaps=function(tab,page){ document.querySelectorAll('.v30sc').forEach(x=>x.remove()); tab=tab||'cards'; page=page||0; const T=window.v25Tools, ov=T.overlay(); ov.classList.add('v30sc'); const card=el('div','v25card v26card'); card.appendChild(el('div','v25rib','MY PET SNAPS')); const L=snaps(), cnt=[0,0,0,0]; L.forEach(s=>cnt[s.r]++);
     const st=el('div','v30st'); RAR.forEach((r,i)=>st.appendChild(el('div','v30sg','<b style="color:'+r[1]+'">'+cnt[i]+'</b><small>'+r[0]+'</small>'))); card.appendChild(st);
     const tb=el('div','v30st'); [['cards','Cards'],['skins','Skins - Soon']].forEach(a=>{ const b=el('button','v30tab'+(tab===a[0]?' on':''),a[1]); b.onclick=()=>{ if(a[0]==='skins'){ ov.remove(); if(window.skOpen) window.skOpen(); } else openSnaps(a[0]); }; tb.appendChild(b); }); card.appendChild(tb);
