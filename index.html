@@ -534,12 +534,36 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 </style>
 </head>
 <body>
+<div id="zSplash"><div class="zsBg"></div><div class="zsSp"></div><div class="zsBox"><img id="zsImg" src="splash.jpg" alt="Zogglia" draggable="false"></div><div class="zsBar"><i></i></div><div class="zsTap">TAP TO START</div></div>
+<style>
+#zSplash{position:fixed;inset:0;z-index:2147483600;background:#1b0b4a;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .45s;touch-action:manipulation}
+#zSplash.out{opacity:0;pointer-events:none}
+#zSplash .zsBg{position:absolute;inset:-8%;background:url(splash.jpg) center/cover;filter:blur(22px) brightness(.8) saturate(1.2);animation:zsKb 9s ease-in-out infinite alternate}
+#zSplash .zsBox{position:relative;width:100%;max-width:min(100vw,150vh);aspect-ratio:3/2;animation:zsIn .8s cubic-bezier(.2,1.3,.4,1) both}
+#zSplash img{width:100%;height:100%;display:block;object-fit:contain;animation:zsBob 3.2s ease-in-out .8s infinite;filter:drop-shadow(0 10px 24px rgba(20,0,60,.55));-webkit-user-drag:none}
+#zSplash .zsSp{position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#fff9 0 2px,#0000 3px),radial-gradient(circle at 78% 22%,#fff9 0 3px,#0000 4px),radial-gradient(circle at 62% 70%,#fff8 0 2px,#0000 3px),radial-gradient(circle at 32% 76%,#fff8 0 3px,#0000 4px),radial-gradient(circle at 88% 58%,#fff8 0 2px,#0000 3px);animation:zsTw 1.6s ease-in-out infinite alternate}
+#zSplash .zsBar{position:absolute;left:18%;right:18%;bottom:15%;height:10px;border-radius:9px;background:#0005;border:2px solid #ffffff55;overflow:hidden}
+#zSplash .zsBar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#ffd23f,#ff9a3c);animation:zsLoad 2.4s ease-out forwards}
+#zSplash .zsTap{position:absolute;left:0;right:0;bottom:8%;text-align:center;font:900 16px system-ui,sans-serif;letter-spacing:3px;color:#fff;text-shadow:0 2px 6px #2a0a6a;opacity:0;animation:zsTp 1s ease 1.6s forwards,zsPulse 1.2s ease-in-out 2.6s infinite alternate}
+@keyframes zsIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes zsBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.025)}}
+@keyframes zsKb{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes zsTw{from{opacity:.25}to{opacity:1}}
+@keyframes zsLoad{to{width:100%}}
+@keyframes zsTp{to{opacity:1}}
+@keyframes zsPulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+</style>
+<script>
+(function(){var s=document.getElementById('zSplash');if(!s)return;var done=false;function go(){if(done)return;done=true;s.classList.add('out');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},520);}
+s.addEventListener('pointerdown',go);var im=document.getElementById('zsImg');im.addEventListener('error',go);var started=false;function arm(){if(started)return;started=true;setTimeout(go,2600);}window.addEventListener('load',arm);if(document.readyState==='complete')arm();setTimeout(go,9000);})();
+</script>
+
 <canvas id="bg3"></canvas><canvas id="c"></canvas>
 <button id="pauseBtn" aria-label="Pause">II</button>
 
 <div class="screen" id="menu">
   <h1>ZOG<span>GLIA</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.60.0</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.60.1</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -2549,7 +2573,7 @@ function openVault(autoFirst){
 function closeVault(){ stopSong(); $('vaultScreen').classList.add('hidden'); toMenu(); }
 // ---------- CLOUD SAVE + SAVE CODE ----------
 // To switch on automatic online saving, paste your Firebase Realtime Database address between the quotes (see CLOUD_SETUP.txt).
-var CLOUD_URL='https://zogglia-default-rtdb.europe-west1.firebasedatabase.app';
+var CLOUD_URL='';
 var NOSYNC={tr2_pid:1,tr2_cloud_t:1};
 var cloudTimer=0, cloudApplying=false, cloudState='';
 function cloudOn(){ return /^https:\/\/[a-z0-9.-]+/i.test(CLOUD_URL); }
@@ -6328,7 +6352,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.60.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.60.1')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
