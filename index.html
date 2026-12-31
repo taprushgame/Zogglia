@@ -599,7 +599,7 @@ s.addEventListener('pointerdown',go);var im=document.getElementById('zsImg');im.
 
 <div class="screen" id="menu">
   <h1>ZOG<span>GLIA</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.63.1</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.64.0</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -6144,17 +6144,24 @@ const COIN_PACKS=[
  {id:'coins_8m',coins:8000000,bonus:4000000,usd:49.99,art:6},
  {id:'coins_20m',coins:20000000,bonus:12500000,usd:99.99,art:7}
 ];
+window.bdayClaim=async function(){ const y=new Date().getFullYear(), key='bday_'+y; if(store.get(key,0)) return {ok:false,reason:'done'};
+  if(accSess()){ let j=null; try{ j=await sbq('/rest/v1/rpc/claim_birthday',{method:'POST',body:'{}'}); }catch(e){ bToast('Could not reach the game server. Your birthday gift is still waiting, try again in a moment.'); return {ok:false,reason:'net'}; }
+    if(j&&j.ok){ if(WAL.ok&&WAL.base!==null&&typeof j.coins==='number'){ const d=j.coins-WAL.base; WAL.base=j.coins; coins+=d; } else { try{ walRefresh(); }catch(e){} } grantBundle({food:{gourmet:3,energy:2},pw:{sm10:2}}); }
+    else if(!(j&&j.reason==='already')){ bToast('The birthday gift is not ready on the server yet. Try again later.'); return {ok:false,reason:'server'}; } }
+  else { coins+=100000; grantBundle({food:{gourmet:3,energy:2},pw:{sm10:2}}); }
+  store.set(key,1); saveProg(); try{ refreshMenu(); }catch(e){} bToast('Birthday gift added. Enjoy the party!'); return {ok:true}; };
 function bToast(m){ try{ socToastNow(m); }catch(e){ try{ socToast(m); }catch(x){ alert(m); } } }
 
 const BUNDLES=[
  {id:'bun_starter',name:'Starter Pack',coins:120000,usd:2.99,food:{kibble:10,treat:5,energy:2},pw:{sm5:2},col:'#f0b429'},
  {id:'bun_pet',name:'Pet Lover Pack',coins:400000,usd:7.99,food:{treat:15,gourmet:5,energy:5,megaenergy:2},pw:{sm5:4,sm10:2},col:'#d6336c',tag:'Popular'},
  {id:'bun_royal',name:'Royal Pack',coins:1200000,usd:19.99,food:{treat:20,gourmet:15,megaenergy:6},pw:{sm10:6,lv20:4,pack:2},col:'#d6336c'},
+ {id:'bun_birthday',name:'Birthday Bash',coins:2000000,usd:9.99,food:{treat:20,gourmet:10,megaenergy:10},pw:{sm10:8,lv20:3,pack:3},col:'#e8590c',tag:'Birthday',when:()=>{ const d=new Date(); return d.getMonth()===2&&d.getDate()===10; }},
  {id:'bun_mega',name:'Mega Treasure',coins:3500000,usd:49.99,food:{gourmet:40,megaenergy:15},pw:{sm10:15,lv40:6,pack:4},col:'#7048e8',tag:'Best value'}
 ];
 const BIC=Object.assign({},FIC,PIC);
 function grantBundle(b){ try{ Object.keys(b.food||{}).forEach(k=>{ INV.food[k]=(INV.food[k]|0)+b.food[k]; }); const P=b.pw||{}; Object.keys(P).forEach(k=>{ const n=P[k]; if(k==='sm5') INV.sm.e5+=n; else if(k==='sm10') INV.sm.e10+=n; else if(k==='lv20') INV.sm.l20+=2*n; else if(k==='lv40') INV.sm.l40+=2*n; else if(k==='pack') INV.ho.charge+=5*n; else INV.ho[k]=(INV.ho[k]|0)+n; }); invSave(); }catch(e){} }
-function bundleCards(L){ BUNDLES.forEach(b=>{ const price=BILL.prices[b.id]||('$'+b.usd.toFixed(2)); const d=document.createElement('div'); d.className='bcard';
+function bundleCards(L){ BUNDLES.filter(b=>!b.when||b.when()).forEach(b=>{ const price=BILL.prices[b.id]||('$'+b.usd.toFixed(2)); const d=document.createElement('div'); d.className='bcard';
   const ic=(m,k,n)=>'<div class="bi"><span>'+(BIC[k]||'\u2B50')+'</span><b>\u00D7'+n+'</b></div>';
   let fi='',pi=''; Object.keys(b.food).forEach(k=>fi+=ic(0,k,b.food[k])); Object.keys(b.pw).forEach(k=>pi+=ic(0,k,b.pw[k]));
   d.innerHTML=(b.tag?'<div class="btag">'+b.tag+'</div>':'')+'<div class="btop"><div class="bcoin">'+coinArt(Math.min(7,2+Math.floor(Math.log10(b.coins)-4)))+'<div class="bamt">'+fmtN(b.coins)+'</div></div><div class="bitems"><div class="bgrp">'+fi+'</div><div class="bsep"></div><div class="bgrp">'+pi+'</div></div></div><div class="bbot" style="background:'+b.col+'"><span>'+b.name+'</span><button class="bbuy">'+price+'</button></div>';
@@ -6467,7 +6474,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.63.1')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.64.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
@@ -7445,6 +7452,7 @@ function isMega(dt){ for(let k=-1;k<=0;k++){ const w=lastWk(dt.getFullYear(),dt.
 function evFor(dt){ const y=dt.getFullYear(), m=dt.getMonth(), d=dt.getDate(), out=[], dn=DN(y,m,d), wk=Math.floor((dn+3)/7), dow=(dn+3)%7;
   if(isMega(dt)) out.push({ic:'\u{1F389}',n:'Mega Weekend',d:'+50% coins on every run!',go:'run',m:.5,mega:1});
   if(m===0&&d===1) out.push({ic:'\u{1F386}',n:'New Year',d:'Start the year with your daily gift.',go:'pets'});
+  if(m===2&&d===10) out.push({ic:'\u{1F382}',n:'Zogglia Birthday',d:'The developer\u2019s birthday. Free gift for every player and +50% coins on every run all day.',go:'bday',m:.5});
   if(m===1&&d===14) out.push({ic:'\u{1F496}',n:'Hearts Day',d:'Send a pet to a friend.',go:'friends'});
   if(m===9&&d===31) out.push({ic:'\u{1F383}',n:'Spooky Night',d:'Play a run after dark.',go:'run'});
   if(m===11&&d===25) out.push({ic:'\u{1F384}',n:'Christmas Day',d:'Open the festival.',go:'fest'});
@@ -7470,11 +7478,18 @@ window.calEvents=evFor;
 
 function pdCard(title,sp,rows,btns){ const T=window.v25Tools, ov=T.overlay(), card=document.createElement('div'); card.className='v25card'; const r=document.createElement('div'); r.className='v25rays'; card.appendChild(r); const rb=document.createElement('div'); rb.className='v25rib'; rb.textContent=title; card.appendChild(rb); const h=document.createElement('div'); h.className='v25hero'; let im=''; try{ im=(skOwn()[sp]&&skImg(sp))||api().thumb(sp,2); }catch(e){} if(im){ const i=document.createElement('img'); i.src=im; i.style.cssText='width:120px;height:120px;object-fit:contain'; h.appendChild(i); } else { h.style.fontSize='64px'; h.textContent=PEM[sp]; } card.appendChild(h);
   rows.forEach((it,i)=>{ const d=document.createElement('div'); d.className='v25ev'; d.style.animationDelay=(.2+i*.2)+'s'; const s=document.createElement('span'); s.textContent=it[0]; const t=document.createElement('div'); t.textContent=it[1]; d.appendChild(s); d.appendChild(t); card.appendChild(d); });
-  btns.forEach(b=>{ const x=document.createElement('button'); x.className='v25btn'+(b[2]?' gold':''); x.textContent=b[0]; if(b[3]) x.style.opacity=.5; x.onclick=()=>{ if(b[3]) return; T.closeCard(ov,card,b[1]); }; card.appendChild(x); }); ov.appendChild(card); try{ T.confetti(ov,50); T.sfx([700,900,1200]); }catch(e){} }
+  btns.forEach(b=>{ const x=document.createElement('button'); x.className='v25btn'+(b[2]?' gold':''); x.textContent=b[0]; if(b[3]) x.style.opacity=.5; x.onclick=()=>{ if(b[3]) return; T.closeCard(ov,card,b[1]); }; card.appendChild(x); }); ov.appendChild(card); if(sp===null){ const fill=()=>{ const h=card.querySelector('.v25hero'); if(h){ h.innerHTML='<div style="font-size:96px;line-height:150px;text-align:center">\u{1F382}</div>'; return true; } return false; }; if(!fill()){ setTimeout(fill,30); setTimeout(fill,200); } } try{ T.confetti(ov,50); T.sfx([700,900,1200]); }catch(e){} }
 function pdClaim(sp){ const a=api(); const mine=pdOn(new Date()).indexOf(sp)>=0; if(!mine) return false; const ps=pdOwn(sp); if(!ps.length||pdClaimed(sp,new Date())) return false; const o=a.st.get('pd_claim',{}); o[sp]=pdYear(new Date()); a.st.set('pd_claim',o); const p=ps[0]; p.pw=Math.min(10,(p.pw|0)+1); a.addCoins(pdReward(sp)); const newSk=skGive(sp); a.save(); try{ a.refresh(); }catch(e){}
   pdCard(pdName(sp).toUpperCase()+' DAY!',sp,[['\u2B50','+'+pdReward(sp).toLocaleString()+' coins'],['\u{1F4AA}',p.name+' power upgrade '+p.pw+': +10% strength, faster recharge'],['\u{1F3C3}','Run with '+p.name+' today for +25% coins']].concat(newSk?[['\u{1F3B4}','New skin: '+SK[sp][0]+' (+5% coins)']]:[]),[['COLLECT',()=>{},1]].concat(newSk?[['SEE SKIN',()=>window.skOpen(sp),0]]:[])); return true; }
 function pdBuyPop(sp){ const a=api(); if(!a||pdOwn(sp).length||!a.psp[sp]) return; const pr=a.psp[sp].price; pdCard(pdName(sp).toUpperCase()+' DAY!',sp,[['\u{1F389}',PDAYS[sp][PDAYS[sp].length-1]],['\u2B50','Adopt '+pdName(sp)+' today: +'+pdReward(sp).toLocaleString()+' coins'],['\u{1F4AA}','Plus a power upgrade and +25% run coins']],[['BUY '+pr.toLocaleString(),()=>{ if(a.buy(sp)){ setTimeout(()=>pdClaim(sp),300); } else { try{ window.socToastNow('Not enough coins.'); }catch(e){} } },1,a.coins()<pr],['LATER',()=>{},0]]); }
 let pdQ={};
+function bdayCard(){ const y=new Date().getFullYear(); let done=false; try{ done=!!api().st.get('bday_'+y,0); }catch(e){} 
+  const rows=[['\u{1F382}','Today is the developer\u2019s birthday. Thank you for being part of Zogglia!']];
+  if(!done) rows.push(['\u{1F381}','Your gift: 100,000 coins, 3 Gourmet meals, 2 Energy Boosters and 2 Slow-Mo +10s']); else rows.push(['\u2705','You already collected your birthday gift. Come back next year!']);
+  rows.push(['\u{1F389}','Party bonus: +50% coins on every run all day']); rows.push(['\u2728','A limited Birthday Bash bundle is in the Shop today']);
+  pdCard('ZOGGLIA BIRTHDAY!',null,rows,done?[['OPEN SHOP',()=>{ try{ $('shopBtn').click(); }catch(e){} },1],['CLOSE',()=>{}]]:[['COLLECT GIFT',()=>{ try{ window.bdayClaim(); }catch(e){} },1],['LATER',()=>{}]]); }
+window.bdayOpen=bdayCard;
+function bdayCheck(){ try{ const dt=new Date(); if(dt.getMonth()!==2||dt.getDate()!==10||!window.v29Q||!window.bdayClaim) return; const dk='bd'+dt.getFullYear(); if(pdQ[dk]) return; if(api().st.get('bday_'+dt.getFullYear(),0)) return; pdQ[dk]=1; window.v29Q(()=>bdayCard()); }catch(e){} }
 function pdCheck(){ try{ const a=api(); if(!a||!window.v29Q) return; const dt=new Date(), dk=dt.getFullYear()+'-'+dt.getMonth()+'-'+dt.getDate(); pdOn(dt).forEach(sp=>{ const k=dk+sp; if(pdQ[k]) return; if(pdOwn(sp).length){ if(pdClaimed(sp,dt)) return; pdQ[k]=1; window.v29Q(()=>pdClaim(sp)); } else { const seen=a.st.get('pd_seen',{}); if(seen[sp]===dk) { pdQ[k]=1; return; } pdQ[k]=1; seen[sp]=dk; a.st.set('pd_seen',seen); window.v29Q(()=>pdBuyPop(sp)); } }); }catch(e){} }
 
 const SK={dog:['Royal Knight',1],cat:['Moon Princess',1],rabbit:['Candy Racer',1],bear:['Jungle King',1],pig:['Rockstar',1],sheep:['Cloud Dreamer',1],duck:['Beach Surfer',1],chick:['Golden Star',1],frog:['Neon Ninja',1],mouse:['Steampunk Inventor',2],panda:['Bamboo Samurai',2],fox:['Sunset Mage',2],cow:['Disco Diva',2],koala:['Outback Explorer',2],monkey:['Jungle DJ',2],raccoon:['Midnight Thief',2],penguin:['Ice Captain',2],owl:['Mystic Scholar',2],hippo:['Bubble Lifeguard',3],turtle:['Ocean Guardian',3],horse:['Sunset Cowboy',3],deer:['Forest Guardian',3],goat:['Alpine Climber',3],lion:['Sun Emperor',3],tiger:['Flame Striker',3],elephant:['Royal Parade',3],giraffe:['Safari Stargazer',3],zebra:['Neon Runner',4],wolf:['Moon Howler',4],leopard:['Golden Huntress',4],rhino:['Iron Tank',4],unicorn:['Rainbow Celestial',4],dragon:['Storm Warden',4],phoenix:['Solar Rebirth',4]};
@@ -7508,7 +7523,7 @@ window.skOpen=function(detail){ document.querySelectorAll('.skOv').forEach(x=>x.
     const g=mk('div','display:grid;grid-template-columns:repeat(3,1fr);gap:6px'); sps.forEach(sp=>{ const has=own[sp], c=mk('div','position:relative;border-radius:14px;overflow:hidden;cursor:pointer;background:rgba(255,255,255,.08);min-height:70px;'+(sp==='phoenix'?'grid-column:1/-1':'')); const im=mk('img','width:100%;display:block'+(has?'':';filter:brightness(0);opacity:.35')); im.src=skImg(sp); im.loading='lazy'; c.appendChild(im); if(!has){ c.appendChild(mk('div','position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:22px','?')); c.appendChild(mk('div','position:absolute;left:0;right:0;bottom:6px;text-align:center;color:#fff;font-size:12px;font-weight:800',api().psp[sp].n)); } else if(skEqd()[sp]) c.appendChild(mk('div','position:absolute;top:4px;right:4px;background:#25b85a;color:#fff;border-radius:8px;font-size:10px;font-weight:900;padding:2px 5px','ON')); c.onclick=()=>redo(sp); g.appendChild(c); }); card.appendChild(g); });
   const all=mk('div','margin-top:12px;text-align:center;color:#fff'); if(claims.all) all.appendChild(mk('div','font-weight:900;color:#5fe38a','\u2714 Skin Master reward collected')); else { const ok=n>=34; const b=mk('button','width:100%;padding:12px;border:0;border-radius:11px;font-weight:900;cursor:pointer;background:'+(ok?'linear-gradient(#5fe38a,#25b85a);color:#073':'rgba(255,255,255,.14);color:#fff;opacity:.7'),ok?'CLAIM SKIN MASTER '+SKALL.toLocaleString():'All 34 skins: '+SKALL.toLocaleString()+' coins'); if(ok) b.onclick=()=>{ const c=a.st.get('sk_set',{}); c.all=1; a.st.set('sk_set',c); a.addCoins(SKALL); try{ a.refresh(); window.socToastNow('Skin Master! +'+SKALL.toLocaleString()+' coins'); }catch(e){} redo(); }; all.appendChild(b); } card.appendChild(all);
   const cl=mk('button','width:100%;padding:10px;border:0;border-radius:11px;font-weight:900;cursor:pointer;margin-top:10px;background:#333;color:#fff','CLOSE'); cl.onclick=close; card.appendChild(cl); ov.appendChild(card); };
-const GO={run:()=>$('playBtn').click(),journey:()=>window.jrUI&&window.jrUI(),world:()=>window.wdUI&&window.wdUI(),mini:()=>$('miniBtn').click(),duel:()=>window.v29Open&&window.v29Open(),songs:()=>$('vaultBtn').click(),spin:()=>{ $('progBtn').click(); setTimeout(()=>$('spinOpen').click(),140); },pets:()=>$('petBtn').click(),friends:()=>window.socOpen&&window.socOpen('fr'),rank:()=>window.socOpen&&window.socOpen('lb'),shop:()=>$('shopBtn').click(),fest:()=>window.openFest&&window.openFest(),petday:()=>{}};
+const GO={bday:()=>window.bdayOpen&&window.bdayOpen(),run:()=>$('playBtn').click(),journey:()=>window.jrUI&&window.jrUI(),world:()=>window.wdUI&&window.wdUI(),mini:()=>$('miniBtn').click(),duel:()=>window.v29Open&&window.v29Open(),songs:()=>$('vaultBtn').click(),spin:()=>{ $('progBtn').click(); setTimeout(()=>$('spinOpen').click(),140); },pets:()=>$('petBtn').click(),friends:()=>window.socOpen&&window.socOpen('fr'),rank:()=>window.socOpen&&window.socOpen('lb'),shop:()=>$('shopBtn').click(),fest:()=>window.openFest&&window.openFest(),petday:()=>{}};
 let tipI=Math.floor(Math.random()*TIPS.length), tipT=null;
 window.calOpen=function(){ document.querySelectorAll('.calOv').forEach(x=>x.remove()); clearInterval(tipT);
   const ov=mk('div','position:fixed;inset:0;z-index:100600;background:rgba(5,3,25,.88);display:flex;align-items:center;justify-content:center;padding:10px'); ov.className='calOv';
@@ -7545,7 +7560,7 @@ window.calOpen=function(){ document.querySelectorAll('.calOv').forEach(x=>x.remo
   month(); document.body.appendChild(ov); };
 // tile
 const prev=window.v26Sync;
-window.v26Sync=function(){ try{ if(prev) prev(); }catch(e){} pdCheck();
+window.v26Sync=function(){ try{ if(prev) prev(); }catch(e){} pdCheck(); bdayCheck();
   try{ if(!window.__calT&&window.v26Tile&&window.v26Cols){ const d=new Date().getDate(); window.__calT=window.v26Tile(window.v26Cols.R,'<svg viewBox="0 0 64 64" class="v26svg"><rect x="6" y="10" width="52" height="48" rx="9" fill="#fff"/><path d="M6 19 a9 9 0 0 1 9 -9 h34 a9 9 0 0 1 9 9 v7 H6z" fill="#e8402a"/><rect x="16" y="4" width="6" height="13" rx="3" fill="#3a4a7a"/><rect x="42" y="4" width="6" height="13" rx="3" fill="#3a4a7a"/><text x="32" y="50" text-anchor="middle" font-size="22" font-weight="900" font-family="system-ui,sans-serif" fill="#2b1f7a">'+d+'</text></svg>','#9ad0ff','#4a7af0','#1c2f9a',()=>window.calOpen()); const vt=document.querySelector('.htile .ic svg path[d^="M24 8 L56 2"]'); const vtile=vt&&vt.closest('.htile'); if(vtile&&vtile.parentNode) vtile.parentNode.insertBefore(window.__calT.t,vtile.nextSibling); }
     if(window.__calT){ const n=evFor(new Date()).length; window.__calT.tm.textContent='EVENTS'; window.__calT.t.classList.toggle('rdy',n>0); window.__calT.bd.style.display=n?'flex':'none'; window.__calT.bd.textContent=n; } }catch(e){} };
 try{ window.v26Sync(); }catch(e){}
