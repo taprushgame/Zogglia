@@ -599,7 +599,7 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 
 <div class="screen" id="menu">
   <h1>ZOG<span>GLIA</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.65.0</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.66.0</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -750,6 +750,7 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
   <div class="big" id="rvScore">0</div>
   <p class="tag" id="rvMsg" style="max-width:320px"></p>
   <button class="primary" id="rvBtn">USE LIFELINE</button>
+  <button class="primary" id="rvVid" style="display:none;background:linear-gradient(#ffd23f,#ff9a1f);color:#4a2a00">▶ WATCH VIDEO</button>
   <button class="secondary" id="rvNo">Finish run (<span id="rvCount">6</span>)</button>
   <p class="fine" id="rvFine">A Lifeline gives you another go and keeps your score and combo. Max 2 per run.</p>
 </div>
@@ -3680,6 +3681,8 @@ function drawWheel(){
 function renderSpin(msg){
   if(!wheelDrawn){ drawWheel(); wheelDrawn=true; }
   const n=spinsLeft(); $('spinCount').textContent=n>0?('Spins left: '+n):'No spins left. You get 1 free every day, +1 for every 4 runs you play!';
+  { let vb=$('spinVid'); if(!vb){ vb=document.createElement('button'); vb.id='spinVid'; vb.className='secondary'; vb.style.cssText='margin-top:8px;background:linear-gradient(#ffd23f,#ff9a1f);color:#4a2a00;font-weight:900'; vb.onclick=async()=>{ if(spinning) return; await adsWatch(()=>{ addSpin(1); renderSpin('Extra spin added!'); },{kind:'spin',coins:0}); }; $('spinGo').parentNode.insertBefore(vb,$('spinGo').nextSibling); }
+    const left=window.adsLeft?adsLeft('spin'):0; vb.style.display=(window.adsShow&&adsShow()&&left>0)?'':'none'; vb.textContent='\u25B6 WATCH VIDEO: +1 SPIN ('+left+' left today)'; }
   $('spinGo').disabled=spinning||n<1; $('spinGo').classList.toggle('dim',spinning||n<1); $('spinMsg').textContent=msg||''; $('pCoins2').textContent=coins;
 }
 function doSpin(){
@@ -4013,18 +4016,30 @@ function endGame(){
 }
 function timeUp(){
   const g=G, tk=store.get('tr2_tokens',2);
-  if(tk>0 && (g.endless || (g.revives<MAX_REVIVES && g.score>0))){
+  const vOk=!!(window.adsShow&&adsShow())&&(g.vrev|0)<2&&(g.endless||g.score>0);
+  if((tk>0 && (g.endless || (g.revives<MAX_REVIVES && g.score>0)))||vOk){
     state='revive'; if(!g.endless) g.timeLeft=0; g.reviveT=6;
     $('pauseBtn').style.display='none';
     $('rvScore').textContent=g.score;
     $('rvFine').textContent = g.endless ? 'Use as many Lifelines as you have. Each one keeps your score and combo going.' : 'A Lifeline gives you another go and keeps your score and combo. Max 2 per run.';
     $('rvTitle').textContent = g.endless ? 'OUT OF LIVES' : "TIME'S UP!";
     $('rvMsg').textContent="You're in the top ~"+topPct(normScore(g,g.score))+"% of players* and on Level "+g.level+". Don't stop now!";
+    $('rvBtn').style.display=(tk>0&&(g.endless||g.revives<MAX_REVIVES))?'':'none'; $('rvVid').style.display=vOk?'':'none'; $('rvVid').textContent='\u25B6 WATCH VIDEO  '+(g.endless?'+5 lives':'+20s');
     $('rvBtn').textContent='USE LIFELINE  '+(g.endless?'+2 lives':'+'+REVIVE_TIME+'s')+'  ('+tk+' left)';
     $('rvCount').textContent='6';
     $('reviveScreen').classList.remove('hidden');
     beep(300,.3,'sawtooth',.1); buzz(80);
   } else endGame();
+}
+async function doVidRevive(){
+  if(state!=='revive') return; const g=G; g.reviveT=9999;
+  const ok=await adsWatch(null,{kind:'revive',coins:0});
+  if(!G||G!==g||state!=='revive') return;
+  if(!ok){ g.reviveT=6; return; }
+  g.vrev=(g.vrev|0)+1; if(g.endless) g.hearts=5; else g.timeLeft=20; g.targets=[]; g.spawnT=0;
+  g.flash=.8; g.flashCol='#ffd23f'; text(fx+fw/2,fy+fh*0.35,'BACK IN!','#ffd23f',52,1.2,-20);
+  state='play'; $('reviveScreen').classList.add('hidden'); $('pauseBtn').style.display='block';
+  [500,700,900].forEach((f,i)=>setTimeout(()=>beep(f,.12,'triangle',.1),i*80)); buzz([30,20,60]);
 }
 function doRevive(){
   if(state!=='revive') return;
@@ -4518,7 +4533,7 @@ $('codePaste').onclick=async()=>{
   $('codeMsg').style.color='#ffd166'; $('codeMsg').textContent='Tap the box, hold, and choose Paste.';
 };
 $('menuBtn').onclick=toMenu; $('quitBtn').onclick=()=>{ toMenu(); };
-$('rvBtn').onclick=doRevive; $('rvNo').onclick=endGame;
+$('rvBtn').onclick=doRevive; $('rvVid').onclick=doVidRevive; $('rvNo').onclick=endGame;
 $('pauseBtn').onclick=pause; $('resumeBtn').onclick=resume; $('shareBtn').onclick=share;
 $('shareCopy').onclick=copyShare; $('shareSend').onclick=sendShare;
 $('shareBack').onclick=()=>{ $('shareScreen').classList.add('hidden'); if(state==='end') $('endScreen').classList.remove('hidden'); };
@@ -6194,26 +6209,29 @@ function coinArt(k){ const st=[[60,62,4],[34,66,3],[86,66,3],[46,50,3],[74,48,3]
   st.forEach(a=>{ for(let i=0;i<a[2];i++){ const y=a[1]-i*6; s+='<ellipse cx="'+a[0]+'" cy="'+(y+3)+'" rx="15" ry="6" fill="#a8620a"/><ellipse cx="'+a[0]+'" cy="'+y+'" rx="15" ry="6" fill="url(#cg)" stroke="#b9730b" stroke-width="1"/>'; } }); return s+'</svg>'; }
 
 // ================= ADS (v0.65): optional rewarded video, Android app only =================
-const ADS={test:true,rewarded:'ca-app-pub-3940256099942544/5224354917',perDay:4,reward:250};
+const ADS={test:true,rewarded:'ca-app-pub-3940256099942544/5224354917',lim:{coin:10,chest:6,spin:3,revive:99},reward:2500};
 function adsPlug(){ try{ const C=window.Capacitor; if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.AdMob) return C.Plugins.AdMob; }catch(e){} return null; }
-function adsLeft(){ const d=new Date().toDateString(), q=store.get('tr2_ads',{d:'',n:0}); return q.d===d?Math.max(0,ADS.perDay-q.n):ADS.perDay; }
+function adsQ(){ const d=new Date().toDateString(), q=store.get('tr2_ads2',{d:'',k:{}}); return q.d===d?q:{d:d,k:{}}; }
+function adsLeft(kind){ kind=kind||'coin'; return Math.max(0,(ADS.lim[kind]||0)-(adsQ().k[kind]|0)); }
 let adsReady=false,adsBusy=false;
 async function adsInit(){ if(adsReady) return true; const A=adsPlug(); if(!A) return false;
   try{ try{ const ci=await A.requestConsentInfo(); if(ci&&ci.isConsentFormAvailable&&ci.status==='REQUIRED') await A.showConsentForm(); }catch(e){}
     await A.initialize({initializeForTesting:ADS.test}); adsReady=true; return true; }catch(e){ return false; } }
-async function adsWatch(done){ const A=adsPlug(); if(adsBusy) return; if(!A) return bToast('Videos are only in the Android app.'); if(adsLeft()<=0) return bToast('No more free videos today. Come back tomorrow!');
+// Watches one rewarded video. o.kind = what it is for. Resolves true only if the player earned the reward.
+async function adsWatch(done,o){ o=o||{}; const kind=o.kind||'coin'; const A=adsPlug(); if(adsBusy) return false; if(!A){ bToast('Videos are only in the Android app.'); return false; } if(adsLeft(kind)<=0){ bToast('No more free videos for this today. Come back tomorrow!'); return false; }
   adsBusy=true; let got=false, h1=null;
   try{ if(!(await adsInit())) throw 0; h1=await A.addListener('onRewardedVideoAdReward',()=>{ got=true; });
     await A.prepareRewardVideoAd({adId:ADS.rewarded,isTesting:ADS.test}); const r=await A.showRewardVideoAd(); if(r) got=true; }
   catch(e){ if(!got) bToast('No video is ready right now. Try again in a minute.'); }
   try{ if(h1&&h1.remove) h1.remove(); }catch(e){}
   adsBusy=false;
-  if(got){ const d=new Date().toDateString(), q=store.get('tr2_ads',{d:'',n:0}); store.set('tr2_ads',{d:d,n:(q.d===d?q.n:0)+1}); coins+=ADS.reward; saveProg(); try{ refreshMenu(); }catch(e){} bToast('Thank you! +'+ADS.reward+' coins'); if(done) done(); } }
-window.adsWatch=adsWatch; window.adsShow=()=>!!adsPlug();
+  if(got){ const q=adsQ(); q.k[kind]=(q.k[kind]|0)+1; store.set('tr2_ads2',q); const c=(o.coins===undefined?(kind==='coin'?ADS.reward:0):o.coins); if(c>0){ coins+=c; saveProg(); try{ refreshMenu(); }catch(e){} bToast('Thank you! +'+fmtN(c)+' coins'); } if(done) done(); }
+  return got; }
+window.adsWatch=adsWatch; window.adsShow=()=>!!adsPlug(); window.adsLeft=adsLeft;
 function coinShop(rebuild){ let ov=document.getElementById('csOv'); if(ov){ if(!rebuild) return; ov.remove(); } billInit();
   ov=document.createElement('div'); ov.id='csOv'; ov.style.cssText='position:fixed;inset:0;z-index:100650;background:linear-gradient(#1b1068,#0c0a3a);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 30px';
   let h='<div style="position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:linear-gradient(#3347d8,#1f2aa0);border-bottom:3px solid #ff9a1f"><div style="background:#ffffffdd;color:#2a2a6a;border-radius:20px;padding:5px 12px;font:900 16px system-ui">\u2605 '+fmtN(coins)+'</div><div style="font:900 26px system-ui;color:#fff;text-shadow:0 3px 0 #b36a00,0 0 8px #ffcf3f">Coin Shop</div><button id="csX" style="width:40px;height:40px;min-width:0;border-radius:50%;border:3px solid #fff;background:#d92b2b;color:#fff;font:900 20px system-ui;padding:0">\u2715</button></div>';
-  if(adsPlug()){ const L2=adsLeft(); h+='<div style="padding:12px 12px 0"><button id="csAd" '+(L2?'':'disabled ')+'style="width:100%;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:16px;border:3px solid #fff8;background:linear-gradient(#ffd23f,#ff9a1f);color:#4a2a00;font:900 17px system-ui;padding:11px 8px;box-shadow:0 4px 0 #b56a00'+(L2?'':';opacity:.55')+'">\u25B6 FREE: watch a short video, +'+ADS.reward+' coins<small style="font:800 12px system-ui">('+L2+' left today)</small></button></div>'; }
+  if(adsPlug()){ const L2=adsLeft('coin'); h+='<div style="padding:12px 12px 0"><button id="csAd" '+(L2?'':'disabled ')+'style="width:100%;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:16px;border:3px solid #fff8;background:linear-gradient(#ffd23f,#ff9a1f);color:#4a2a00;font:900 17px system-ui;padding:11px 8px;box-shadow:0 4px 0 #b56a00'+(L2?'':';opacity:.55')+'">\u25B6 FREE: watch a short video, +'+fmtN(ADS.reward)+' coins<small style="font:800 12px system-ui">('+L2+' left today)</small></button></div>'; }
   h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 12px 6px">';
   COIN_PACKS.forEach((p,i)=>{ const price=BILL.prices[p.id]||('$'+p.usd.toFixed(2)); const last=(i===COIN_PACKS.length-1&&COIN_PACKS.length%2===1);
     h+='<div class="csCard" data-i="'+i+'" style="'+(last?'grid-column:1/3;':'')+'position:relative;background:linear-gradient(#fff,#ddd6c8);border:4px solid #ffb02e;border-radius:18px;overflow:hidden;box-shadow:0 5px 0 #b56a00;text-align:center">'
@@ -6447,7 +6465,7 @@ const TL=[];
 function tile(col,ic,a,b,c,fn){ const t=el('div','htile','<div class="ic" style="--a:'+a+';--b:'+b+';--c:'+c+'">'+ic+'</div><span class="tm"></span><div class="bd"></div>'); t.onclick=fn; if(col) col.appendChild(t); const o={t:t,tm:t.querySelector('.tm'),bd:t.querySelector('.bd')}; TL.push(o); return o; }
 const tSpin=tile(L,'<svg viewBox="0 0 64 64" class="v26svg"><rect x="10" y="26" width="44" height="30" rx="3" fill="#f4e3c2"/><rect x="6" y="14" width="12" height="42" rx="2" fill="#e8c78a"/><rect x="46" y="14" width="12" height="42" rx="2" fill="#e8c78a"/><path d="M4 14 L12 2 L20 14Z M44 14 L52 2 L60 14Z" fill="#e8402a"/><path d="M24 56 V40 a8 8 0 0 1 16 0 V56Z" fill="#7a3a14"/><rect x="26" y="26" width="12" height="6" fill="#ffd447"/></svg>','#ffd88a','#e8902a','#8a4a00',()=>{ window.wdUI&&window.wdUI(); });
 const tGift=tile(null,ICN('gift'),'#ffa8c0','#e84a7a','#8a1a44',()=>{ $('progBtn').click(); setTimeout(()=>$('giftBtn').click(),140); });
-const tChest=tile(L,ICN('chest'),'#ffd36b','#e8901a','#8a4a00',()=>{ if(chestReady()) v25Chest(); else toast('Play '+(3-v25cn())+' more run(s) to fill the chest!'); });
+const tChest=tile(L,ICN('chest'),'#ffd36b','#e8901a','#8a4a00',()=>{ if(chestReady()) v25Chest(); else chestAsk(); });
 const tDaily=tile(L,ICN('bolt'),'#7ad8ff','#2a8ae0','#10408a',()=>window.v29Daily(()=>$('dailyBtn').click()));
 const tMini=tile(null,ICN('games'),'#8cf08a','#2ab04a','#126a26',()=>$('miniBtn').click());
 const tRank=tile(null,ICN('trophy'),'#ffe36b','#f0a020','#8a5200',()=>socOpen('lb'));
@@ -6456,6 +6474,9 @@ const tMis=tile(Rr,ICN('scroll'),'#ffb08a','#e86a3a','#8a2a10',()=>$('progBtn').
 const tVault=tile(Rr,ICN('note'),'#ff9ad0','#d83a9a','#7a1058',()=>$('vaultBtn').click());
 window.v26Tile=tile; window.v26Cols={L:L,R:Rr};
 function toast(m){ try{ socToastNow(m); }catch(e){ alert(m); } }
+function chestAsk(){ const n=v25cn(), can=window.adsShow&&adsShow()&&adsLeft('chest')>0; if(!can){ toast('Play '+(3-n)+' more run(s) to fill the chest!'); return; }
+  const ov=el('div','',"<div style='background:#241a6e;border:3px solid #ffd23f;border-radius:18px;padding:18px;max-width:300px;text-align:center;color:#fff;font:700 15px system-ui'><div style='font:900 20px system-ui;margin-bottom:6px'>Treasure chest "+n+"/3</div>Play "+(3-n)+" more run(s), or watch a short video. Each video counts as one run.<br><br><button id='chV' style='width:100%;min-width:0;border-radius:14px;border:2px solid #fff8;background:linear-gradient(#ffd23f,#ff9a1f);color:#4a2a00;font:900 16px system-ui;padding:11px'>\u25B6 WATCH VIDEO (+1 run)</button><br><button id='chX' class='secondary' style='margin-top:8px;min-width:0;width:100%'>Not now</button></div>",'position:fixed;inset:0;z-index:100700;display:flex;align-items:center;justify-content:center;background:#000a');
+  document.body.appendChild(ov); ov.querySelector('#chX').onclick=()=>ov.remove(); ov.querySelector('#chV').onclick=async()=>{ ov.remove(); await adsWatch(()=>{ store.set('v25_chest',Math.min(3,v25cn()+1)); try{ sync(); }catch(e){} toast(v25cn()>=3?'The chest is ready! Tap it to open.':'Chest '+v25cn()+'/3'); },{kind:'chest',coins:0}); }; }
 function v25cn(){ return store.get('v25_chest',0); } function chestReady(){ return v25cn()>=3; }
 const bot=el('div','hbot'); hub.appendChild(bot);
 const nx=el('div','v25next hnext'); bot.appendChild(nx);
@@ -6494,7 +6515,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.65.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.66.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
