@@ -532,7 +532,35 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 @keyframes v25slide{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
 .v25rays{animation:none!important}
 </style>
-<style>.hpill .hplus{margin-left:6px;width:22px;height:22px;border-radius:50%;background:linear-gradient(#5be15b,#2aa52a);border:2px solid #fff;color:#fff;font:900 16px/18px system-ui;text-align:center;box-shadow:0 2px 0 #146014;flex:none}
+<style>
+#shopScreen #shopTabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+#shopScreen #shopTabs button{min-width:0;width:auto;padding:7px 12px;border-radius:14px;font:900 14px system-ui;background:linear-gradient(#3b46b8,#1c1f78);border:2px solid #ffffff55;color:#fff;box-shadow:0 3px 0 #0a0a4a}
+#shopScreen #shopTabs button.on{background:linear-gradient(#ffe36b,#ffb81f);color:#4a2a00;border-color:#fff8c0}
+#shopScreen #shopList{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:4px 2px}
+#shopScreen #shopList.bun{grid-template-columns:minmax(0,1fr)!important}
+#shopScreen #shopList.bun .bcard{min-width:0;width:100%}
+#shopScreen #shopList .item{display:flex!important;flex-direction:column;align-items:stretch!important;text-align:center;margin:0!important;padding:8px!important;background:linear-gradient(#fff,#ddd6c8)!important;border:3px solid #ffb02e!important;border-radius:16px!important;box-shadow:0 4px 0 #b56a00;color:#2a2a7a}
+#shopScreen #shopList .item .art{height:62px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:40px;background:radial-gradient(circle,#fff6c4,#f4e2a3)}
+#shopScreen #shopList .item img{width:72px!important;height:72px!important;margin:0 auto;object-fit:contain}
+#shopScreen #shopList .item .it{flex:1;padding:4px 0}
+#shopScreen #shopList .item .nm{color:#2a2a7a!important;font:900 14px system-ui}
+#shopScreen #shopList .item .ds{color:#555!important;font-size:11px;line-height:1.3}
+#shopScreen #shopList .item button{width:100%!important;min-width:0;border-radius:12px;border:2px solid #fff8;background:linear-gradient(#5be15b,#27a327);color:#fff;font:900 15px system-ui;padding:8px 4px;box-shadow:0 3px 0 #146014;text-shadow:0 2px 0 #0b4a0b}
+#shopScreen #shopList .item button:disabled{filter:grayscale(.7);opacity:.7}
+.bcard{position:relative;border:4px solid #ffb02e;border-radius:18px;overflow:hidden;box-shadow:0 5px 0 #b56a00;background:#f1e6c8}
+.bcard .btop{display:flex;background:linear-gradient(#ffe9a8,#f4d27a)}
+.bcard .bcoin{width:38%;text-align:center;padding:6px 2px}
+.bcard .bamt{font:900 20px system-ui;color:#2a2a7a}
+.bcard .bitems{flex:1;display:flex;align-items:center;gap:4px;padding:6px;background:#ffffff66;border-radius:12px;margin:6px}
+.bcard .bgrp{flex:1;display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center}
+.bcard .bsep{width:2px;align-self:stretch;background:#b9a36a88}
+.bcard .bi{width:44%;text-align:center;font-size:24px;line-height:1}
+.bcard .bi b{display:block;font:900 12px system-ui;color:#2a2a7a}
+.bcard .bbot{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;color:#fff;font:900 18px system-ui;text-shadow:0 2px 0 #0006}
+.bcard .bbuy{min-width:0;width:auto;padding:8px 14px;border-radius:12px;border:2px solid #fff8;background:linear-gradient(#5be15b,#27a327);color:#fff;font:900 16px system-ui;box-shadow:0 3px 0 #146014}
+.bcard .btag{position:absolute;left:-32px;top:10px;transform:rotate(-38deg);background:#6a35d6;color:#fff;font:900 11px system-ui;padding:3px 36px;z-index:2}
+.hramp{display:none;align-items:center;justify-content:center;gap:6px;margin:0 0 6px;font:800 12px system-ui;color:#fff}.hramp span{opacity:.9;text-shadow:0 1px 3px #000}.hramp button{min-width:0;width:auto;padding:5px 11px;border-radius:999px;border:2px solid #ffffff66;background:rgba(20,16,70,.75);color:#fff;font:900 12px system-ui}.hramp button.on{background:#00e0b0;color:#06302a;border-color:#fff}
+.hpill .hplus{margin-left:6px;width:22px;height:22px;border-radius:50%;background:linear-gradient(#5be15b,#2aa52a);border:2px solid #fff;color:#fff;font:900 16px/18px system-ui;text-align:center;box-shadow:0 2px 0 #146014;flex:none}
 .coinPlus{margin-left:8px!important;width:26px!important;min-width:0!important;height:26px!important;border-radius:50%!important;border:2px solid #fff!important;background:linear-gradient(#5be15b,#2aa52a)!important;color:#fff!important;font:900 18px/1 system-ui!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;box-shadow:0 2px 0 #146014!important;vertical-align:middle}
 </style></head>
 <body>
@@ -571,7 +599,7 @@ s.addEventListener('pointerdown',go);var im=document.getElementById('zsImg');im.
 
 <div class="screen" id="menu">
   <h1>ZOG<span>GLIA</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.62.0</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.63.1</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -4825,24 +4853,29 @@ function openPet(){ go('petScreen'); let m=''; try{ const pp=petActive(); if(pp)
 $('petBack').onclick=()=>go('menu');
 // --- Shop ---
 let shopTab='food';
-const SHOPTABS=[['food','Food'],['acc','Outfits'],['pets','Pets'],['ho','Power-ups']];
-function openShop(t){ shopTab=t||shopTab; go('shopScreen'); renderShop(''); }
+const SHOPTABS=[['bun','Bundles'],['coins','Coins'],['food','Food'],['ho','Power-ups'],['wd','Worlds'],['acc','Outfits'],['pets','Pets']];
+let ART=null; const FIC={kibble:'\u{1F963}',treat:'\u{1F36A}',gourmet:'\u{1F371}',energy:'\u26A1',megaenergy:'\u{1F50B}'}; const PIC={sm5:'\u23F1\uFE0F',sm10:'\u23F1\uFE0F',lv20:'\u{1F422}',lv40:'\u{1F422}',pack:'\u{1F916}',longer:'\u231B',longer10:'\u231B',precise:'\u{1F3AF}'};
+function openShop(t){ shopTab=t||'bun'; go('shopScreen'); renderShop(''); }
 function spend(n){ if(coins<n) return false; coins-=n; saveProg(); return true; }
 function renderShop(msg){
   $('shopCoins').textContent=coins; $('shopMsg').textContent=msg||''; const tb=$('shopTabs'); tb.innerHTML='';
-  SHOPTABS.forEach(t=>{ const b=document.createElement('button'); b.textContent=t[1]; if(t[0]===shopTab) b.className='on'; b.onclick=()=>{ shopTab=t[0]; renderShop(''); }; tb.appendChild(b); });
-  const L=$('shopList'); L.innerHTML=''; const p=petActive();
-  const item=(img,nm,ds,btxt,fn,dis)=>{ const d=document.createElement('div'); d.className='item'; if(img){ const im=document.createElement('img'); im.src=img; d.appendChild(im); } const it=document.createElement('div'); it.className='it'; it.innerHTML='<div class="nm">'+nm+'</div><div class="ds">'+ds+'</div>'; d.appendChild(it); const b=document.createElement('button'); b.textContent=btxt; b.disabled=!!dis; b.onclick=fn; d.appendChild(b); L.appendChild(d); };
-  if(shopTab==='food') FOODS.forEach(f=>item('',f[1]+'  (you have '+(INV.food[f[0]]|0)+')',f[6],'Buy '+f[2],()=>{ if(!spend(f[2])) return renderShop('Not enough coins.'); INV.food[f[0]]=(INV.food[f[0]]|0)+1; invSave(); renderShop(f[1]+' added.'); },coins<f[2]));
-  if(shopTab==='acc') OUTF.forEach(a=>{ const own=INV.acc.indexOf(a[0])>=0, okS=p&&petStage(p)>=a[2]; item('',a[1],'Needs growth stage '+STAGES[a[2]]+'.',own?'Owned':'Buy '+a[3],()=>{ if(!okS) return renderShop('Your pet must reach '+STAGES[a[2]]+' first.'); if(!spendK('acc:'+a[0],a[3])) return renderShop('Not enough coins.'); INV.acc.push(a[0]); invSave(); renderShop(a[1]+' bought. Wear it in My Pet, Style.'); },own||coins<a[3]); });
+  SHOPTABS.forEach(t=>{ const b=document.createElement('button'); b.textContent=t[1]; if(t[0]===shopTab) b.className='on'; b.onclick=()=>{ if(t[0]==='coins'){ coinShop(); return; } shopTab=t[0]; renderShop(''); }; tb.appendChild(b); });
+  const L=$('shopList'); L.innerHTML=''; L.className=(shopTab==='bun'?'bun':''); const p=petActive();
+  const item=(img,nm,ds,btxt,fn,dis)=>{ const d=document.createElement('div'); d.className='item'; if(img){ const im=document.createElement('img'); im.src=img; d.appendChild(im); } else if(ART){ const a=document.createElement('div'); a.className='art'; if(ART.bg) a.style.background=ART.bg; a.textContent=ART.ico||''; d.appendChild(a); } const it=document.createElement('div'); it.className='it'; it.innerHTML='<div class="nm">'+nm+'</div><div class="ds">'+ds+'</div>'; d.appendChild(it); const b=document.createElement('button'); b.textContent=btxt; b.disabled=!!dis; b.onclick=fn; d.appendChild(b); L.appendChild(d); };
+  if(shopTab==='food') FOODS.forEach(f=>{ ART={ico:FIC[f[0]]||'\u{1F356}'}; item('',f[1]+'  (you have '+(INV.food[f[0]]|0)+')',f[6],'Buy '+f[2],()=>{ if(!spend(f[2])) return renderShop('Not enough coins.'); INV.food[f[0]]=(INV.food[f[0]]|0)+1; invSave(); renderShop(f[1]+' added.'); },coins<f[2]); });
+  if(shopTab==='acc') OUTF.forEach(a=>{ ART={ico:'\u{1F452}'}; const own=INV.acc.indexOf(a[0])>=0, okS=p&&petStage(p)>=a[2]; item('',a[1],'Needs growth stage '+STAGES[a[2]]+'.',own?'Owned':'Buy '+a[3],()=>{ if(!okS) return renderShop('Your pet must reach '+STAGES[a[2]]+' first.'); if(!spendK('acc:'+a[0],a[3])) return renderShop('Not enough coins.'); INV.acc.push(a[0]); invSave(); renderShop(a[1]+' bought. Wear it in My Pet, Style.'); },own||coins<a[3]); });
   if(shopTab==='bg') BGS.filter(b=>b[2]>0).forEach(b=>{ const own=INV.bgs.indexOf(b[0])>=0; const c=document.createElement('canvas'); c.width=128; c.height=128; drawBg(c.getContext('2d'),128,128,b[0],2); item(c.toDataURL(),b[1],'Backdrop for your pet.',own?'Owned':'Buy '+b[2],()=>{ if(!spendK('bg:'+b[0],b[2])) return renderShop('Not enough coins.'); INV.bgs.push(b[0]); INV.bg=b[0]; invSave(); renderShop(b[1]+' bought and applied.'); },own||coins<b[2]); });
   if(shopTab==='pets'){ Object.keys(PSP).sort((a,b)=>PSP[a].price-PSP[b].price).forEach(k=>{ const s=PSP[k], own=PETS.some(q=>q.sp===k); item(thumb(k,0,2),s.n+'  ('+s.tname+')','Power: '+AB[PAB[k]].n+' ('+AB[PAB[k]].d(AB[PAB[k]].v[s.tier-1])+') Earns +'+Math.round(s.bonus*100)+'% coins from every run while you own it (total pet bonus is capped at +50%).',own?'Owned':'Buy '+s.price,()=>{ if(!spendK('pet:'+k,s.price)) return renderShop('Not enough coins.'); const q=newPet(k,0,s.n,false); PETS.push(q); if(!PACT) PACT=q.id; petsSave(); renderShop(s.n+' adopted. Find it in My Pet.'); },own||coins<s.price); }); [['Axolotl','Coming soon'],['Bat','Coming soon'],['Fire Fox','Coming soon']].forEach(x=>item('',x[0],'In development.',x[1],()=>{},true)); }
-  if(shopTab==='ho') POWER.forEach(o=>{ const k=o[0], nm=o[2], ds=o[3], cost=o[4]; let have='', own=false;
+  if(shopTab==='ho') POWER.forEach(o=>{ ART={ico:PIC[o[0]]||'\u26A1'}; const k=o[0], nm=o[2], ds=o[3], cost=o[4]; let have='', own=false;
     if(k==='sm5') have=INV.sm.e5; else if(k==='sm10') have=INV.sm.e10; else if(k==='lv20') have=INV.sm.l20+' runs'; else if(k==='lv40') have=INV.sm.l40+' runs'; else if(k==='pack') have=INV.ho.charge; else have=INV.ho[k];
     const need=false;
     item('',nm+(have!==''?'  (you have '+have+')':''),ds+' '+(k.indexOf('lv')===0?'':'Used when you tap the bubble.'),own?'Owned':(need?'Buy 20% first':'Buy '+cost),()=>{ if(own||need) return; if(!spend(cost)) return renderShop('Not enough coins.');
       if(k==='sm5') INV.sm.e5++; else if(k==='sm10') INV.sm.e10++; else if(k==='lv20') INV.sm.l20+=2; else if(k==='lv40') INV.sm.l40+=2; else if(k==='pack') INV.ho.charge+=5; else INV.ho[k]++;
       invSave(); renderShop(nm+' added.'); },own||need||coins<cost); });
+  if(shopTab==='wd'){ const H=homeData(); const BG={cozy:'linear-gradient(#cfe6f5,#8a5a3a)',garden:'linear-gradient(#8ecbff,#4a9a3a)',beach:'linear-gradient(#8ecbff,#2f7fd0 55%,#e8d49a 56%)',space:'linear-gradient(#050818,#1a2f55 70%,#22d6ee)',snow:'linear-gradient(#bcd8ff,#f4f9ff 60%,#dbe8f8)',candy:'linear-gradient(#ffc2de,#ff8fc0 55%,#8a4a2a)',jungle:'linear-gradient(#52b068,#1c5c2a 65%,#7a5a30)',desert:'linear-gradient(#ffd89a,#f0b45a 55%,#e8c27a)',farm:'linear-gradient(#8ecbff,#7fcf4a 55%,#c9503a 56%,#7fcf4a)'};
+    HWORLDS.forEach(w=>{ const own=H.worlds.indexOf(w[0])>=0; ART={bg:BG[w[0]],ico:''}; item('',w[1],w[3],own?'Owned':'Buy '+fmtN(w[2]),()=>{ if(own) return; if(!spendK('hworld:'+w[0],w[2])) return renderShop('Not enough coins.'); H.worlds.push(w[0]); invSave(); renderShop(w[1]+' unlocked. Visit it in My pets > Home > Worlds.'); },own||coins<w[2]); }); }
+  if(shopTab==='bun') bundleCards(L);
+  ART=null;
 }
 $('shopBack').onclick=()=>go('menu');
 // --- Hands-Off ---
@@ -6112,29 +6145,43 @@ const COIN_PACKS=[
  {id:'coins_20m',coins:20000000,bonus:12500000,usd:99.99,art:7}
 ];
 function bToast(m){ try{ socToastNow(m); }catch(e){ try{ socToast(m); }catch(x){ alert(m); } } }
+
+const BUNDLES=[
+ {id:'bun_starter',name:'Starter Pack',coins:120000,usd:2.99,food:{kibble:10,treat:5,energy:2},pw:{sm5:2},col:'#f0b429'},
+ {id:'bun_pet',name:'Pet Lover Pack',coins:400000,usd:7.99,food:{treat:15,gourmet:5,energy:5,megaenergy:2},pw:{sm5:4,sm10:2},col:'#d6336c',tag:'Popular'},
+ {id:'bun_royal',name:'Royal Pack',coins:1200000,usd:19.99,food:{treat:20,gourmet:15,megaenergy:6},pw:{sm10:6,lv20:4,pack:2},col:'#d6336c'},
+ {id:'bun_mega',name:'Mega Treasure',coins:3500000,usd:49.99,food:{gourmet:40,megaenergy:15},pw:{sm10:15,lv40:6,pack:4},col:'#7048e8',tag:'Best value'}
+];
+const BIC=Object.assign({},FIC,PIC);
+function grantBundle(b){ try{ Object.keys(b.food||{}).forEach(k=>{ INV.food[k]=(INV.food[k]|0)+b.food[k]; }); const P=b.pw||{}; Object.keys(P).forEach(k=>{ const n=P[k]; if(k==='sm5') INV.sm.e5+=n; else if(k==='sm10') INV.sm.e10+=n; else if(k==='lv20') INV.sm.l20+=2*n; else if(k==='lv40') INV.sm.l40+=2*n; else if(k==='pack') INV.ho.charge+=5*n; else INV.ho[k]=(INV.ho[k]|0)+n; }); invSave(); }catch(e){} }
+function bundleCards(L){ BUNDLES.forEach(b=>{ const price=BILL.prices[b.id]||('$'+b.usd.toFixed(2)); const d=document.createElement('div'); d.className='bcard';
+  const ic=(m,k,n)=>'<div class="bi"><span>'+(BIC[k]||'\u2B50')+'</span><b>\u00D7'+n+'</b></div>';
+  let fi='',pi=''; Object.keys(b.food).forEach(k=>fi+=ic(0,k,b.food[k])); Object.keys(b.pw).forEach(k=>pi+=ic(0,k,b.pw[k]));
+  d.innerHTML=(b.tag?'<div class="btag">'+b.tag+'</div>':'')+'<div class="btop"><div class="bcoin">'+coinArt(Math.min(7,2+Math.floor(Math.log10(b.coins)-4)))+'<div class="bamt">'+fmtN(b.coins)+'</div></div><div class="bitems"><div class="bgrp">'+fi+'</div><div class="bsep"></div><div class="bgrp">'+pi+'</div></div></div><div class="bbot" style="background:'+b.col+'"><span>'+b.name+'</span><button class="bbuy">'+price+'</button></div>';
+  d.querySelector('.bbuy').onclick=()=>billBuy(b); L.appendChild(d); }); const n=document.createElement('p'); n.className='fine'; n.style.gridColumn='1/-1'; n.textContent='Bundles are paid with real money through Google Play and added to your account. Sign in before you buy.'; L.appendChild(n); }
 const BILL={ready:false,prices:{},seen:{},err:''};
 function fmtN(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
-function billPrices(){ try{ const P=window.CdvPurchase; if(!P) return; COIN_PACKS.forEach(p=>{ const pr=P.store.get(p.id,P.Platform.GOOGLE_PLAY), o=pr&&pr.getOffer&&pr.getOffer(); if(o&&o.pricing&&o.pricing.price) BILL.prices[p.id]=o.pricing.price; }); if(document.getElementById('csOv')) coinShop(true); }catch(e){} }
+function billPrices(){ try{ const P=window.CdvPurchase; if(!P) return; COIN_PACKS.concat(BUNDLES).forEach(p=>{ const pr=P.store.get(p.id,P.Platform.GOOGLE_PLAY), o=pr&&pr.getOffer&&pr.getOffer(); if(o&&o.pricing&&o.pricing.price) BILL.prices[p.id]=o.pricing.price; }); if(document.getElementById('csOv')) coinShop(true); }catch(e){} }
 function billInit(){ if(BILL.ready) return true; const P=window.CdvPurchase; if(!P||!P.store) return false; try{ const st=P.store;
-  st.register(COIN_PACKS.map(p=>({id:p.id,type:P.ProductType.CONSUMABLE,platform:P.Platform.GOOGLE_PLAY})));
+  st.register(COIN_PACKS.concat(BUNDLES).map(p=>({id:p.id,type:P.ProductType.CONSUMABLE,platform:P.Platform.GOOGLE_PLAY})));
   st.when().productUpdated(()=>billPrices()).approved(tr=>billApproved(tr));
   st.error(e=>{ BILL.err=String(e&&e.message||e); try{ bToast('Purchase problem: '+BILL.err.slice(0,80)); }catch(x){} });
   BILL.ready=true; st.initialize([P.Platform.GOOGLE_PLAY]).then(()=>billPrices()).catch(e=>{ BILL.err=String(e&&e.message||e); }); return true; }catch(e){ BILL.err=String(e&&e.message||e); return false; } }
-function billApproved(tr){ try{ const id=tr.products&&tr.products[0]&&tr.products[0].id, pack=COIN_PACKS.find(p=>p.id===id); if(!pack) return;
+function billApproved(tr){ try{ const id=tr.products&&tr.products[0]&&tr.products[0].id, pack=COIN_PACKS.concat(BUNDLES).find(p=>p.id===id); if(!pack) return;
   const token=(tr.nativePurchase&&tr.nativePurchase.purchaseToken)||(tr.parentReceipt&&tr.parentReceipt.purchaseToken)||tr.transactionId; if(!token) return; if(BILL.seen[token]) return;
   if(!accSess()){ bToast('Sign in to receive your coins. Your purchase is safe and will be delivered after you sign in (open Coin shop > Restore purchases).'); return; }
   BILL.seen[token]=1;
   sbq('/functions/v1/verify-purchase',{method:'POST',body:JSON.stringify({productId:id,purchaseToken:token})}).then(j=>{
     if(j&&j.ok){ if(typeof j.coins==='number'&&WAL.ok&&WAL.base!==null){ const d=j.coins-WAL.base; WAL.base=j.coins; coins+=d; saveProg(); } else { try{ walRefresh(); }catch(e){} } try{ refreshMenu(); }catch(e){} try{ tr.finish(); }catch(e){}
-      if(!j.dup){ billThanks(pack); } }
+      { const done=store.get('tr2_ptok',[]); if(done.indexOf(token)<0){ if(pack.food) grantBundle(pack); done.push(token); store.set('tr2_ptok',done.slice(-60)); if(!j.dup) billThanks(pack); } } try{ if($('shopScreen')&&!$('shopScreen').classList.contains('hidden')) renderShop(''); }catch(e){} }
     else { delete BILL.seen[token]; bToast('Your purchase could not be checked yet. We will try again next time you open the game.'); } }).catch(e=>{ delete BILL.seen[token]; bToast('Could not reach the game server to deliver your coins. We will try again next time you open the game.'); });
  }catch(e){} }
-function billBuy(p){ if(!accSess()){ bToast('Please sign in first, so your coins are saved to your account.'); try{ const b=document.querySelector('.socBtn'); if(b) b.click(); }catch(e){} return; }
+function billBuy(p){ if(!p.coins&&!p.id) return; if(!accSess()){ bToast('Please sign in first, so your coins are saved to your account.'); try{ const b=document.querySelector('.socBtn'); if(b) b.click(); }catch(e){} return; }
   const P=window.CdvPurchase; if(!P||!billInit()){ bToast('Coin purchases work in the Zogglia app from Google Play.'); return; }
   try{ const pr=P.store.get(p.id,P.Platform.GOOGLE_PLAY), o=pr&&pr.getOffer&&pr.getOffer(); if(!o){ bToast('This pack is not available yet. Try again in a moment.'); return; } P.store.order(o).then(e=>{ if(e&&e.isError&&e.code!==6777003){ bToast('Purchase did not go through.'); } }); }catch(e){ bToast('Purchase did not go through.'); } }
 function billRestore(){ try{ const P=window.CdvPurchase; if(P&&billInit()){ P.store.restorePurchases(); bToast('Checking for purchases you have not received yet...'); } else bToast('Restore works in the Zogglia app from Google Play.'); }catch(e){} }
 function billThanks(pack){ const ov=document.createElement('div'); ov.style.cssText='position:fixed;inset:0;z-index:100800;background:#000b;display:flex;align-items:center;justify-content:center'; const c=document.createElement('div'); c.style.cssText='width:min(86vw,340px);background:linear-gradient(#5b3bd6,#2a1a85);border:4px solid #ffcf3f;border-radius:22px;padding:22px 16px;text-align:center;color:#fff;font-family:inherit;box-shadow:0 10px 40px #000a';
-  c.innerHTML='<div style="font-size:54px">\u{1F4B0}</div><div style="font:900 22px system-ui;margin:6px 0">Thank you!</div><div style="font:900 30px system-ui;color:#ffd447">+'+fmtN(pack.coins+pack.bonus)+'</div><div style="opacity:.85;margin:4px 0 14px">coins added to your account</div>'; const b=document.createElement('button'); b.className='primary'; b.textContent='AWESOME'; b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+  c.innerHTML='<div style="font-size:54px">\u{1F4B0}</div><div style="font:900 22px system-ui;margin:6px 0">Thank you!</div><div style="font:900 30px system-ui;color:#ffd447">+'+fmtN(pack.coins+pack.bonus)+'</div><div style="opacity:.85;margin:4px 0 14px">coins added to your account'+(pack.food?'<br>plus food and power-ups!':'')+'</div>'; const b=document.createElement('button'); b.className='primary'; b.textContent='AWESOME'; b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 function coinArt(k){ const st=[[60,62,4],[34,66,3],[86,66,3],[46,50,3],[74,48,3],[60,36,2],[20,54,2],[100,54,2]].slice(0,Math.min(8,k+1)); let s='<svg viewBox="0 0 120 84" width="100%" height="84"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".5" stop-color="#ffc928"/><stop offset="1" stop-color="#d98a08"/></linearGradient></defs>';
   st.forEach(a=>{ for(let i=0;i<a[2];i++){ const y=a[1]-i*6; s+='<ellipse cx="'+a[0]+'" cy="'+(y+3)+'" rx="15" ry="6" fill="#a8620a"/><ellipse cx="'+a[0]+'" cy="'+y+'" rx="15" ry="6" fill="url(#cg)" stroke="#b9730b" stroke-width="1"/>'; } }); return s+'</svg>'; }
 function coinShop(rebuild){ let ov=document.getElementById('csOv'); if(ov){ if(!rebuild) return; ov.remove(); } billInit();
@@ -6385,6 +6432,7 @@ function toast(m){ try{ socToastNow(m); }catch(e){ alert(m); } }
 function v25cn(){ return store.get('v25_chest',0); } function chestReady(){ return v25cn()>=3; }
 const bot=el('div','hbot'); hub.appendChild(bot);
 const nx=el('div','v25next hnext'); bot.appendChild(nx);
+const ramp=el('div','hramp'); bot.appendChild(ramp);
 const dur=el('div','hdur'); bot.appendChild(dur);
 [['30','30s'],['60','1m'],['180','3m'],['300','5m'],['0','\u221E']].forEach(a=>{ const b=el('button',null,a[1]); b.dataset.d=a[0]; b.onclick=()=>{ const o=document.querySelector('#durRow button[data-d="'+a[0]+'"]'); if(o) o.click(); sync(); }; dur.appendChild(b); });
 const play=el('button','hplay','PLAY<small id="h25ps"></small>'); play.onclick=()=>$('playBtn').click(); bot.appendChild(play);
@@ -6407,6 +6455,7 @@ function sync(){ if(!hub.classList.contains('x')) hub.classList.add('x'); try{ i
   try{ const c=accSess()?socCount():0; tFr.tm.textContent=c?'NEW':'FRIENDS'; tFr.bd.style.display=c?'flex':'none'; tFr.bd.textContent=c; nbF.querySelector('.bd').style.display=c?'flex':'none'; nbF.querySelector('.bd').textContent=c; }catch(e){}
   try{ const pd=$('progDot'); const on=pd&&getComputedStyle(pd).display!=='none'; tMis.tm.textContent='DAILY'; tMis.bd.style.display=on?'flex':'none'; tMis.bd.textContent='!'; tMis.t.classList.toggle('rdy',!!on); }catch(e){}
   tVault.tm.textContent='SONGS';
+  try{ ramp.innerHTML=''; const a=INV.sm.l20, b2=INV.sm.l40; if((a||b2)&&slowEligible()){ if(slowSel===20&&!a) slowSel=0; if(slowSel===40&&!b2) slowSel=0; const lb=el('span',null,'Easier ramp'); ramp.appendChild(lb); [[0,'Off',''],[20,'20%',a],[40,'40%',b2]].forEach(o=>{ if(o[0]&&!o[2]) return; const bt=el('button',null,o[1]+(o[0]?' ('+o[2]+')':'')); bt.classList.toggle('on',slowSel===o[0]); bt.onclick=()=>{ slowSel=o[0]; sync(); }; ramp.appendChild(bt); }); ramp.style.display='flex'; } else { ramp.style.display='none'; if(!slowEligible()) slowSel=0; } }catch(e){}
   try{ const cur=document.querySelector('#durRow button.on, #durRow button.sel, #durRow button.active'); dur.querySelectorAll('button').forEach(b=>b.classList.toggle('on',!!cur&&cur.dataset.d===b.dataset.d)); const n=$('durNote'); document.getElementById('h25ps').textContent=''; }catch(e){}
   try{ nxList=v25Next(); if(nxI>=nxList.length) nxI=0; nxShow(); }catch(e){}
 }
@@ -6418,7 +6467,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.62.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.63.1')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
