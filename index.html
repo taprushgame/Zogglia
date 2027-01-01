@@ -566,11 +566,11 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 .coinPlus{margin-left:8px!important;width:26px!important;min-width:0!important;height:26px!important;border-radius:50%!important;border:2px solid #fff!important;background:linear-gradient(#5be15b,#2aa52a)!important;color:#fff!important;font:900 18px/1 system-ui!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;box-shadow:0 2px 0 #146014!important;vertical-align:middle}
 </style></head>
 <body>
-<div id="zSplash"><div class="zsBg"></div><div class="zsSp"></div><div class="zsBox"><img id="zsImg" src="splash.jpg" alt="Zogglia" draggable="false"></div><div class="zsBar"><i></i></div></div>
+<div id="zSplash"><div class="zsBg"></div><div class="zsSp"></div><div class="zsBox" style="display:none"><img id="zsImg" src="splash.jpg" alt="Zogglia" draggable="false"></div><div class="zsBar"><i></i></div></div>
 <style>
 #zSplash{position:fixed;inset:0;z-index:2147483600;background:#1b0b4a;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .45s;touch-action:manipulation}
 #zSplash.out{opacity:0;pointer-events:none}
-#zSplash .zsBg{position:absolute;inset:-8%;background:url(splash.jpg) center/cover;filter:blur(22px) brightness(.8) saturate(1.2);animation:zsKb 9s ease-in-out infinite alternate}
+#zSplash .zsBg{position:absolute;inset:0;background:#1b0b4a url(splash_tall.jpg) center 42%/cover no-repeat;animation:zsKb 9s ease-in-out infinite alternate}
 #zSplash .zsBox{position:relative;width:100%;max-width:min(100vw,150vh);aspect-ratio:3/2;animation:zsIn .8s cubic-bezier(.2,1.3,.4,1) both}
 #zSplash img{width:100%;height:100%;display:block;object-fit:contain;animation:zsBob 3.2s ease-in-out .8s infinite;filter:drop-shadow(0 10px 24px rgba(20,0,60,.55));-webkit-user-drag:none}
 #zSplash .zsSp{position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#fff9 0 2px,#0000 3px),radial-gradient(circle at 78% 22%,#fff9 0 3px,#0000 4px),radial-gradient(circle at 62% 70%,#fff8 0 2px,#0000 3px),radial-gradient(circle at 32% 76%,#fff8 0 3px,#0000 4px),radial-gradient(circle at 88% 58%,#fff8 0 2px,#0000 3px);animation:zsTw 1.6s ease-in-out infinite alternate}
@@ -579,6 +579,7 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 #zSplash .zsTap{position:absolute;left:0;right:0;bottom:8%;text-align:center;font:900 16px system-ui,sans-serif;letter-spacing:3px;color:#fff;text-shadow:0 2px 6px #2a0a6a;opacity:0;animation:zsTp 1s ease 1.6s forwards,zsPulse 1.2s ease-in-out 2.6s infinite alternate}
 @keyframes zsIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 @keyframes zsBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.025)}}
+@media (min-aspect-ratio:11/10){#zSplash .zsBg{background-image:url(splash.jpg);background-position:center}}
 @keyframes zsKb{from{transform:scale(1)}to{transform:scale(1.12)}}
 @keyframes zsTw{from{opacity:.25}to{opacity:1}}
 @keyframes zsLoad{to{width:100%}}
@@ -601,7 +602,7 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 
 <div class="screen" id="menu">
   <h1>ZOG<span>GLIA</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.72.2</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.73.1</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -5498,7 +5499,7 @@ function homeIslTrip(o,ti){ const L=homeVL(); if(!L||o.p.sleep||o.p.friend) retu
 const TRW={cozy:['perf','acc'],garden:['combo','perf'],beach:['score','hits'],desert:['clean','combo'],snow:['acc','clean'],candy:['hits','score'],jungle:['hits','perf'],farm:['score','hits'],space:['clean','combo']};
 const TNAME={cozy:['Tidy Up','Room Service','Master Suite'],garden:['Seedling','Full Bloom','Giant Sunflower'],beach:['Tide Pool','Surfs Up','Kraken Gold'],desert:['Sand Walk','Caravan','Pharaoh Vault'],snow:['Snow Day','Ice Dance','Yeti Cave'],candy:['Sugar Bite','Sweet Tooth','Golden Ticket'],jungle:['Trailhead','Canopy Run','Lost Temple'],farm:['Chores','Harvest','Golden Barn'],space:['Orbit','Warp Drive','Black Hole']};
 const TGT={perf:[10,18,28],combo:[12,25,45],hits:[30,45,60],score:[1200,2500,4000],acc:[[85,25],[92,35],[96,45]],clean:[[25,3],[35,1],[45,0]]};
-const TCOIN=[[60,100],[160,260],[550,900]];
+const TCOIN=[[1000,2000],[2000,3500],[3500,5000]];
 function trHash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h=Math.imul(h^s.charCodeAt(i),16777619); } return h>>>0; }
 function trTxt(q){ const d=q.dur+'s'; if(q.m==='perf') return 'Hit '+q.v+' PERFECT in one '+d+' run'; if(q.m==='combo') return 'Reach a x'+q.v+' combo in a '+d+' run'; if(q.m==='hits') return 'Hit '+q.v+' targets in a '+d+' run'; if(q.m==='score') return 'Score '+q.v+' points in a '+d+' run'; if(q.m==='acc') return q.v+'% accuracy with '+q.v2+'+ hits ('+d+')'; return q.v+'+ hits with '+(q.v2===0?'NO':'at most '+q.v2)+' misses ('+d+')'; }
 let TRc=null, TRk='';
@@ -5508,7 +5509,7 @@ function homeTrials(){ const L=homeVL(); if(!L) return null; const H=homeData(),
   const out={}, dur=H.world==='jungle'?60:30, f=dur===60, mets=TRW[H.world]||['perf','combo'], nm=TNAME[H.world]||TNAME.garden, lv=Math.max(0,homeLevel()-1);
   act.forEach((ii,n)=>{ const tier=n===0?2:(n<=2?1:0), m=mets[Math.floor(rnd()*2)]; let v=TGT[m][tier], v2=0; if(Array.isArray(v)){ v2=v[1]; v=v[0]; }
     if(f){ if(m==='perf'||m==='hits'||m==='clean') v=Math.round(v*1.8); else if(m==='combo') v=Math.round(v*1.3); else if(m==='score') v=Math.round(v*2.2/50)*50; else if(m==='acc') v2=Math.round(v2*1.8); }
-    const cr=TCOIN[tier], c=Math.round((cr[0]+rnd()*(cr[1]-cr[0]))*(1+.08*lv)/5)*5, food=tier===0?{kibble:1}:(tier===1?{treat:1,kibble:1}:{gourmet:1,energy:1,megaenergy:1});
+    const cr=TCOIN[tier], c=Math.min(5000,Math.max(1000,Math.round((cr[0]+rnd()*(cr[1]-cr[0]))/50)*50)), food=tier===0?{kibble:1}:(tier===1?{treat:1,kibble:1}:{gourmet:1,energy:1,megaenergy:1});
     const q={tier:tier,m:m,v:v,v2:v2,dur:dur,name:nm[tier],c:c,food:food}; q.txt=trTxt(q); out[ii]=q; });
   TRc=out; return out; }
 function homeTrSt(){ const H=homeData(); H.isl=H.isl||{}; const w=H.world, d=todayKey(); let s=H.isl[w]; if(!s||s.d!==d){ s=H.isl[w]={d:d,p:{}}; } return s; }
@@ -5567,7 +5568,11 @@ function homeStep(dt,t){ hT=t; const H=homeData(), E=homeE(), z=PET3D.zoneList(H
     const st=z.find(q=>q.k==='stage'), cr=z.find(q=>q.k==='car');
     if(r<.64&&st&&!hPets.some(w=>w!==o&&w.kind==='dance')){ homeAssign(o,[{x:st.x+(R_()*2-1)*.5,z:st.z+(R_()*2-1)*.5,y:.26,act:'cheer',dur:7}],'dance'); return; }
     if(r<.72&&cr&&!hPets.some(w=>w.ride||w.kind==='ride')){ homeAssign(o,[{x:cr.x+1.8,z:cr.z,act:'run',dur:0,after:q=>{ q.ride={b:t,dur:12,z:cr}; }}],'ride'); return; }
-    for(let k=0;k<8;k++){ const x=(R_()*2-1)*(homeRoam()-.5), zz=(R_()*2-1)*(homeRoam()-.5); if((!H.items.some(q=>!HWALL[q.id]&&Math.hypot(q.x-x,q.z-zz)<1.0)&&!cityHit(x,zz))||k===7){ homeAssign(o,[{x:x,z:zz,act:'idle',dur:0}],'walk'); o.wait=0; break; } } }); }
+    for(let k=0;k<8;k++){ const x=(R_()*2-1)*(homeRoam()-.5), zz=(R_()*2-1)*(homeRoam()-.5); if((!H.items.some(q=>!HWALL[q.id]&&Math.hypot(q.x-x,q.z-zz)<1.0)&&!cityHit(x,zz))||k===7){ homeAssign(o,[{x:x,z:zz,act:'idle',dur:0}],'walk'); o.wait=0; break; } } }); try{ homeSep(dt); }catch(e){} }
+function homeSep(dt){ const H=homeData(); const free=o=>!o.ride&&o.kind!=='isl'&&o.kind!=='sleep'&&o.kind!=='dance'&&o.kind!=='ride'&&o.kind!=='play'&&!(o.kind||'').startsWith('item:')&&!(o.kind||'').startsWith('z:')&&!o.p.sleep&&o.cheerT<=0&&!(hMode==='walk'&&o.p===petActive());
+ const mv=(o,dx,dz)=>{ const nx=o.x+dx, nz=o.z+dz; if(homeWalkable(nx,nz)){ o.x=nx; o.z=nz; } };
+ for(let i=0;i<hPets.length;i++){ const a=hPets[i]; if(!free(a)) continue; for(let j=i+1;j<hPets.length;j++){ const b=hPets[j]; if(!free(b)) continue; let dx=b.x-a.x, dz=b.z-a.z, d=Math.hypot(dx,dz); const R=1.15; if(d<R){ if(d<.01){ dx=1; dz=0; d=1; } const k=(R-d)*Math.min(1,dt*4)*.5/d; mv(a,-dx*k,-dz*k); mv(b,dx*k,dz*k); } } }
+ hPets.forEach(o=>{ if(!free(o)||o.kind==='walk'&&false) return; H.items.forEach(q=>{ if(HWALL[q.id]) return; const dx=o.x-q.x, dz=o.z-q.z, d=Math.hypot(dx,dz), R=.8; if(d<R&&d>.001){ const k=(R-d)*Math.min(1,dt*5)/d; mv(o,dx*k,dz*k); } }); }); }
 function curScr(){ const e=document.querySelector('.screen:not(.hidden)'); return e?e.id:''; }
 function walkNear(){ const H=homeData(), o=hPets.find(q=>q.p===petActive()); if(!o) return null; let best=null, bd=1e9; const C=(x,z,r,lab,fn)=>{ const d=Math.hypot(o.x-x,o.z-z); if(d<r&&d<bd){ bd=d; best={lab:lab,fn:fn}; } };
   H.dig.spots.forEach(sp=>C(sp.x,sp.z,1.4,'Dig!',()=>homeDig(sp,o))); PET3D.zoneList(H.land).forEach(z=>{ if(z.k==='stage') C(z.x,z.z,z.r+.6,'Dance party!',()=>homeStage()); else if(z.k==='car') C(z.x,z.z,z.r+.6,'Ride!',()=>homeRide(o)); });
@@ -6517,7 +6522,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.72.2')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.73.1')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
