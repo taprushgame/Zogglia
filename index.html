@@ -602,7 +602,7 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 
 <div class="screen" id="menu">
   <h1>ZOG<span>GLIA</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.76.0</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.76.1</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -4989,19 +4989,20 @@ function streakTxt(d){ return d===15?'a NEW PET and 66,666 coins!':(d>15?'5,000 
 function claimGift(){
   const gi=giftInfo(); if(!gi.ready) return; const d=gi.next, k=((d-1)%7)+1, boost=d>14?1:1+Math.min(1,Math.floor((d-1)/7)*.25); let c=0, msg='Day '+d+': '; const rows=[];
   const co=n=>{ c+=Math.round(n*boost); };
-  if(d===15){ c=66666; try{ (window.v25Apply('p:any')||[]).forEach(r=>rows.push(r)); }catch(e){} }
+  if(d===15){ const fr=Object.keys(PSP).filter(q=>PSP[q].price<=24000&&!PETS.some(z=>z.sp===q)); if(!fr.length){ c=100000; rows.push(['\u{1F3C6}','You own every pet! 100,000 coin bonus']); } else { c=66666; try{ (window.v25Apply('p:any')||[]).forEach(r=>rows.push(r)); }catch(e){} } }
   else if(d>15){ c=5000; }
   else if(k===1){ co(15); } else if(k===2){ INV.food.kibble+=2; co(10); } else if(k===3){ co(25); } else if(k===4){ INV.food.treat+=1; } else if(k===5){ co(35); addSpin(1); } else if(k===6){ INV.food.gourmet+=1; }
   else { co(70); const tk=store.get('tr2_tokens',2); if(tk<MAX_TOKENS) store.set('tr2_tokens',tk+1); if(INV.acc.indexOf('scarf')<0){ INV.acc.push('scarf'); vaultGrant('acc:scarf'); } else INV.food.gourmet+=1; }
   if(d<15){ if(k===2) rows.push(['\u{1F356}','2 x Kibble']); if(k===4) rows.push(['\u{1F356}','1 x Treat']); if(k===5) rows.push(['\u{1F3A1}','1 free Lucky Spin']); if(k===6) rows.push(['\u{1F969}','1 x Gourmet meal']); if(k===7) rows.push(['\u{1F9E3}','Streak Scarf + 1 Lifeline']); }
   rows.unshift(['\u2B50','+'+c.toLocaleString('en')+' coins']); rows.push(['\u{1F525}','Streak: '+d+' day'+(d===1?'':'s')+'. Come back tomorrow!']);
-  msg+=streakTxt(d)+' received'+(c?' (+'+c+' coins)':'')+'.'; coins+=c; invSave(); store.set('tr2_gift_last',todayKey()); store.set('tr2_gift_streak',d); saveProg(); beep(900,.12,'triangle',.12); setTimeout(()=>beep(1300,.16,'triangle',.12),100); buzz([20,20,40]); renderProgress(msg); refreshMenu(); try{ window.v25Popup('DAY '+d+' REWARD!',d===15?'\u{1F381}':(d>15?'\u{1F4B0}':'\u{1F4C5}'),rows,true); }catch(e){}
+  msg+=streakTxt(d)+' received'+(c?' (+'+c+' coins)':'')+'.'; coins+=c; invSave(); store.set('tr2_gift_last',todayKey()); store.set('tr2_gift_streak',d); saveProg(); beep(900,.12,'triangle',.12); setTimeout(()=>beep(1300,.16,'triangle',.12),100); buzz([20,20,40]); renderProgress(msg); refreshMenu(); try{ window.v25Popup('DAY '+d+' REWARD!',d===15?'\u2753':(d>15?'\u{1F4B0}':'\u{1F4C5}'),rows,true); if(d===15) setTimeout(()=>{ const h=document.querySelector('.v25card .v25hero'); if(h){ h.textContent='\u{1F43E}'; h.style.transform='scale(1.25)'; h.style.transition='transform .4s'; } },1100); }catch(e){}
 }
 function renderStreak(){
   let r=$('streakRow'); if(!r){ r=document.createElement('div'); r.id='streakRow'; r.style.cssText='display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:310px;max-width:94%'; $('giftBtn').parentNode.insertBefore(r,$('giftBtn')); const n=document.createElement('p'); n.id='streakNote'; n.className='fine'; n.style.maxWidth='310px'; $('giftBtn').parentNode.insertBefore(n,$('giftBtn')); }
   const gi=giftInfo(), done=gi.ready?gi.cur:gi.cur, nn=Math.max(1,gi.ready?gi.next:gi.cur), wb=Math.floor((nn-1)/7)*7, cyc=gi.ready?(gi.cur%7):(((gi.cur-1)%7)+1); r.innerHTML='';
   for(let i=1;i<=7;i++){ const d=document.createElement('div'); const got=(gi.ready?i<=cyc:i<=cyc), today=gi.ready&&i===cyc+1; d.style.cssText='border-radius:8px;padding:7px 0;font-size:11px;font-weight:800;border:1px solid '+(today?'#d9b872':'#2a3342')+';background:'+(got?'#1d3a2e':'#121821')+';color:'+(got?'#7fe0b0':(today?'#f1e3bd':'#7f8999')); d.textContent=((wb+i)===15?'\u{1F381}':'D')+(wb+i); r.appendChild(d); }
-  $('streakNote').textContent=gi.broke?'Your streak broke because a day was missed. Start again today.':('Streak: '+gi.cur+' day'+(gi.cur===1?'':'s')+'. Day '+gi.next+' reward: '+streakTxt(gi.next)+'. Day 15 gives a pet and 66,666 coins, then 5,000 coins every day. Miss a day and it goes back to Day 1.');
+  try{ r.style.cursor='pointer'; r.onclick=$('streakNote').onclick=()=>window.v25StreakCard&&window.v25StreakCard(); $('streakNote').style.cursor='pointer'; $('streakNote').style.textDecoration='underline'; }catch(e){}
+  $('streakNote').textContent=gi.broke?'Your streak broke because a day was missed. Start again today.':('Streak: '+gi.cur+' day'+(gi.cur===1?'':'s')+'. Tap to see all rewards.');
 }
 // --- Mini-games hub ---
 function renderMini(){ const L=$('soonList'); if(!L.children.length){ [['Pet Breeding','Make your pets bigger, stronger and special'],['Pet Battles','Friendly duels using your pet stage'],['Voice Commands','Call your pet by name']].forEach(f=>{ const d=document.createElement('div'); d.className='soon'; d.innerHTML='<span><b>'+f[0]+'</b><br><small style="color:#b9c0ee">'+f[1]+'</small></span><em>COMING SOON</em>'; L.appendChild(d); }); } $('mgLeft').textContent='Rewarded mini-game plays left today: '+mgLeft(); }
@@ -6573,7 +6574,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.76.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.76.1')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
@@ -6922,7 +6923,18 @@ const MS=[[10,'c:300'],[25,'c:600,f:treat:3'],[50,'c:1000,s:xmas_snow'],[90,'c:1
 function flk(){ return gs('x26_flk_'+sfx(),0); }
 function addFlakes(n){ if(!active()||!n) return; ss('x26_flk_'+sfx(),flk()+n); }
 function apply(str){ const rest=[], out=[]; String(str||'').split(',').forEach(t=>{ const p=t.split(':'); if(p[0]==='c'){ const n=+p[1]||0; coins+=n; out.push(['\u2B50','+'+n+' coins']); } else rest.push(t); }); try{ saveProg(); }catch(e){} return out.concat(window.v25Apply(rest.join(','))); }
-window.v25Popup=popup; function popup(title,hero,items,noFest){ const T=window.v25Tools, ov=T.overlay(), card=el('div','v25card'); card.appendChild(el('div','v25rays')); card.appendChild(el('div','v25rib',esc(title))); const h=el('div','v25hero',hero); h.style.fontSize='64px'; card.appendChild(h); items.forEach((it,i)=>{ const r=el('div','v25ev','<span>'+it[0]+'</span><div>'+esc(it[1])+'</div>'); r.style.animationDelay=(.2+i*.22)+'s'; card.appendChild(r); }); const b=el('button','v25btn gold','COLLECT'); b.onclick=()=>T.closeCard(ov,card,()=>{ if(!noFest){ try{ openFest(); }catch(e){} } }); card.appendChild(b); ov.appendChild(card); try{ T.confetti(ov,50); T.sfx([700,900,1200]); }catch(e){} }
+window.v25Popup=popup;
+window.v25StreakCard=function(){ const T=window.v25Tools, gi=giftInfo(), ov=T.overlay(), card=el('div','v25card'); card.style.maxHeight='92vh'; card.style.overflowY='auto'; card.appendChild(el('div','v25rib','DAILY REWARDS'));
+  const cur=gi.ready?gi.cur:gi.cur, nx=gi.next, IC=['\u2B50','\u{1F356}','\u2B50','\u{1F36A}','\u{1F3A1}','\u{1F969}','\u{1F9E3}'];
+  card.appendChild(el('p','fine','Streak: '+cur+' day'+(cur===1?'':'s')+(gi.ready?'. Claim today to keep it going!':'. Come back tomorrow!'),'text-align:center;margin:6px 0 8px;font-weight:800'));
+  const g=el('div','','','display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:4px 0 8px');
+  for(let d=1;d<=14;d++){ const done=d<=cur&&!(gi.ready&&d>=nx)&&d<=cur, today=gi.ready&&d===nx; const t=el('div','', '<div style="font-size:20px;line-height:24px">'+(done?'\u2705':IC[(d-1)%7])+'</div><div style="font-size:10px;font-weight:900">D'+d+'</div>','border-radius:9px;padding:6px 0;text-align:center;border:2px solid '+(today?'#ffd36b':'#2a2f6a')+';background:'+(done?'#1d4a36':(today?'#5a46c8':'#2b2a78'))+';color:#fff'); g.appendChild(t); }
+  card.appendChild(g);
+  const day15=cur>=15&&!(gi.ready&&nx<=15), m=el('div','', '<div style="font-size:38px;line-height:44px">'+(cur>=15?'\u2705':'\u2753')+'</div><div style="font-size:14px;font-weight:900">DAY 15 \u2022 MYSTERY PET</div><div style="font-size:12px;opacity:.9">+ 66,666 coins</div><div style="font-size:11px;opacity:.75;margin-top:2px">'+(cur>=15?'Claimed!':'Revealed on that day! Own every pet? Get 100,000 coins instead.')+'</div>','border-radius:12px;padding:10px;text-align:center;margin:4px 0;border:2px solid '+(gi.ready&&nx===15?'#ffd36b':'#8a6cff')+';background:linear-gradient(135deg,#6a4cd8,#c24fb0);color:#fff;box-shadow:0 0 14px #b070ff66'); card.appendChild(m);
+  card.appendChild(el('div','', '<b>DAY 16 AND UP</b><br>\u{1F4B0} 5,000 coins every day','border-radius:10px;padding:8px;text-align:center;margin:6px 0;background:#2b2a78;color:#fff;font-size:13px'));
+  card.appendChild(el('p','fine','Miss a day and your streak goes back to Day 1.','text-align:center;margin:4px 0 8px'));
+  const b=el('button','v25btn gold','CLOSE'); b.onclick=()=>T.closeCard(ov,card); card.appendChild(b); ov.appendChild(card); };
+function popup(title,hero,items,noFest){ const T=window.v25Tools, ov=T.overlay(), card=el('div','v25card'); card.appendChild(el('div','v25rays')); card.appendChild(el('div','v25rib',esc(title))); const h=el('div','v25hero',hero); h.style.fontSize='64px'; card.appendChild(h); items.forEach((it,i)=>{ const r=el('div','v25ev','<span>'+it[0]+'</span><div>'+esc(it[1])+'</div>'); r.style.animationDelay=(.2+i*.22)+'s'; card.appendChild(r); }); const b=el('button','v25btn gold','COLLECT'); b.onclick=()=>T.closeCard(ov,card,()=>{ if(!noFest){ try{ openFest(); }catch(e){} } }); card.appendChild(b); ov.appendChild(card); try{ T.confetti(ov,50); T.sfx([700,900,1200]); }catch(e){} }
 function playsLeft(){ const d=gs('x26_pl',{d:'',n:0}); return d.d===todayKey()?Math.max(0,3-d.n):3; }
 function playUsed(){ const d=gs('x26_pl',{d:'',n:0}); ss('x26_pl',{d:todayKey(),n:(d.d===todayKey()?d.n:0)+1}); }
 function readyCount(){ let n=0; const now=new Date(), cl=gs(calKey(),[]); DOORS.forEach((d,i)=>{ if(now>=doorDate(i)&&cl.indexOf(i)<0) n++; }); const ms=gs('x26_ms_'+sfx(),[]); MS.forEach((m,i)=>{ if(flk()>=m[0]&&ms.indexOf(i)<0) n++; }); return n; }
