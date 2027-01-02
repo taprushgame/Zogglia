@@ -602,7 +602,7 @@ html[data-theme="bright"] body .screen:not(#menu):not(#game){background:radial-g
 
 <div class="screen" id="menu">
   <h1>ZOG<span>GLIA</span></h1>
-  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.74.1</small></p>
+  <p class="tag">Hit the beat. Build the combo. Trigger the RUSH.<br><small style='opacity:.75'>Version 0.75.0</small></p>
   <div id="teaser"></div><div id="wishCard" style="display:none"></div><button class="socBtn socHero">Friends & Ranks</button>
   <button class="chal" id="chalBtn" style="display:none">ACCEPT CHALLENGE<small id="chalInfo"></small></button>
   <div class="durrow" id="durRow">
@@ -2463,9 +2463,10 @@ function makeSong(rnd){
   let A,B;
   if(mo==='hook'){ const m=[pick([0,2,4]),pick([1,2,3,4]),pick([2,3,4,5]),pick([1,2,3])]; A=m.concat(m.map((x,i)=>i===3?cl(x+pick([-2,-1,1,2])):x)); B=A.map(x=>cl(x+pick([1,2,-1]))); }
   else if(mo==='rep'){ const a=pick([0,2,4]), b=cl(a+pick([1,2,3])), c=cl(a+pick([-1,2,4])); A=[a,b,a,b,a,b,c,b]; B=[a,b,a,c,a,b,cl(c+1),a]; }
-  else if(mo==='pent'){ const PN=[0,1,2,4,5,7,8,9]; let i=pick([2,3,4]); const w=n=>{ const r=[]; for(let k=0;k<n;k++){ r.push(PN[i]); i=Math.max(0,Math.min(PN.length-1,i+pick([-2,-1,-1,0,1,1,2]))); } return r; }; A=w(8); B=w(8); }
-  else if(mo==='wide'){ let d=pick([2,4,5]); const w=n=>{ const r=[]; for(let k=0;k<n;k++){ r.push(d); d=cl(d+pick([-4,-3,-2,2,3,4,1,-1])); } return r; }; A=w(8); B=w(8); }
-  else { A=wlk(pick([2,4,5]),8); B=wlk(A[7],8); }
+  else { const PN=[0,1,2,4,5,7,8,9], pent=(mo==='pent'), top=pent?7:9, cc=v=>Math.max(0,Math.min(top,v)), mp=v=>pent?PN[cc(v)]:cc(v);
+    const T=(mo==='wide'?[[0,3,1,4],[0,4,2,4],[0,2,4,2],[4,2,3,1]]:[[0,1,2,1],[0,2,1,0],[0,1,0,2],[2,1,0,1],[0,0,1,2],[0,2,3,2],[2,2,1,0]]), t=pick(T), st=pick(pent?[1,2,3]:[0,2,3]), sq=pick([1,-1,2]);
+    const m1=t.map(v=>cc(st+v)), m2=m1.map(v=>cc(v+sq)), m3=t.map(v=>cc(st+2+v)), m4=t.map(v=>cc(st+1+(t[0]-v)));
+    A=m1.concat(m2).map(mp); B=m3.concat([cc(st+3),cc(st+2),cc(st+1),cc(st+2)]).map(mp); if(mo==='wide'){ B=m4.concat(m3).map(mp); } }
   const A2=A.slice(); A2[6]=2; A2[7]=0;
   S.mel=A.concat(B,A,A2);
   return S;
@@ -5788,14 +5789,14 @@ function spType(p){ const s=spStat(p); if(s.runs<3) return {k:'curious',n:'Curio
   if(m===fl) return {k:'flow',n:'Flow Dancer',c:'#5ef2c4',d:'Loves long combos.'};
   return {k:'bold',n:'Daredevil',c:'#ff7ab8',d:'Loves racing up the levels.'}; }
 const WISHES=[
- {id:'perf',k:'sharp',t:n=>'Land '+n+' PERFECTs in one run',g:[14,22,32],get:g=>g.perfects},
- {id:'comb',k:'flow',t:n=>'Reach a '+n+' combo in one run',g:[18,28,40],get:g=>g.maxCombo},
- {id:'lvl',k:'bold',t:n=>'Reach level '+n+' in one run',g:[5,7,9],get:g=>g.level},
- {id:'scr',k:'any',t:n=>'Score '+n+' or more in one run',g:[150,300,600],get:g=>g.score},
- {id:'runs',k:'any',t:n=>'Play '+n+' runs today',g:[3,5,7],cum:1}];
+ {id:'perf',k:'sharp',t:n=>'Land '+n+' PERFECTs in one run',g:[14,22,32,42,55],get:g=>g.perfects},
+ {id:'comb',k:'flow',t:n=>'Reach a '+n+' combo in one run',g:[18,28,40,55,75],get:g=>g.maxCombo},
+ {id:'lvl',k:'bold',t:n=>'Reach level '+n+' in one run',g:[5,7,9,11,13],get:g=>g.level},
+ {id:'scr',k:'any',t:n=>'Score '+n+' or more in one run',g:[150,300,600,1000,1600],get:g=>g.score},
+ {id:'runs',k:'any',t:n=>'Play '+n+' runs today',g:[3,5,7,9,12],cum:1}];
 function spHash(s){ let h=7; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
 function wishGet(){ const p=petActive(); if(!p) return null; let w=store.get('tr_wish',null), d=todayKey();
-  if(!w||w.day!==d||(w.pet&&w.pet!==p.id)){ const s=spStat(p), ty=spType(p).k, tier=s.runs<8?0:s.runs<30?1:2, h=spHash(d+p.id);
+  if(!w||w.day!==d||(w.pet&&w.pet!==p.id)){ const s=spStat(p), ty=spType(p).k, tier=s.runs<8?0:s.runs<30?1:s.runs<70?2:s.runs<140?3:4, h=spHash(d+p.id);
     let pool=WISHES.filter(x=>x.k===ty); if(!pool.length||h%5===0) pool=WISHES; const W=pool[h%pool.length];
     w={day:d,id:W.id,goal:W.g[tier],prog:0,done:0,pet:p.id}; store.set('tr_wish',w); }
   return w; }
@@ -5832,7 +5833,7 @@ function spiritRun(g,lines){ const p=petRunner(); if(!p) return; const s=spStat(
   if(w&&!w.done){ const W=WISHES.find(x=>x.id===w.id); w.prog=W.cum?Math.min(w.goal,w.prog+1):Math.max(w.prog,Math.min(w.goal,W.get(g)));
     if(w.prog>=w.goal){ w.done=1; granted=true; } store.set('tr_wish',w); }
   if(granted){ const st=store.get('tr_wstreak',{n:0,last:''}); st.n=st.last===yesterdayKey()?st.n+1:(st.last===todayKey()?st.n:1); st.last=todayKey(); store.set('tr_wstreak',st);
-    let c=25, ex=''; if(st.n%7===0){ c+=150; ex=' 7-DAY BONUS!'; } else if(st.n===3){ c+=60; ex=' 3-DAY BONUS!'; }
+    const tr=Math.max(0,WISHES[0].g.indexOf(w.goal)), base=[500,800,1200,1600,1900]; const ti=Math.max(0,(WISHES.find(q=>q.id===w.id)||WISHES[0]).g.indexOf(w.goal)); let c=base[Math.min(4,ti)], ex=''; if(st.n%7===0){ c+=300; ex=' 7-DAY BONUS!'; } else if(st.n===3){ c+=100; ex=' 3-DAY BONUS!'; } c=Math.max(500,Math.min(2000,c));
     coins+=c; saveProg(); try{ petXpAdd(p,40); bondAdd(p,3); }catch(e){}
     window.__wishNew={c:c,n:st.n,ex:ex}; lines.unshift(['gold','WISH GRANTED! +'+c+' coins, +40 growth. Streak '+st.n+ex]); }
   const t1=spType(p).n; if(t1!==t0&&s.runs>=3) lines.push(['mint',p.name+' is now a '+t1+'!']);
@@ -6390,7 +6391,7 @@ function overlay(){ const ov=el('div','v25ov'); document.body.appendChild(ov); r
 function closeCard(ov,card,cb){ card.classList.add('v25out'); setTimeout(()=>{ ov.remove(); if(cb) cb(); },230); }
 // ---------- run chest (a reward is always almost ready) ----------
 function chestN(){ return sgn('v25_chest',0); }
-function chestRoll(){ const k=Math.random(), lv=lvlInfo(xp).lv; let msg,ic; if(k<.5){ const c=25+Math.floor(Math.random()*60)+Math.min(lv,30)*3; coins+=c; saveProg(); msg='+'+c+' coins'; ic='\u2B50'; } else if(k<.72){ INV.food.treat=(INV.food.treat||0)+1; invSave(); msg='+1 Treat food'; ic='\u{1F356}'; } else if(k<.86){ const tk=store.get('tr2_tokens',2); store.set('tr2_tokens',Math.min(MAX_TOKENS,tk+1)); msg='+1 Lifeline'; ic='\u{1F49C}'; } else if(k<.95){ addSpin(1); msg='+1 Lucky Spin'; ic='\u{1F3A1}'; } else { INV.food.gourmet=(INV.food.gourmet||0)+1; invSave(); msg='+1 Gourmet meal'; ic='\u{1F969}'; } return [ic,msg]; }
+function chestRoll(){ const k=Math.random(), lv=lvlInfo(xp).lv; let msg,ic; if(k<.5){ const c=500+Math.floor(Math.random()*31)*50; coins+=c; saveProg(); msg='+'+c+' coins'; ic='\u2B50'; } else if(k<.72){ INV.food.treat=(INV.food.treat||0)+1; invSave(); msg='+1 Treat food'; ic='\u{1F356}'; } else if(k<.86){ const tk=store.get('tr2_tokens',2); store.set('tr2_tokens',Math.min(MAX_TOKENS,tk+1)); msg='+1 Lifeline'; ic='\u{1F49C}'; } else if(k<.95){ addSpin(1); msg='+1 Lucky Spin'; ic='\u{1F3A1}'; } else { INV.food.gourmet=(INV.food.gourmet||0)+1; invSave(); msg='+1 Gourmet meal'; ic='\u{1F969}'; } return [ic,msg]; }
 window.v25Chest=function(){ if(chestN()<3) return; store.set('v25_chest',0); const r=chestRoll(); const ov=overlay(), c=el('div','v25card'); c.appendChild(el('div','v25rib','RUN CHEST')); c.appendChild(el('div','v25rays')); c.appendChild(el('div','v25hero','\u{1F381}')); c.appendChild(el('div','v25big',esc(r[0]+' '+r[1]))); c.appendChild(el('div','v25sub','Play 3 more runs for the next chest!')); const b=el('button','v25btn','AWESOME!'); b.onclick=()=>closeCard(ov,c,()=>{ try{ refreshMenu(); }catch(e){} }); c.appendChild(b); ov.appendChild(c); confetti(ov,50); sfx([500,700,900,1200]); };
 // ---------- next up ----------
 window.v25Next=function(){ const L=[];
@@ -6567,7 +6568,7 @@ function settings(){ const ov=el('div','v25ov'); ov.id='v25set'; const c=el('div
  function sync(){ try{ refreshMenu(); }catch(e){} bs.forEach(q=>{ q.b.textContent=lab(q.id); }); }
  ids.forEach(id=>{ const o=$(id); if(!o||o.style.display==='none') return; const b=el('button','v25btn blue small',esc(lab(id))); bs.push({id:id,b:b});
   b.onclick=()=>{ if(id==='codeBtn'||id==='installBtn'){ ov.remove(); o.click(); return; } if(id==='musicBtn'){ ov.remove(); o.click(); return; } o.click(); setTimeout(sync,30); setTimeout(sync,200); }; c.appendChild(b); });
- sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.74.1')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
+ sync(); const pv=el('a',null,'Privacy policy','display:block;margin-top:10px;color:#ffd166;font-weight:800'); pv.href='privacy.html'; pv.target='_blank'; c.appendChild(pv); c.appendChild(el('div','v25sub','Version 0.75.0')); const b=el('button','v25btn gold small','DONE'); b.onclick=()=>ov.remove(); c.appendChild(b); ov.appendChild(c); document.body.appendChild(ov); }
 // ---- background: the pet's own 3D world with pets walking about ----
 let hubOn=false, last=0, ctx=cv.getContext('2d');
 function showHub(on){ if(on===hubOn) return; hubOn=on; document.body.classList.toggle('hub25on',on); if(on){ sync(); requestAnimationFrame(loop); } }
